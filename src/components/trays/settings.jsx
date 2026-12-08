@@ -5,10 +5,24 @@ import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 // Internal
 import { settingsChange } from '../../actions';
 import VersionSelect from '../version-select';
+import { useTranslate } from '../../lib/i18n';
 import styles from './styles.module.scss';
+
+// The darkMode setting is null when following the system colour scheme.
+const appearanceToDarkMode = { system: null, light: false, dark: true };
+const darkModeToAppearance = ( darkMode ) => {
+	if ( darkMode === true ) {
+		return 'dark';
+	}
+	if ( darkMode === false ) {
+		return 'light';
+	}
+	return 'system';
+};
 
 const SettingsTray = () => {
 	const dispatch = useDispatch();
+	const t = useTranslate();
 	const {
 		fontFamily,
 		fontSize,
@@ -45,6 +59,16 @@ const SettingsTray = () => {
 		[ settingsChange ]
 	);
 
+	const changeAppearance = ( event ) => {
+		dispatch(
+			settingsChange(
+				'darkMode',
+				appearanceToDarkMode[ event.target.value ] ?? null
+			)
+		);
+		event.target.blur();
+	};
+
 	const changeCheckboxSetting = ( event ) => {
 		dispatch( settingsChange( event.target.name, event.target.checked ) );
 		event.target.blur();
@@ -62,14 +86,14 @@ const SettingsTray = () => {
 					<form>
 						<ul>
 							<li className={ styles.settingsLi }>
-								<label>Fonts:</label>
+								<label>{ t( 'Fonts:' ) }</label>
 								<select
 									value={ fontFamily }
 									name="fontFamily"
 									onChange={ changeSetting }
 								>
 									<option value='-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", Arial, Helvetica, sans-serif !important;'>
-										System
+										{ t( 'System' ) }
 									</option>
 									<option value="'Bookman Old Style' !important">
 										Bookman
@@ -92,7 +116,7 @@ const SettingsTray = () => {
 								</select>
 							</li>
 							<li className={ styles.settingsLi }>
-								<label>Font size:</label>
+								<label>{ t( 'Font size:' ) }</label>
 								<select
 									value={ fontSize }
 									name="fontSize"
@@ -114,7 +138,7 @@ const SettingsTray = () => {
 								</select>
 							</li>
 							<li className={ styles.settingsLi }>
-								<label>Highlight words with:</label>
+								<label>{ t( 'Highlight words with:' ) }</label>
 								<select
 									value={ highlightWordsWith }
 									id="highlightWordsWith"
@@ -122,13 +146,13 @@ const SettingsTray = () => {
 									onChange={ changeSetting }
 								>
 									<option value="same">
-										Same Strongs num
+										{ t( 'Same Strongs num' ) }
 									</option>
-									<option value="family">Same family</option>
+									<option value="family">{ t( 'Same family' ) }</option>
 								</select>
 							</li>
 							<li className={ styles.settingsLi }>
-								<label>Target column:</label>
+								<label>{ t( 'Target column:' ) }</label>
 								<select
 									value={ targetColumn }
 									id="targetColumn"
@@ -158,19 +182,25 @@ const SettingsTray = () => {
 										checked={ expandedSearchResults }
 										onChange={ changeCheckboxSetting }
 									/>{ ' ' }
-									Show expanded search results
+									{ t( 'Show expanded search results' ) }
 								</label>
 							</li>
 							<li className={ styles.settingsLi }>
-								<label>
-									<input
-										type="checkbox"
-										name="darkMode"
-										checked={ darkMode }
-										onChange={ changeCheckboxSetting }
-									/>{ ' ' }
-									Dark Mode
+								<label htmlFor="appearance">
+									{ t( 'Appearance:' ) }
 								</label>
+								<select
+									value={ darkModeToAppearance( darkMode ) }
+									id="appearance"
+									name="appearance"
+									onChange={ changeAppearance }
+								>
+									<option value="system">
+										{ t( 'Use system setting' ) }
+									</option>
+									<option value="light">{ t( 'Light' ) }</option>
+									<option value="dark">{ t( 'Dark' ) }</option>
+								</select>
 							</li>
 							<li className={ styles.settingsLi }>
 								<label>
@@ -180,7 +210,7 @@ const SettingsTray = () => {
 										checked={ compareMode }
 										onChange={ changeCheckboxSetting }
 									/>{ ' ' }
-									Compare Mode
+									{ t( 'Compare Mode' ) }
 								</label>
 							</li>
 							<li className={ styles.settingsLi }>
@@ -191,12 +221,13 @@ const SettingsTray = () => {
 										checked={ highlightSearchResults }
 										onChange={ changeCheckboxSetting }
 									/>{ ' ' }
-									Highlight all words in a verse when hovering
-									the search results
+									{ t(
+										'Highlight all words in a verse when hovering the search results'
+									) }
 								</label>
 							</li>
 							<li className={ styles.settingsLi }>
-								<label>Interface language:</label>
+								<label>{ t( 'Interface language:' ) }</label>
 								<VersionSelect
 									value={ interfaceLanguage }
 									name="interfaceLanguage"
@@ -207,7 +238,7 @@ const SettingsTray = () => {
 					</form>
 					<p>
 						<a href="#" onClick={ clear }>
-							Clear settings and start over
+							{ t( 'Clear settings and start over' ) }
 						</a>
 					</p>
 				</div>

@@ -10,12 +10,34 @@ import Collapsible from '../collapsible';
 import { getHighlight } from '../strongs-color.js';
 import styles from './styles.module.scss';
 import WordBlockDetails from './word-block-details';
-import { removeFromList, toggleListItemVisible } from '../../actions';
+import {
+	goToWordAction,
+	removeFromList,
+	toggleListItemVisible,
+} from '../../actions';
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view';
+import { useTranslate } from '../../lib/i18n';
+import { getWords, isWordReference } from '../../lib/reference';
+
+const wordListTitles = {
+	replace: 'Show all uses in the main panel',
+	add: 'Add to the word list in the main panel',
+	remove: 'Remove from the word list in the main panel',
+};
+
+const getWordListMode = ( reference, lemma ) => {
+	if ( ! isWordReference( reference ) ) {
+		return 'replace';
+	}
+
+	// Removing a list's last word leaves its column empty.
+	return getWords( reference.word ).includes( lemma ) ? 'remove' : 'add';
+};
 
 const WordBlock = ( props ) => {
 	const { data, visible, highlight, setFocus, word } = props;
 	const { clickedWord, morphology, lemma, version } = data;
+	const t = useTranslate();
 	const strongsDictionary = useSelector(
 		( state ) => state.data.strongsDictionary
 	);
@@ -44,20 +66,39 @@ const WordBlock = ( props ) => {
 
 	const termTitle = ( { clusivity, version, lemma, range, clickedWord } ) => {
 		return (
-			'strongs number: ' +
+			t( 'strongs number' ) +
+			': ' +
 			lemma +
-			'\nversion: ' +
+			'\n' +
+			t( 'version' ) +
+			': ' +
 			version +
-			'\nclusivity: ' +
+			'\n' +
+			t( 'clusivity' ) +
+			': ' +
 			clusivity +
-			'\nrange: ' +
+			'\n' +
+			t( 'range' ) +
+			': ' +
 			range +
-			'\nclicked word: ' +
+			'\n' +
+			t( 'clicked word' ) +
+			': ' +
 			clickedWord
 		);
 	};
 
 	const wordDetail = strongsDictionary && strongsDictionary[ lemma ];
+
+	// What the word list icon does, given what the main panel shows.
+	const wordListMode = useSelector( ( state ) =>
+		getWordListMode(
+			state.settings.inSync
+				? state.reference[ 0 ]
+				: state.reference[ state.settings.targetColumn ],
+			lemma
+		)
+	);
 
 	const dispatch = useDispatch();
 
@@ -95,6 +136,11 @@ const WordBlock = ( props ) => {
 				setFocus( null );
 				dispatch( removeFromList( props ) );
 			} }
+			onShowWordList={ () =>
+				dispatch( goToWordAction( lemma, undefined, wordListMode ) )
+			}
+			showWordListTitle={ t( wordListTitles[ wordListMode ] ) }
+			wordListMode={ wordListMode }
 			onPointerOver={ handlePointerOver }
 			onPointerOut={ handlePointerOut }
 		>

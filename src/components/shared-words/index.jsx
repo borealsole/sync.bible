@@ -14,6 +14,7 @@ import WordStatsTable from '../word-stats-table';
 import LimitControl from '../limit-control';
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view';
 import styles from './styles.module.scss';
+import { useTranslate } from '../../lib/i18n';
 
 function SharedWords( { type } ) {
 	const [ limit, setLimit ] = useState( 100 );
@@ -21,9 +22,17 @@ function SharedWords( { type } ) {
 	const [ open, setOpen ] = useState( false );
 	const collapsibleRef = useRef( null );
 	const list = useSelector( ( state ) => state.list );
-	const listOfReferences = getListOfReferencesFromType( list, type );
+	const listOfReferences = useMemo(
+		() => getListOfReferencesFromType( list, type ),
+		[ list, type ]
+	);
 	const dispatch = useDispatch();
-	const data = useSelector( ( state ) => state.data );
+	const t = useTranslate();
+	// Only the data this uses, so loading other data doesn't re-render it.
+	const original = useSelector( ( state ) => state.data.original );
+	const strongsObjectWithFamilies = useSelector(
+		( state ) => state.data.strongsObjectWithFamilies
+	);
 
 	// Scroll into view when this panel is opened
 	useScrollIntoView( collapsibleRef, open );
@@ -35,10 +44,18 @@ function SharedWords( { type } ) {
 		}
 	}, [ listOfReferences.length, dispatch ] );
 
-	const sharedWords = getSharedWordsFromReferences(
-		listOfReferences,
-		data,
-		limit
+	// Reading every word of every result is slow, and only shown when the
+	// section is open, so only work it out then (and only when it changes).
+	const sharedWords = useMemo(
+		() =>
+			open
+				? getSharedWordsFromReferences(
+						listOfReferences,
+						{ original, strongsObjectWithFamilies },
+						limit
+				  )
+				: {},
+		[ open, listOfReferences, original, strongsObjectWithFamilies, limit ]
 	);
 
 	// Filter to only show words that appear in more than one reference
@@ -63,9 +80,9 @@ function SharedWords( { type } ) {
 			onToggle={ () => {
 				setOpen( ! open );
 			} }
-			header={ 'Shared words' }
+			header={ t( 'Shared words' ) }
 		>
-			<div>Words that are used in more than one reference</div>
+			<div>{ t( 'Words that are used in more than one reference' ) }</div>
 			<LimitControl limit={ limit } onChange={ setLimit } />
 			{ Object.keys( filteredSharedWords ).length > 0 ? (
 				<div className={ styles.tableWrapper }>
@@ -76,7 +93,7 @@ function SharedWords( { type } ) {
 					/>
 				</div>
 			) : (
-				<p>No shared words found.</p>
+				<p>{ t( 'No shared words found.' ) }</p>
 			) }
 		</Collapsible>
 	) : null;

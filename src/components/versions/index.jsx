@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 
 // Internal
 import bible from '../../data/bible.js';
+import versionsByTongue from '../../lib/versions-by-tongue';
 import styles from './styles.module.scss';
 import {
 	addColumnAction,
@@ -14,9 +15,11 @@ import {
 	toggleVersion,
 	settingsChange,
 } from '../../actions';
+import { useTranslate } from '../../lib/i18n';
 
 const Versions = ( { initialView = false } ) => {
 	const dispatch = useDispatch();
+	const t = useTranslate();
 	const [ searchQuery, setSearchQuery ] = useState( '' );
 	const [ collapsedLanguages, setCollapsedLanguages ] = useState( {} );
 	const defaultLanguagesCollapsed = ! initialView;
@@ -133,7 +136,7 @@ const Versions = ( { initialView = false } ) => {
 								);
 							} }
 						>
-							All
+							{ t( 'All' ) }
 						</button>
 						&nbsp;
 						<button
@@ -142,7 +145,7 @@ const Versions = ( { initialView = false } ) => {
 								clearAllVersions();
 							} }
 						>
-							Clear
+							{ t( 'Clear' ) }
 						</button>
 						&nbsp;
 						<button
@@ -153,15 +156,15 @@ const Versions = ( { initialView = false } ) => {
 								)
 							}
 						>
-							Done
+							{ t( 'Done' ) }
 						</button>
 					</div>
 				) }
 				<div className={ styles.searchContainer }>
-					<legend>Select version or search</legend>
+					<legend>{ t( 'Select version or search' ) }</legend>
 					<input
 						type="text"
-						placeholder="Search versions..."
+						placeholder={ t( 'Search versions...' ) }
 						value={ searchQuery }
 						onChange={ ( e ) => setSearchQuery( e.target.value ) }
 						className={ styles.searchInput }
@@ -181,7 +184,7 @@ const Versions = ( { initialView = false } ) => {
 								}
 							} }
 						>
-							Clear all
+							{ t( 'Clear all' ) }
 						</a>
 					) }
 				</div>
@@ -189,11 +192,7 @@ const Versions = ( { initialView = false } ) => {
 				{ Object.keys( bible.Data.tongues ).map( ( key ) => {
 					const languageName = bible.Data.tongues[ key ];
 					const query = searchQuery.toLowerCase();
-					const versionsForLanguage = allVersions.filter(
-						( versionForLanguage ) =>
-							bible.Data.supportedVersions[ versionForLanguage ]
-								.tongue === key
-					);
+					const versionsForLanguage = versionsByTongue[ key ];
 					const visibleVersionsForLanguage =
 						versionsForLanguage.filter( ( versionForLanguage ) => {
 							const versionData =

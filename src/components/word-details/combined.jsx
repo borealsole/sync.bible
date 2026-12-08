@@ -1,23 +1,26 @@
 // External
 import React, { useState, useMemo, useRef } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector, shallowEqual } from 'react-redux';
 import PropTypes from 'prop-types';
 
 // Internal
-import { setTrayVisibilityFilter } from '../../actions';
 import Collapsible from '../collapsible';
-import JoinFull from '../svg/join-full';
 import SortGroupResults from '../sort-group-results';
 import { getCombinedResults } from '../../lib/reference';
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view';
+import { useTranslate } from '../../lib/i18n';
 
 const CombinedResults = ( { type } ) => {
-	const dispatch = useDispatch();
+	const t = useTranslate();
 	const [ open, setOpen ] = useState( false );
 	const collapsibleRef = useRef( null );
-	const words = useSelector( ( state ) => {
-		return state.list.filter( ( { listType } ) => listType === type );
-	} );
+	const words = useSelector(
+		( state ) =>
+			state.list.filter( ( { listType } ) => listType === type ),
+		// The filter makes a new array each time, so compare its items, or
+		// this re-renders on every store update.
+		shallowEqual
+	);
 
 	// Scroll into view when this panel is opened
 	useScrollIntoView( collapsibleRef, open );
@@ -55,21 +58,7 @@ const CombinedResults = ( { type } ) => {
 			open={ open }
 			onToggle={ () => setOpen( ! open ) }
 			className="collapse"
-			header={
-				<div>
-					Combined{ ' ' }
-					<a
-						onClick={ ( event ) => {
-							event.stopPropagation();
-							dispatch(
-								setTrayVisibilityFilter( 'combinedall' )
-							);
-						} }
-					>
-						<JoinFull />
-					</a>
-				</div>
-			}
+			header={ <div>{ t( 'Combined' ) }</div> }
 		>
 			<SortGroupResults
 				type={ type }

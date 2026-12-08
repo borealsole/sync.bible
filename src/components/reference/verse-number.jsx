@@ -1,32 +1,49 @@
 // External
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector, useDispatch, useStore } from 'react-redux';
 
 // Internal
-import { addToList, addTray, goToReferenceAction } from '../../actions';
+import {
+	addToList,
+	addTray,
+	fetchDataAsync,
+	goToReferenceAction,
+} from '../../actions';
 import styles from './styles.module.scss';
 import Bookmark from '../svg/bookmark';
-import { getCrossReferences } from '../../lib/cross-references';
+import { loadCrossReferences } from '../../lib/load-cross-references';
 
 const VerseNumber = ( { book, chapter, verse, columnIndex } ) => {
 	const dispatch = useDispatch();
-	const data = useSelector( ( state ) => state.data );
+	// Read the data when clicked, rather than re-rendering every verse number
+	// whenever any data loads.
+	const store = useStore();
 	const inSync = useSelector( ( state ) => state.settings.inSync );
 	const targetColumn = useSelector(
 		( state ) => state.settings.targetColumn
 	);
 	const darkMode = useSelector( ( state ) => state.settings.darkMode );
 
-	const addBookmarkAction = () => {
+	const addBookmarkAction = async () => {
 		dispatch( addTray( 'bookmark' ) );
+		// The cross reference lookup code and data are loaded separately,
+		// usually in the background before anyone clicks.
+		const [ { getCrossReferences } ] = await Promise.all( [
+			loadCrossReferences(),
+			dispatch( fetchDataAsync( 'crossReferences' ) ),
+		] );
 		dispatch(
 			addToList( {
 				listType: 'bookmark',
 				data: {
 					reference: { book, chapter, verse },
 				},
-				results: getCrossReferences( data, { book, chapter, verse } ),
+				results: getCrossReferences( store.getState().data, {
+					book,
+					chapter,
+					verse,
+				} ),
 				visible: true,
 			} )
 		);

@@ -1,9 +1,44 @@
-import _ from 'lodash';
-import { uniq, forEach, groupBy, orderBy } from 'lodash';
+import uniq from 'lodash/uniq';
+import forEach from 'lodash/forEach';
+import groupBy from 'lodash/groupBy';
+import orderBy from 'lodash/orderBy';
 import harmonised from '../data/harmonised.js';
 import bible from '../data/bible.js';
 
+// A Strong's number, e.g. H2265 or G26. Used in place of a book name to show
+// every use of that word in a column.
+const wordReferencePattern = /^[HG]\d+[a-z]?$/i;
+
+// A column that lists words. Its word can be empty, when every word has been
+// removed from it.
+export const isWordReference = ( reference ) =>
+	typeof reference?.word === 'string';
+
+// A column's word is Strong's numbers separated by spaces, or empty.
+export const getWords = ( word ) => ( word ? word.split( ' ' ) : [] );
+
+// Turns typed text such as " h2265  g26 " into "H2265 G26", or null if any
+// part of it is not a Strong's number.
+export const parseStrongsNumbers = ( text ) => {
+	const words = String( text ).trim().split( /\s+/ );
+	if ( ! words.every( ( word ) => wordReferencePattern.test( word ) ) ) {
+		return null;
+	}
+	return words.map( ( word ) => word.toUpperCase() ).join( ' ' );
+};
+
 export const createReferenceLink = ( reference ) => {
+	if ( isWordReference( reference ) ) {
+		return (
+			'/' +
+			reference.version +
+			'/' +
+			getWords( reference.word )
+				.map( ( word ) => word + '/' )
+				.join( '' )
+		);
+	}
+
 	let newReference =
 		'/' +
 		reference.version +
@@ -72,6 +107,10 @@ export const mapVersionToData = ( book, version ) => {
 };
 
 export const getReferenceText = ( referenceObject ) => {
+	if ( isWordReference( referenceObject ) ) {
+		return referenceObject.word;
+	}
+
 	return (
 		referenceObject &&
 		referenceObject.book +
@@ -251,11 +290,10 @@ export const calculateCommonWords = ( reference, data, limit = Infinity ) => {
 			}
 		} );
 
-		return _( counted )
-			.toPairs( counted )
-			.orderBy( [ 1 ], [ 'desc' ] )
-			.fromPairs()
-			.value();
+		// Most used first.
+		return Object.fromEntries(
+			Object.entries( counted ).sort( ( a, b ) => b[ 1 ] - a[ 1 ] )
+		);
 	}
 };
 
@@ -283,6 +321,24 @@ export const getReferenceFromHashFragment = function ( hash ) {
 
 	if ( ! reference[ 1 ] || reference[ 1 ] === '' ) {
 		return null;
+	}
+
+	// A version with nothing after it is an empty word list.
+	if ( ! reference[ 2 ] ) {
+		return { version: reference[ 1 ], word: '' };
+	}
+
+	if ( wordReferencePattern.test( reference[ 2 ] ) ) {
+		const words = reference
+			.slice( 2 )
+			.filter( ( part ) => wordReferencePattern.test( part ) );
+		return {
+			version: reference[ 1 ],
+			// Drop repeats, e.g. from a hand-edited URL.
+			word: [ ...new Set( words.map( ( word ) => word.toUpperCase() ) ) ].join(
+				' '
+			),
+		};
 	}
 
 	const version = reference[ 1 ],
@@ -441,6 +497,40 @@ export const goToReferenceHelper = (
 	}
 };
 
+// Show every use of a word: in all columns when in sync, otherwise only in
+// the target column. Each column keeps its own version. `mode` says what to do
+// with a column that already lists words: 'replace' them, 'add' this word to
+// them, or 'remove' this word from them.
+export const goToWordHelper = (
+	stateReference,
+	word,
+	index,
+	inSync = false,
+	mode = 'replace'
+) => {
+	const newReference = stateReference.map( ( reference, key ) => {
+		if ( ! inSync && key !== parseInt( index ) ) {
+			return reference;
+		}
+
+		if ( mode === 'replace' || ! isWordReference( reference ) ) {
+			return { version: reference.version, word };
+		}
+
+		const currentWords = getWords( reference.word );
+		const newWords =
+			mode === 'add'
+				? [ ...new Set( [ ...currentWords, ...getWords( word ) ] ) ]
+				: currentWords.filter(
+						( currentWord ) => ! getWords( word ).includes( currentWord )
+				  );
+
+		return { version: reference.version, word: newWords.join( ' ' ) };
+	} );
+
+	return getHashFromStateReference( newReference );
+};
+
 export const addColumnHelper = ( stateReference, version = '' ) => {
 	if ( stateReference.length < 1 ) {
 		return createReferenceLink( getRandomReference( version ) );
@@ -466,6 +556,13 @@ export const deleteColumnByIndexHelper = ( stateReference, index ) => {
 
 export const getSyncReference = ( stateReference ) => {
 	const syncedReference = stateReference.map( ( reference ) => {
+		if ( isWordReference( stateReference[ 0 ] ) ) {
+			return {
+				version: reference.version,
+				word: stateReference[ 0 ].word,
+			};
+		}
+
 		let newSyncedReference = {
 			book: stateReference[ 0 ].book,
 			chapter: stateReference[ 0 ].chapter,

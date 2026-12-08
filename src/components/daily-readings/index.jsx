@@ -1,23 +1,28 @@
 // External
-import { useState, Fragment } from 'react';
+import { useEffect, useState, Fragment } from 'react';
+import PropTypes from 'prop-types';
 
 // Internal
 import DailyReadingLink from './daily-reading-link';
 import styles from './styles.module.scss';
-import dailyReadings from '../../data/cdrplan.min.js';
+import { useLocale } from '../../lib/i18n';
 
-const getMonthName = ( monthNumber ) => {
+const getMonthName = ( monthNumber, locale ) => {
 	const month = new Date( 1970, monthNumber, 1 );
-	return month.toLocaleString( 'default', { month: 'long' } );
+	try {
+		return month.toLocaleString( locale, { month: 'long' } );
+	} catch {
+		return month.toLocaleString( 'default', { month: 'long' } );
+	}
 };
 
-const getMonths = () => {
+const getMonths = ( locale ) => {
 	let monthNumber = 0;
 	const months = [];
 	while ( monthNumber < 12 ) {
 		months[ monthNumber ] = (
 			<option key={ monthNumber } value={ monthNumber }>
-				{ getMonthName( monthNumber ) }
+				{ getMonthName( monthNumber, locale ) }
 			</option>
 		);
 		monthNumber++;
@@ -40,7 +45,28 @@ function getDaysIntoYear( date ) {
 	);
 }
 
-export default function DailyReadings() {
+// The reading plan is split out of the main script and loaded when the tray is
+// first opened.
+let dailyReadingsPromise;
+const loadDailyReadings = () => {
+	if ( ! dailyReadingsPromise ) {
+		dailyReadingsPromise = import( '../../data/cdrplan.min.js' ).then(
+			( module ) => module.default
+		);
+	}
+	return dailyReadingsPromise;
+};
+
+export default function DailyReadings( { isActive } ) {
+	const locale = useLocale();
+	const [ dailyReadings, setDailyReadings ] = useState( null );
+
+	useEffect( () => {
+		if ( isActive && ! dailyReadings ) {
+			loadDailyReadings().then( setDailyReadings );
+		}
+	}, [ isActive, dailyReadings ] );
+
 	const [ selectedMonth, setSelectedMonth ] = useState(
 		new Date().getMonth()
 	);
@@ -59,6 +85,10 @@ export default function DailyReadings() {
 
 	const selectedDate = new Date( 1970, selectedMonth, selectedDay );
 	const daysIntoYear = getDaysIntoYear( selectedDate );
+
+	if ( ! dailyReadings ) {
+		return null;
+	}
 
 	const dailyReadingsList = dailyReadings[ daysIntoYear - 1 ].Readings.map(
 		( reading, key ) => {
@@ -93,7 +123,7 @@ export default function DailyReadings() {
 					setSelectedMonth( event.target.value );
 				} }
 			>
-				{ getMonths() }
+				{ getMonths( locale ) }
 			</select>
 			<select
 				className={ styles.day }
@@ -108,3 +138,7 @@ export default function DailyReadings() {
 		</div>
 	);
 }
+
+DailyReadings.propTypes = {
+	isActive: PropTypes.bool,
+};

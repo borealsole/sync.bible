@@ -1,5 +1,5 @@
 // External
-import React, { useEffect, useCallback, useState } from 'react';
+import React, { Activity, useEffect, useCallback, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import classnames from 'classnames';
 import PropTypes from 'prop-types';
@@ -10,15 +10,18 @@ import { mapVersionToData } from '../../lib/reference';
 import TrayHeaderButtons from './tray-header-buttons';
 import VersionSelect from '../version-select';
 import LibraryBooksSvg from '../svg/library-books';
+import GridSvg from '../svg/grid';
 import styles from './styles.module.scss';
 import {
 	TRAY_WIDTH,
 	TRAY_Z_INDEX_BASE,
 	TRAY_Z_INDEX_INACTIVE,
 } from '../../constants/dimensions';
+import { useTranslate } from '../../lib/i18n';
 
 const TrayList = ( { trays, sidebarWidth } ) => {
 	const dispatch = useDispatch();
+	const t = useTranslate();
 	const activeTrays = useSelector( ( state ) => state.trays );
 	const interfaceLanguage = useSelector(
 		( state ) => state.settings.interfaceLanguage
@@ -58,6 +61,22 @@ const TrayList = ( { trays, sidebarWidth } ) => {
 		return itemsOfType.some( ( item ) => userInterface[ item.id ] );
 	};
 
+	// Opens the word grid with every word in the Words tray selected.
+	const openWordGrid = () => {
+		const words = [
+			...new Set(
+				list
+					.filter( ( item ) => item.listType === 'word' )
+					.map( ( item ) => item.data.lemma )
+			),
+		];
+		window.open(
+			`wordgrid/?strongs=${ words.join( '+' ) }`,
+			'_blank',
+			'noopener'
+		);
+	};
+
 	const changeInterfaceLanguage = useCallback(
 		( event ) => {
 			dispatch( settingsChange( event.target.name, event.target.value ) );
@@ -75,6 +94,15 @@ const TrayList = ( { trays, sidebarWidth } ) => {
 			dispatch( fetchData( ntData ) );
 		}
 	}, [ interfaceLanguage, dispatch ] );
+
+	// Render every panel once before hiding the closed ones, as before, so
+	// their effects run with the panel closed. Otherwise the first time a
+	// panel was opened after a reload, its open items would all count as
+	// newly shown (e.g. useScrollIntoView would scroll to them).
+	const [ hasMounted, setHasMounted ] = useState( false );
+	useEffect( () => {
+		setHasMounted( true );
+	}, [] );
 
 	return trays.map( ( tray ) => {
 		const isActive = activeTrays.includes( tray.id );
@@ -102,13 +130,14 @@ const TrayList = ( { trays, sidebarWidth } ) => {
 				} }
 			>
 				<div className={ styles.trayHeader }>
-					<h3 className={ styles.trayTitle }>{ tray.text }</h3>
+					<h3 className={ styles.trayTitle }>
+						{ t( tray.text ) }
+					</h3>
 					<div className={ styles.trayHeaderRight }>
 						{ [
 							'word',
 							'search',
 							'bookmark',
-							'combinedall',
 						].includes( tray.id ) &&
 							hasTrayItems && (
 								<div className={ styles.versionMenuControl }>
@@ -117,7 +146,7 @@ const TrayList = ( { trays, sidebarWidth } ) => {
 										type="button"
 										tabIndex={ -1 }
 										aria-hidden="true"
-										title="Select language"
+										title={ t( 'Select language' ) }
 									>
 										<LibraryBooksSvg />
 									</button>
@@ -125,19 +154,36 @@ const TrayList = ( { trays, sidebarWidth } ) => {
 										value={ interfaceLanguage }
 										name="interfaceLanguage"
 										onChange={ changeInterfaceLanguage }
-										ariaLabel="Select language"
+										ariaLabel={ t( 'Select language' ) }
 									/>
 								</div>
 							) }
+						{ tray.id === 'word' && hasTrayItems && (
+							<button
+								className={ styles.trayHeaderButton }
+								type="button"
+								onClick={ openWordGrid }
+								title={ t( 'Open in word grid' ) }
+							>
+								<GridSvg />
+							</button>
+						) }
 						<TrayHeaderButtons
 							trayId={ tray.id }
-							trayText={ tray.text }
+							trayText={ t( tray.text ) }
 							hasListItems={ hasListItems }
 							hasOpenItems={ hasOpenItemsForTray( tray.id ) }
 						/>
 					</div>
 				</div>
-				<tray.component isActive={ isActive } />
+				{ /* Closed panels stay mounted, keeping their state, but React
+				only updates them when it's idle, so they don't slow down
+				changing chapter or opening another panel. */ }
+				<Activity
+					mode={ isActive || ! hasMounted ? 'visible' : 'hidden' }
+				>
+					<tray.component isActive={ isActive } />
+				</Activity>
 			</div>
 		);
 	} );
