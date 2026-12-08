@@ -14,9 +14,11 @@ import { getVersionLanguage, toSpeechLanguage } from './languages';
  * Each source describes one recording (or the device voice) for a version:
  * {
  *   id: string,            unique id, used to remember the chosen source
- *   label: string,         shown in the player
+ *   label: string,         shown in the player, in English; it's the key for the interface
+ *                          translations in src/locales, with {placeholders} filled from labelVars
+ *   labelVars: object,     optional values for the label's placeholders
  *   type: 'file' | 'speech',
- *   note: string,          optional caveat shown in the player
+ *   note: string,          optional caveat shown in the player (also a translation key)
  *   getChapter: async ( { book, chapter } ) => ( { url, timestamps } ) // type 'file' only
  *   lang: string,          BCP 47 language for the speech synthesiser // type 'speech' only
  * }
@@ -57,8 +59,9 @@ function getOpenBibleSources( version ) {
 	return recordings.map( ( { folder, suffix, narrator } ) => ( {
 		id: `openbible:${ folder }`,
 		label: narrator
-			? `${ version } read by ${ narrator }`
-			: `${ version } (openbible.com)`,
+			? '{version} read by {narrator}'
+			: '{version} (openbible.com)',
+		labelVars: { version, narrator },
 		type: 'file',
 		getChapter: async ( { book, chapter } ) => {
 			const bookIndex = getBookIndex( book );
@@ -86,19 +89,22 @@ const GBT_RECORDINGS = [
 		id: 'HEB',
 		testament: 'OT',
 		language: 'hbo',
-		label: 'Hebrew read by Abraham Shmueloff',
+		label: 'Hebrew read by {narrator}',
+		narrator: 'Abraham Shmueloff',
 	},
 	{
 		id: 'RDB',
 		testament: 'OT',
 		language: 'hbo',
-		label: 'Hebrew read by Rabbi Dan Beeri',
+		label: 'Hebrew read by {narrator}',
+		narrator: 'Rabbi Dan Beeri',
 	},
 	{
 		id: 'TK',
 		testament: 'NT',
 		language: 'grc',
-		label: 'Textus Receptus read by Theo Karvounakis (modern pronunciation)',
+		label: 'Textus Receptus read by {narrator} (modern pronunciation)',
+		narrator: 'Theo Karvounakis',
 		// The versions that are this text, others get a note that the wording may differ.
 		versions: [ 'TR', 'Elzevir', 'grctreb' ],
 		note: 'This recording reads the Textus Receptus, which differs from this text in places.',
@@ -107,7 +113,8 @@ const GBT_RECORDINGS = [
 		id: 'JH',
 		testament: 'NT',
 		language: 'grc',
-		label: 'Statistical Restoration GNT read by Jonathan Hohstadt',
+		label: 'Statistical Restoration GNT read by {narrator}',
+		narrator: 'Jonathan Hohstadt',
 		versions: [ 'StatResGNT', 'grcsr2022eb' ],
 		note: 'This recording reads the Statistical Restoration Greek New Testament, which differs from this text in places.',
 	},
@@ -183,6 +190,7 @@ async function getGbtSources( version, book ) {
 		.map( ( recording ) => ( {
 			id: `gbt:${ recording.id }`,
 			label: recording.label,
+			labelVars: { narrator: recording.narrator },
 			type: 'file',
 			note:
 				recording.versions && ! recording.versions.includes( version )

@@ -9,6 +9,7 @@ import styles from './styles.module.scss';
 import { audioPlayer } from '../../lib/audio/player';
 import { getBookIndex } from '../../lib/audio/books';
 import { audioAvailability } from '../../lib/audio/availability';
+import { useTranslate } from '../../lib/i18n';
 
 /** Button to listen to a chapter, starting from an optional verse */
 export default function AudioButton( {
@@ -19,6 +20,7 @@ export default function AudioButton( {
 	fill,
 } ) {
 	const store = useStore();
+	const t = useTranslate();
 	// Books without a single canonical chapter (e.g. the Harmony) have no audio.
 	const hasBook = getBookIndex( book ) > -1;
 	const isAvailable = useSyncExternalStore( audioAvailability.subscribe, () =>
@@ -48,7 +50,9 @@ export default function AudioButton( {
 	};
 
 	const title =
-		verse > 1 ? `Listen from verse ${ verse }` : 'Listen to this chapter';
+		verse > 1
+			? t( 'Listen from verse {verse}', { verse } )
+			: t( 'Listen to this chapter' );
 
 	return (
 		<a

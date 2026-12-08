@@ -14,6 +14,7 @@ import CloseSvg from '../svg/close';
 import styles from './styles.module.scss';
 import { DOCK_HEIGHT } from '../../constants/dimensions';
 import { useTrayDimensions } from '../../hooks/useTrayDimensions';
+import { useTranslate } from '../../lib/i18n';
 
 const RATES = [ 0.75, 1, 1.25, 1.5, 2 ];
 
@@ -33,6 +34,7 @@ export default function AudioPlayer() {
 		continuous,
 	} = useSyncExternalStore( audioPlayer.subscribe, audioPlayer.getState );
 	const data = useSelector( ( state ) => state.data );
+	const t = useTranslate();
 	const { isMobile, customWidth, activeTraysCount } = useTrayDimensions();
 
 	// Line up with the reference columns, clear of the navigation and trays.
@@ -90,7 +92,7 @@ export default function AudioPlayer() {
 		<div
 			className={ styles.audioPlayer }
 			role="region"
-			aria-label="Audio"
+			aria-label={ t( 'Audio' ) }
 			style={ { left } }
 			ref={ playerRef }
 		>
@@ -99,7 +101,7 @@ export default function AudioPlayer() {
 					type="button"
 					onClick={ () => audioPlayer.changeChapter( -1 ) }
 					disabled={ chapter <= 1 }
-					title="Previous chapter"
+					title={ t( 'Previous chapter' ) }
 				>
 					<SkipPreviousSvg fill="currentColor" />
 				</button>
@@ -109,7 +111,7 @@ export default function AudioPlayer() {
 						isPlaying ? audioPlayer.pause() : audioPlayer.resume()
 					}
 					disabled={ status === 'loading' || ! source }
-					title={ isPlaying ? 'Pause' : 'Play' }
+					title={ isPlaying ? t( 'Pause' ) : t( 'Play' ) }
 				>
 					{ isPlaying ? (
 						<PauseSvg fill="currentColor" />
@@ -121,7 +123,7 @@ export default function AudioPlayer() {
 					type="button"
 					onClick={ () => audioPlayer.changeChapter( 1 ) }
 					disabled={ chapter >= getNumberOfChapters( book ) }
-					title="Next chapter"
+					title={ t( 'Next chapter' ) }
 				>
 					<SkipNextSvg fill="currentColor" />
 				</button>
@@ -132,15 +134,26 @@ export default function AudioPlayer() {
 					{ title }{ ' ' }
 					<span className={ styles.version }>{ version }</span>
 					{ status === 'loading' && (
-						<span className={ styles.status }> Loading…</span>
+						<span className={ styles.status }>
+							{ ' ' }
+							{ t( 'Loading…' ) }
+						</span>
 					) }
 				</div>
-				{ error && <div className={ styles.error }>{ error }</div> }
+				{ error && (
+					<div className={ styles.error } dir="auto">
+						{ t( error ) }
+					</div>
+				) }
 				{ ! error && notice && (
-					<div className={ styles.notice }>{ notice }</div>
+					<div className={ styles.notice } dir="auto">
+						{ t( notice ) }
+					</div>
 				) }
 				{ ! error && source?.note && (
-					<div className={ styles.notice }>{ source.note }</div>
+					<div className={ styles.notice } dir="auto">
+						{ t( source.note ) }
+					</div>
 				) }
 			</div>
 
@@ -151,11 +164,11 @@ export default function AudioPlayer() {
 						onChange={ ( event ) =>
 							audioPlayer.setSource( event.target.value )
 						}
-						title="Recording"
+						title={ t( 'Recording' ) }
 					>
-						{ sources.map( ( { id, label } ) => (
-							<option key={ id } value={ id }>
-								{ label }
+						{ sources.map( ( { id, label, labelVars } ) => (
+							<option key={ id } value={ id } dir="auto">
+								{ t( label, labelVars ) }
 							</option>
 						) ) }
 					</select>
@@ -165,7 +178,7 @@ export default function AudioPlayer() {
 					onChange={ ( event ) =>
 						audioPlayer.setRate( parseFloat( event.target.value ) )
 					}
-					title="Speed"
+					title={ t( 'Speed' ) }
 				>
 					{ RATES.map( ( value ) => (
 						<option key={ value } value={ value }>
@@ -173,7 +186,7 @@ export default function AudioPlayer() {
 						</option>
 					) ) }
 				</select>
-				<label title="Carry on to the next chapter">
+				<label title={ t( 'Carry on to the next chapter' ) }>
 					<input
 						type="checkbox"
 						checked={ continuous }
@@ -181,12 +194,12 @@ export default function AudioPlayer() {
 							audioPlayer.setContinuous( event.target.checked )
 						}
 					/>
-					Continue
+					<span dir="auto">{ t( 'Continue' ) }</span>
 				</label>
 				<button
 					type="button"
 					onClick={ () => audioPlayer.stop() }
-					title="Close"
+					title={ t( 'Close' ) }
 					className={ styles.close }
 				>
 					<CloseSvg />

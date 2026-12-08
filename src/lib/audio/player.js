@@ -11,6 +11,9 @@ import { mapVersionToData } from '../reference';
 
 const PREFERRED_SOURCE_KEY = 'audioSourcePreferences';
 
+// `error` and `notice` hold English text, which the player translates when it
+// shows them (see src/locales).
+
 const initialState = {
 	status: 'idle', // idle | loading | playing | paused | error
 	book: null,

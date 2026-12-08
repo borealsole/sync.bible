@@ -10,6 +10,8 @@ Some have verse timings, others don't.
 
 The code lives in `src/lib/audio` (sources and the player) and `src/components/audio-player` / `src/components/audio-button` (UI).
 
+The player's text follows the interface language, like the rest of the app. Its strings, including recording names, notes and error messages, are keyed by their English text in `src/locales`. Narrators' names are passed in as `{narrator}` so they aren't translated. When adding a recording or a message, add its English text to every locale file.
+
 ## Sources
 
 Sources are tried in this order for the version being read. The first one available is used, and the user's choice is remembered per version.
