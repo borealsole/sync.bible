@@ -82,7 +82,10 @@ function getOpenBibleSources( version ) {
  * served through CloudFront. The verse timings are copied into
  * public/audio-timings/gbt by scripts/fetch-gbt-audio-timings.js.
  */
-const GBT_BASE_URL = 'https://d27klxkmkurpui.cloudfront.net/audio/v1';
+// Our CloudFront distribution. It sends CORS headers, so these files can be
+// saved for offline listening (see offline.js and public/sw.js).
+export const GBT_ORIGIN = 'https://d27klxkmkurpui.cloudfront.net';
+const GBT_BASE_URL = `${ GBT_ORIGIN }/audio/v1`;
 const GBT_TIMINGS_PATH = 'audio-timings/gbt';
 const GBT_RECORDINGS = [
 	{
@@ -159,6 +162,12 @@ function getGbtTimings( recording, bookCode ) {
 	return gbtTimingsCache.get( url );
 }
 
+function getGbtChapterUrl( recording, bookCode, chapter ) {
+	return `${ GBT_BASE_URL }/${ recording.testament }/${
+		recording.id
+	}/${ bookCode }/${ String( chapter ).padStart( 3, '0' ) }.mp3`;
+}
+
 // Global Bible Tools use title-cased USFM codes, e.g. "Gen", "1Sa".
 function getGbtBookCode( book ) {
 	const code = USFM_CODES[ getBookIndex( book ) ];
@@ -215,16 +224,82 @@ async function getGbtSources( version, book ) {
 				} );
 
 				return {
-					url: `${ GBT_BASE_URL }/${ recording.testament }/${
-						recording.id
-					}/${ chapterBookCode }/${ String( chapter ).padStart(
-						3,
-						'0'
-					) }.mp3`,
+					url: getGbtChapterUrl(
+						recording,
+						chapterBookCode,
+						chapter
+					),
 					timestamps,
 				};
 			},
 		} ) );
+}
+
+/**
+ * The files to save to listen to a book offline, or null if the recording
+ * can't be saved (only our own Global Bible Tools copies can).
+ *
+ * @param {string} sourceId An audio source id, e.g. "gbt:HEB".
+ * @param {string} book     A book name as used in references, e.g. "Genesis".
+ * @return {Promise<Object|null>} { key, label, labelVars, book, urls, timingsUrl, bytes }
+ */
+export async function getOfflineBook( sourceId, book ) {
+	const recording = GBT_RECORDINGS.find(
+		( { id } ) => sourceId === `gbt:${ id }`
+	);
+	const bookCode = getGbtBookCode( book );
+	if ( ! recording || ! bookCode ) {
+		return null;
+	}
+
+	let index, timings;
+	try {
+		index = await getGbtIndex();
+		if ( ! index[ recording.id ]?.books.includes( bookCode ) ) {
+			return null;
+		}
+		timings = await getGbtTimings( recording.id, bookCode );
+	} catch ( error ) {
+		console.warn( error );
+		return null;
+	}
+
+	return {
+		key: `${ recording.id }/${ bookCode }`,
+		label: recording.label,
+		labelVars: { narrator: recording.narrator },
+		book,
+		urls: timings
+			.map( ( verses, chapterIndex ) =>
+				verses
+					? getGbtChapterUrl( recording, bookCode, chapterIndex + 1 )
+					: null
+			)
+			.filter( Boolean ),
+		// Saved with the audio so verse timings work offline after an app update.
+		timingsUrl: `${ GBT_TIMINGS_PATH }/${ recording.id }/${ bookCode }.json`,
+		bytes: index[ recording.id ].sizes?.[ bookCode ] || 0,
+	};
+}
+
+/**
+ * The same as getOfflineBook, from the key it returns, e.g. "HEB/Gen".
+ *
+ * @param {string} key Recording id and book code.
+ * @return {Promise<Object|null>} See getOfflineBook.
+ */
+export function getOfflineBookByKey( key ) {
+	const [ recordingId, bookCode ] = key.split( '/' );
+	const bookIndex = USFM_CODES.findIndex(
+		( code ) => code[ 0 ] + code.slice( 1 ).toLowerCase() === bookCode
+	);
+	if ( bookIndex === -1 ) {
+		return Promise.resolve( null );
+	}
+	return getOfflineBook(
+		`gbt:${ recordingId }`,
+		bible.Data.books[ bookIndex ][ 0 ]
+	);
 }
 
 /**

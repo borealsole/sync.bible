@@ -213,5 +213,20 @@
 	"No audio is available for this version.": "この訳には音声がありません。",
 	"The text for this chapter hasn’t loaded yet.": "この章の本文はまだ読み込まれていません。",
 	"This recording doesn’t have verse timings, so it starts at the beginning of the chapter.": "この録音には節ごとの時間情報がないため、章の最初から再生します。",
-	"This chapter hasn’t been recorded yet.": "この章はまだ録音されていません。"
+	"This chapter hasn’t been recorded yet.": "この章はまだ録音されていません。",
+	"Offline listening": "オフライン再生",
+	"Downloading… {done} of {total}": "ダウンロード中… {done} / {total}",
+	"Downloaded": "ダウンロード済み",
+	"Remove": "削除",
+	"Download ({size})": "ダウンロード（{size}）",
+	"This recording can’t be downloaded for offline listening.": "この録音はオフライン再生用にダウンロードできません。",
+	"The download stopped. Check your connection and try again.": "ダウンロードが中断されました。接続を確認してもう一度お試しください。",
+	"Downloaded books": "ダウンロード済みの書",
+	"No books downloaded yet.": "まだダウンロードした書はありません。",
+	"Offline audio is using {used}. {free} available.": "オフライン音声の使用量：{used}。空き容量：{free}。",
+	"Offline audio is using {used}.": "オフライン音声の使用量：{used}。",
+	"Data saver is on, so chapters you play aren’t kept for offline listening.": "データセーバーがオンのため、聞いた章はオフライン再生用に保存されません。",
+	"Chapters you play are also kept for offline listening, up to {limit}.": "聞いた章もオフライン再生用に保存されます（最大 {limit}）。",
+	"Your browser may remove offline audio if your device runs low on space.": "端末の空き容量が少なくなると、ブラウザがオフライン音声を削除することがあります。",
+	"You’re offline, and this chapter hasn’t been saved for offline listening.": "オフラインです。この章はオフライン再生用に保存されていません。"
 }

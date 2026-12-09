@@ -7,6 +7,10 @@
 #
 # Usage: scripts/mirror-gbt-audio.sh <bucket> [aws-profile]
 #
+# Only mirror recordings we're licensed to let listeners keep copies of: the
+# app lets people save anything served from this bucket for offline listening
+# (see "Offline listening" in docs/audio.md).
+#
 # Books already in the bucket are skipped, so it can be re-run to pick up new
 # recordings. Afterwards run scripts/fetch-gbt-audio-timings.js to update the
 # verse timings in the app.

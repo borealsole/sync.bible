@@ -213,5 +213,20 @@
 	"No audio is available for this version.": "برای این ترجمه صوتی موجود نیست.",
 	"The text for this chapter hasn’t loaded yet.": "متن این باب هنوز بارگذاری نشده است.",
 	"This recording doesn’t have verse timings, so it starts at the beginning of the chapter.": "این ضبط زمان‌بندی آیه‌ها را ندارد، پس از ابتدای باب شروع می‌شود.",
-	"This chapter hasn’t been recorded yet.": "این باب هنوز ضبط نشده است."
+	"This chapter hasn’t been recorded yet.": "این باب هنوز ضبط نشده است.",
+	"Offline listening": "شنیدن آفلاین",
+	"Downloading… {done} of {total}": "در حال بارگیری… {done} از {total}",
+	"Downloaded": "بارگیری شد",
+	"Remove": "حذف",
+	"Download ({size})": "بارگیری ({size})",
+	"This recording can’t be downloaded for offline listening.": "این ضبط را نمی‌توان برای شنیدن آفلاین بارگیری کرد.",
+	"The download stopped. Check your connection and try again.": "بارگیری متوقف شد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
+	"Downloaded books": "کتاب‌های بارگیری‌شده",
+	"No books downloaded yet.": "هنوز هیچ کتابی بارگیری نشده است.",
+	"Offline audio is using {used}. {free} available.": "صوت آفلاین {used} فضا گرفته است. {free} فضای آزاد.",
+	"Offline audio is using {used}.": "صوت آفلاین {used} فضا گرفته است.",
+	"Data saver is on, so chapters you play aren’t kept for offline listening.": "صرفه‌جویی در داده روشن است، پس بابی که می‌شنوید برای شنیدن آفلاین نگه داشته نمی‌شود.",
+	"Chapters you play are also kept for offline listening, up to {limit}.": "بابی که می‌شنوید هم برای شنیدن آفلاین نگه داشته می‌شود، تا {limit}.",
+	"Your browser may remove offline audio if your device runs low on space.": "اگر فضای دستگاه شما کم شود، مرورگر ممکن است صوت آفلاین را حذف کند.",
+	"You’re offline, and this chapter hasn’t been saved for offline listening.": "شما آفلاین هستید و این باب برای شنیدن آفلاین ذخیره نشده است."
 }

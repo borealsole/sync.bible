@@ -1,5 +1,5 @@
 // External
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useSelector } from 'react-redux';
 
 // Internal
@@ -11,6 +11,8 @@ import PauseSvg from '../svg/pause';
 import SkipPreviousSvg from '../svg/skip-previous';
 import SkipNextSvg from '../svg/skip-next';
 import CloseSvg from '../svg/close';
+import DownloadSvg from '../svg/download';
+import OfflinePanel from './offline-panel';
 import styles from './styles.module.scss';
 import { DOCK_HEIGHT } from '../../constants/dimensions';
 import { useTrayDimensions } from '../../hooks/useTrayDimensions';
@@ -38,6 +40,7 @@ export default function AudioPlayer() {
 		( state ) => state.settings.interfaceLanguage
 	);
 	const t = useTranslate();
+	const [ showOffline, setShowOffline ] = useState( false );
 	const { isMobile, customWidth, activeTraysCount } = useTrayDimensions();
 
 	// Line up with the reference columns, clear of the navigation and trays.
@@ -203,6 +206,15 @@ export default function AudioPlayer() {
 				</label>
 				<button
 					type="button"
+					onClick={ () => setShowOffline( ! showOffline ) }
+					title={ t( 'Offline listening' ) }
+					aria-expanded={ showOffline }
+					className={ showOffline ? styles.active : null }
+				>
+					<DownloadSvg />
+				</button>
+				<button
+					type="button"
 					onClick={ () => audioPlayer.stop() }
 					title={ t( 'Close' ) }
 					className={ styles.close }
@@ -210,6 +222,10 @@ export default function AudioPlayer() {
 					<CloseSvg />
 				</button>
 			</div>
+
+			{ showOffline && (
+				<OfflinePanel sourceId={ sourceId } book={ book } />
+			) }
 		</div>
 	);
 }

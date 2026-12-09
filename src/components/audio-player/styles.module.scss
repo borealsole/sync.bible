@@ -96,6 +96,50 @@
 	}
 }
 
+.active {
+	background-color: var(--accent) !important;
+	color: #222 !important;
+}
+
+// Offline listening, shown as a full-width row inside the player.
+.offline-panel {
+	border-top: 1px solid var(--mid);
+	flex: 1 1 100%;
+	padding-top: 8px;
+
+	p {
+		margin: 4px 0;
+	}
+
+	button {
+		border: 1px solid var(--mid);
+		border-radius: 4px;
+		padding: 2px 8px;
+	}
+}
+
+.offline-heading {
+	font-weight: 600;
+	margin-top: 4px;
+}
+
+.offline-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	margin: 4px 0;
+}
+
+.offline-name {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+.offline-status {
+	color: var(--color-dimmed);
+}
+
 @media ( max-width: 600px ) {
 	.audio-player {
 		gap: 4px 8px;

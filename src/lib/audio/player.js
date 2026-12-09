@@ -1,6 +1,7 @@
 // Internal
 import { getAudioSources, findSpeechVoice } from './sources';
 import { getNumberOfChapters } from './books';
+import { canSaveOffline, rememberPlayedChapter } from './offline';
 import { getVerseText } from '../reference-text';
 import { mapVersionToData } from '../reference';
 
@@ -35,6 +36,9 @@ let state = initialState;
 const listeners = new Set();
 let audioElement = null;
 let timestamps = null;
+// The file playing, and whether it has been kept for offline listening yet.
+let currentUrl = null;
+let rememberedUrl = null;
 let verseTexts = [];
 let versionData = null;
 // Incremented every time playback is (re)started, so stale async work can be ignored.
@@ -82,7 +86,7 @@ function getAudioElement() {
 			if ( audioElement.getAttribute( 'src' ) ) {
 				setState( {
 					status: 'error',
-					error: 'This recording could not be loaded.',
+					error: getLoadError(),
 				} );
 			}
 		} );
@@ -91,7 +95,24 @@ function getAudioElement() {
 	return audioElement;
 }
 
+function getLoadError() {
+	return navigator.onLine === false
+		? 'You’re offline, and this chapter hasn’t been saved for offline listening.'
+		: 'This recording could not be loaded.';
+}
+
 function onTimeUpdate() {
+	// Keep chapters that have been mostly played for offline listening.
+	if (
+		currentUrl &&
+		rememberedUrl !== currentUrl &&
+		audioElement.duration &&
+		audioElement.currentTime / audioElement.duration >= 0.5
+	) {
+		rememberedUrl = currentUrl;
+		rememberPlayedChapter( currentUrl );
+	}
+
 	if ( ! timestamps ) {
 		return;
 	}
@@ -124,6 +145,7 @@ function getCurrentSource() {
 
 function stopEverything() {
 	playId++;
+	currentUrl = null;
 	if ( audioElement ) {
 		audioElement.pause();
 		audioElement.removeAttribute( 'src' );
@@ -233,8 +255,16 @@ async function startChapter( { chapter = state.chapter, verse = 1 } = {} ) {
 		}
 
 		timestamps = chapterAudio.timestamps;
+		currentUrl = chapterAudio.url;
 		const audio = getAudioElement();
-		audio.src = chapterAudio.url;
+		// Our CloudFront files are requested with CORS so they can be saved for
+		// offline listening. Other hosts don't allow it, so they're left alone.
+		if ( canSaveOffline( currentUrl ) ) {
+			audio.crossOrigin = 'anonymous';
+		} else {
+			audio.removeAttribute( 'crossorigin' );
+		}
+		audio.src = currentUrl;
 		audio.playbackRate = state.rate;
 
 		if ( verse > 1 ) {
@@ -259,7 +289,10 @@ async function startChapter( { chapter = state.chapter, verse = 1 } = {} ) {
 		}
 		setState( {
 			status: 'error',
-			error: error?.message || 'This recording could not be loaded.',
+			error:
+				navigator.onLine === false
+					? getLoadError()
+					: error?.message || getLoadError(),
 		} );
 	}
 }

@@ -24,7 +24,7 @@ The primary data points are:
 
 ## Audio
 
-Chapters can be read aloud from any verse. See [docs/audio.md](./docs/audio.md) for the audio sources.
+Chapters can be read aloud from any verse, and the Hebrew and Greek recordings can be downloaded for offline listening. See [docs/audio.md](./docs/audio.md) for the audio sources and how offline listening works.
 
 ## Get involed
 

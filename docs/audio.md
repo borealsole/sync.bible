@@ -7,8 +7,9 @@ Some have verse timings, others don't.
 - Hover over a verse and click the speaker icon under the verse number to listen from that verse.
 - The speaker icons only appear when there's something to play: a recording for the version, or a text-to-speech voice for its language on the device.
 - The player at the bottom of the screen lets you pause, skip chapters, pick a recording, change the speed and carry on to the next chapter automatically.
+- The download button in the player opens **Offline listening**, where you can download a whole book of the Hebrew and Greek recordings, and see and remove downloads. See [Offline listening](#offline-listening).
 
-The code lives in `src/lib/audio` (sources and the player) and `src/components/audio-player` / `src/components/audio-button` (UI).
+The code lives in `src/lib/audio` (sources, the player and offline listening), `src/components/audio-player` / `src/components/audio-button` (UI) and `public/sw.js` (serving saved audio).
 
 The player's text follows the interface language, like the rest of the app. Its strings, including recording names, notes and error messages, are keyed by their English text in `src/locales`. Narrators' names are passed in as `{narrator}` so they aren't translated. When adding a recording or a message, add its English text to every locale file.
 
@@ -45,7 +46,7 @@ scripts/mirror-gbt-audio.sh <bucket> <aws-profile>
 node scripts/fetch-gbt-audio-timings.js
 ```
 
-The verse timings live in `public/audio-timings/gbt` so the player doesn't need CORS access to the bucket.
+The verse timings live in `public/audio-timings/gbt`, so the player has them without fetching anything from the bucket. `index.json` there also records the size of each book's MP3s, which the app shows before an offline download.
 
 To keep costs down, a CloudFront Function (`cloudfront/block-audio-hotlinking.js`, deployed as `sync-bible-block-audio-hotlinking` on the viewer request of the distribution) returns 403 when another website embeds the audio. Requests from sync.bible, localhost and requests with no Referer are allowed. To change it, update the code in CloudFront, test it, then publish it.
 
@@ -53,7 +54,37 @@ The study app's code is public domain (CC0), and Global Bible Tools (contact@eth
 
 #### Christophe Rico (awaiting permission)
 
-Global Bible Tools also publish Christophe Rico's Greek readings of 12 New Testament books (recording id `PCR`). These are owned by the Polis Institute (polisjerusalem.org), and hosting copies needs approval from its Executive Committee, which we are requesting. Until it's approved they are not in the bucket or the app, and `PCR` is excluded in both `scripts/mirror-gbt-audio.sh` and `scripts/fetch-gbt-audio-timings.js`. If permission is granted, remove it from those exclusion lists, re-run both scripts, and add the recording back to `GBT_RECORDINGS` in `src/lib/audio/sources.js`.
+Global Bible Tools also publish Christophe Rico's Greek readings of 12 New Testament books (recording id `PCR`). These are owned by the Polis Institute (polisjerusalem.org), and hosting copies needs approval from its Executive Committee, which we are requesting. Until it's approved they are not in the bucket or the app, and `PCR` is excluded in both `scripts/mirror-gbt-audio.sh` and `scripts/fetch-gbt-audio-timings.js`. If permission is granted, remove it from those exclusion lists, re-run both scripts, and add the recording back to `GBT_RECORDINGS` in `src/lib/audio/sources.js`. Check whether the permission also covers listeners keeping copies on their devices: anything served from our CloudFront can be saved for [offline listening](#offline-listening), so if it doesn't, see the review note there before adding it.
+
+## Offline listening
+
+Audio from our own CloudFront distribution (the Global Bible Tools recordings) can be saved on the listener's device, so it plays offline and repeat listening doesn't download it again. openbible.com doesn't allow other sites to read its files (it sends no CORS headers), so BSB and KJV audio can't be saved; browsers still reuse what they've recently played from their own cache. Text to speech works offline where the device's voice doesn't need a connection.
+
+There are two caches, both kept when the app updates:
+
+| Cache | What goes in it | Limit |
+| --- | --- | --- |
+| `sync.bible.audio.recent` | Chapters that have been at least half played, saved automatically. Skipped when the browser's data saver is on | 100 MB (about 70 chapters), removing the oldest first (`RECENT_LIMIT` in `src/lib/audio/offline.js`) |
+| `sync.bible.audio.downloads` | Whole books the listener chose to download, with their verse timings | None. The listener removes them in the Offline listening panel |
+
+- The Offline listening panel shows each book's size before downloading (e.g. Ruth 4 MB, Genesis 66 MB, Psalms 96 MB in Hebrew), download progress, the downloaded books, how much space offline audio uses and how much the browser has available. Downloading a book that was partly played reuses the chapters already saved.
+- The first download asks the browser to keep its storage (`navigator.storage.persist()`), so it's less likely to be cleared when space runs low. Browsers can still clear it: Safari may remove a site's data after about 7 days without a visit unless the app is added to the home screen. The panel tells listeners this.
+- `public/sw.js` answers requests for saved audio from the caches, including the byte ranges the audio element asks for when it starts or seeks, and fetches anything else from the network as normal. Audio is never pre-cached when the app installs.
+- The app requests our CloudFront files with CORS (`crossOrigin="anonymous"`). openbible.com files are requested without it, because that host doesn't allow it.
+
+### CloudFront CORS
+
+Saving files needs the browser to be allowed to read them, so the distribution has a response headers policy, `sync-bible-audio-cors` (`cloudfront/audio-cors-response-headers-policy.json`), attached to its default behaviour, which also allows `OPTIONS` requests. It allows any origin: the files are public, and the hotlinking function above still refuses other websites. To recreate it:
+
+```sh
+aws cloudfront create-response-headers-policy --response-headers-policy-config file://cloudfront/audio-cors-response-headers-policy.json
+```
+
+Then set `ResponseHeadersPolicyId` on the distribution's default cache behaviour and add `OPTIONS` to its allowed methods.
+
+### Review this if the licensing changes
+
+Offline listening assumes every file served from our CloudFront distribution may be kept by listeners: today these are public domain, or hosted with Global Bible Tools' permission. **If any audio that isn't licensed for listeners to keep copies (for example, licensed for streaming only) is served in future, review this approach before serving it.** Options include serving it from a different host or path that `canSaveOffline()` in `src/lib/audio/offline.js` and `AUDIO_ORIGIN` in `public/sw.js` don't match, or adding a per-recording flag that turns off saving, and checking whether the browser's own cache is acceptable under that licence.
 
 ## Other options considered
 

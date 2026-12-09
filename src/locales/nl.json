@@ -228,5 +228,20 @@
 	"No audio is available for this version.": "Er is geen audio beschikbaar voor deze vertaling.",
 	"The text for this chapter hasn’t loaded yet.": "De tekst van dit hoofdstuk is nog niet geladen.",
 	"This recording doesn’t have verse timings, so it starts at the beginning of the chapter.": "Deze opname heeft geen tijden per vers, dus begint ze aan het begin van het hoofdstuk.",
-	"This chapter hasn’t been recorded yet.": "Dit hoofdstuk is nog niet opgenomen."
+	"This chapter hasn’t been recorded yet.": "Dit hoofdstuk is nog niet opgenomen.",
+	"Offline listening": "Offline luisteren",
+	"Downloading… {done} of {total}": "Downloaden… {done} van {total}",
+	"Downloaded": "Gedownload",
+	"Remove": "Verwijderen",
+	"Download ({size})": "Downloaden ({size})",
+	"This recording can’t be downloaded for offline listening.": "Deze opname kan niet worden gedownload om offline te luisteren.",
+	"The download stopped. Check your connection and try again.": "Het downloaden is gestopt. Controleer je verbinding en probeer het opnieuw.",
+	"Downloaded books": "Gedownloade boeken",
+	"No books downloaded yet.": "Nog geen boeken gedownload.",
+	"Offline audio is using {used}. {free} available.": "Offline audio gebruikt {used}. {free} beschikbaar.",
+	"Offline audio is using {used}.": "Offline audio gebruikt {used}.",
+	"Data saver is on, so chapters you play aren’t kept for offline listening.": "Databesparing staat aan, dus hoofdstukken die je beluistert worden niet bewaard om offline te luisteren.",
+	"Chapters you play are also kept for offline listening, up to {limit}.": "Hoofdstukken die je beluistert worden ook bewaard om offline te luisteren, tot {limit}.",
+	"Your browser may remove offline audio if your device runs low on space.": "Je browser kan offline audio verwijderen als je apparaat bijna vol is.",
+	"You’re offline, and this chapter hasn’t been saved for offline listening.": "Je bent offline en dit hoofdstuk is niet bewaard om offline te luisteren."
 }

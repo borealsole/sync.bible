@@ -231,5 +231,20 @@
 	"No audio is available for this version.": "אין שמע זמין לתרגום הזה.",
 	"The text for this chapter hasn’t loaded yet.": "הטקסט של הפרק הזה עדיין לא נטען.",
 	"This recording doesn’t have verse timings, so it starts at the beginning of the chapter.": "בהקלטה זו אין תזמון לפסוקים, ולכן היא מתחילה בתחילת הפרק.",
-	"This chapter hasn’t been recorded yet.": "הפרק הזה עדיין לא הוקלט."
+	"This chapter hasn’t been recorded yet.": "הפרק הזה עדיין לא הוקלט.",
+	"Offline listening": "האזנה במצב לא מקוון",
+	"Downloading… {done} of {total}": "מוריד… {done} מתוך {total}",
+	"Downloaded": "הורד",
+	"Remove": "הסרה",
+	"Download ({size})": "הורדה ({size})",
+	"This recording can’t be downloaded for offline listening.": "לא ניתן להוריד את ההקלטה הזו להאזנה במצב לא מקוון.",
+	"The download stopped. Check your connection and try again.": "ההורדה נעצרה. בדקו את החיבור ונסו שוב.",
+	"Downloaded books": "ספרים שהורדו",
+	"No books downloaded yet.": "עדיין לא הורדו ספרים.",
+	"Offline audio is using {used}. {free} available.": "שמע לא מקוון תופס {used}. {free} פנויים.",
+	"Offline audio is using {used}.": "שמע לא מקוון תופס {used}.",
+	"Data saver is on, so chapters you play aren’t kept for offline listening.": "חיסכון בנתונים מופעל, ולכן פרקים שאתם מאזינים להם לא נשמרים להאזנה במצב לא מקוון.",
+	"Chapters you play are also kept for offline listening, up to {limit}.": "פרקים שאתם מאזינים להם נשמרים גם להאזנה במצב לא מקוון, עד {limit}.",
+	"Your browser may remove offline audio if your device runs low on space.": "הדפדפן עשוי להסיר שמע לא מקוון אם המקום במכשיר עומד להיגמר.",
+	"You’re offline, and this chapter hasn’t been saved for offline listening.": "אין לכם חיבור, והפרק הזה לא נשמר להאזנה במצב לא מקוון."
 }

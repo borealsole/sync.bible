@@ -12,7 +12,8 @@
  * Each output file is an array of chapters, each an array of verse start
  * times in seconds (null where a verse has no timing). A missing chapter
  * (null) means the chapter hasn't been recorded.
- * index.json lists the books available for each recording.
+ * index.json lists the books available for each recording, and the total size
+ * of each book's MP3s in bytes, which the app shows before an offline download.
  */
 import { Buffer } from 'buffer';
 import { mkdirSync, writeFileSync } from 'fs';
@@ -118,9 +119,17 @@ function decodeTimings( buffer ) {
 }
 
 // Some chapters have timings but no recording, so check each file exists.
-async function audioExists( url ) {
+// Returns the file's size in bytes, or 0 if it doesn't exist.
+async function audioSize( url ) {
 	const response = await fetch( url, { headers: { Range: 'bytes=0-0' } } );
-	return response.ok;
+	if ( ! response.ok ) {
+		return 0;
+	}
+	// e.g. "bytes 0-0/1456483"
+	const total = ( response.headers.get( 'content-range' ) || '' ).split(
+		'/'
+	)[ 1 ];
+	return parseInt( total, 10 ) || 0;
 }
 
 async function main() {
@@ -153,13 +162,18 @@ async function main() {
 		const timings = decodeTimings(
 			Buffer.from( await response.arrayBuffer() )
 		);
+		let bookSize = 0;
 		const chapters = await Promise.all(
 			timings.map( async ( verses, index ) => {
+				if ( ! verses ) {
+					return null;
+				}
 				const file = String( index + 1 ).padStart( 3, '0' ) + '.mp3';
-				return verses &&
-					( await audioExists( `${ BASE_URL }/${ id }/${ file }` ) )
-					? verses
-					: null;
+				const size = await audioSize(
+					`${ BASE_URL }/${ id }/${ file }`
+				);
+				bookSize += size;
+				return size ? verses : null;
 			} )
 		);
 		if ( ! chapters.some( Boolean ) ) {
@@ -173,8 +187,13 @@ async function main() {
 			JSON.stringify( chapters )
 		);
 
-		index[ recording ] = index[ recording ] || { testament, books: [] };
+		index[ recording ] = index[ recording ] || {
+			testament,
+			books: [],
+			sizes: {},
+		};
 		index[ recording ].books.push( book );
+		index[ recording ].sizes[ book ] = bookSize;
 		console.log( `Saved ${ id }` );
 	}
 

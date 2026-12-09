@@ -5,6 +5,13 @@
 const CACHE_VERSION = 'sync.bible.25.ff8b912';
 const DATA_CACHE_VERSION = 'sync.bible.data.dev';
 const CACHE_NAME = CACHE_VERSION;
+
+// Audio saved for offline listening (see src/lib/audio/offline.js, which uses
+// the same names). These aren't versioned, so app updates keep them.
+const AUDIO_CACHES = [ 'sync.bible.audio.downloads', 'sync.bible.audio.recent' ];
+// Our CloudFront distribution. Only files we may let people keep copies of
+// are served from it (see docs/audio.md).
+const AUDIO_ORIGIN = 'https://d27klxkmkurpui.cloudfront.net';
 const DATA_CACHE_NAME = DATA_CACHE_VERSION;
 
 // App files to cache
@@ -68,7 +75,8 @@ self.addEventListener( 'activate', ( event ) => {
 				cacheNames.map( ( cacheName ) => {
 					if (
 						cacheName !== CACHE_NAME &&
-						cacheName !== DATA_CACHE_NAME
+						cacheName !== DATA_CACHE_NAME &&
+						! AUDIO_CACHES.includes( cacheName )
 					) {
 						return caches.delete( cacheName );
 					}
@@ -83,6 +91,12 @@ self.addEventListener( 'activate', ( event ) => {
 // Fetch - serve from cache, fallback to network
 self.addEventListener( 'fetch', ( event ) => {
 	if ( event.request.method !== 'GET' ) {
+		return;
+	}
+
+	// Play audio saved for offline listening, or fetch it as normal.
+	if ( event.request.url.startsWith( AUDIO_ORIGIN + '/audio/' ) ) {
+		event.respondWith( serveAudio( event.request ) );
 		return;
 	}
 
@@ -129,3 +143,66 @@ self.addEventListener( 'fetch', ( event ) => {
 		} )
 	);
 } );
+
+async function findSavedAudio( url ) {
+	for ( const cacheName of AUDIO_CACHES ) {
+		const cache = await caches.open( cacheName );
+		const response = await cache.match( url );
+		if ( response ) {
+			return response;
+		}
+	}
+	return null;
+}
+
+// Answer from a saved file, including the byte ranges the audio element asks
+// for when it starts or seeks, so playback works offline.
+async function serveAudio( request ) {
+	const saved = await findSavedAudio( request.url );
+	if ( ! saved ) {
+		return fetch( request );
+	}
+
+	const blob = await saved.blob();
+	const size = blob.size;
+	const type = saved.headers.get( 'content-type' ) || 'audio/mpeg';
+	const match = /^bytes=(\d*)-(\d*)$/.exec( request.headers.get( 'range' ) || '' );
+
+	if ( ! match ) {
+		return new Response( blob, {
+			status: 200,
+			headers: {
+				'Content-Type': type,
+				'Content-Length': String( size ),
+				'Accept-Ranges': 'bytes',
+			},
+		} );
+	}
+
+	let start, end;
+	if ( match[ 1 ] === '' ) {
+		// The last N bytes.
+		start = Math.max( size - parseInt( match[ 2 ], 10 ), 0 );
+		end = size - 1;
+	} else {
+		start = parseInt( match[ 1 ], 10 );
+		end = match[ 2 ] ? Math.min( parseInt( match[ 2 ], 10 ), size - 1 ) : size - 1;
+	}
+
+	if ( start >= size || start > end ) {
+		return new Response( null, {
+			status: 416,
+			headers: { 'Content-Range': `bytes */${ size }` },
+		} );
+	}
+
+	return new Response( blob.slice( start, end + 1 ), {
+		status: 206,
+		headers: {
+			'Content-Type': type,
+			'Content-Length': String( end - start + 1 ),
+			'Content-Range': `bytes ${ start }-${ end }/${ size }`,
+			'Accept-Ranges': 'bytes',
+		},
+	} );
+}

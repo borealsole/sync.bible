@@ -243,5 +243,20 @@
 	"No audio is available for this version.": "Для цього перекладу немає аудіо.",
 	"The text for this chapter hasn’t loaded yet.": "Текст цього розділу ще не завантажено.",
 	"This recording doesn’t have verse timings, so it starts at the beginning of the chapter.": "У цьому записі немає розмітки за віршами, тому він починається з початку розділу.",
-	"This chapter hasn’t been recorded yet.": "Цей розділ ще не записано."
+	"This chapter hasn’t been recorded yet.": "Цей розділ ще не записано.",
+	"Offline listening": "Прослуховування без мережі",
+	"Downloading… {done} of {total}": "Завантаження… {done} з {total}",
+	"Downloaded": "Завантажено",
+	"Remove": "Видалити",
+	"Download ({size})": "Завантажити ({size})",
+	"This recording can’t be downloaded for offline listening.": "Цей запис не можна завантажити для прослуховування без мережі.",
+	"The download stopped. Check your connection and try again.": "Завантаження перервалося. Перевірте з’єднання та спробуйте ще раз.",
+	"Downloaded books": "Завантажені книги",
+	"No books downloaded yet.": "Завантажених книг поки немає.",
+	"Offline audio is using {used}. {free} available.": "Аудіо для прослуховування без мережі займає {used}. Вільно: {free}.",
+	"Offline audio is using {used}.": "Аудіо для прослуховування без мережі займає {used}.",
+	"Data saver is on, so chapters you play aren’t kept for offline listening.": "Увімкнено заощадження трафіку, тому прослухані розділи не зберігаються для прослуховування без мережі.",
+	"Chapters you play are also kept for offline listening, up to {limit}.": "Прослухані розділи теж зберігаються для прослуховування без мережі, до {limit}.",
+	"Your browser may remove offline audio if your device runs low on space.": "Браузер може видалити збережене аудіо, якщо на пристрої мало місця.",
+	"You’re offline, and this chapter hasn’t been saved for offline listening.": "Немає з’єднання з мережею, а цей розділ не збережено для прослуховування без мережі."
 }
