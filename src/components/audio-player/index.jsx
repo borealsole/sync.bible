@@ -34,6 +34,9 @@ export default function AudioPlayer() {
 		continuous,
 	} = useSyncExternalStore( audioPlayer.subscribe, audioPlayer.getState );
 	const data = useSelector( ( state ) => state.data );
+	const interfaceLanguage = useSelector(
+		( state ) => state.settings.interfaceLanguage
+	);
 	const t = useTranslate();
 	const { isMobile, customWidth, activeTraysCount } = useTrayDimensions();
 
@@ -83,10 +86,12 @@ export default function AudioPlayer() {
 
 	const source = sources.find( ( { id } ) => id === sourceId );
 	const isPlaying = status === 'playing';
-	const title = `${ bible.getTranslatedBookName(
-		book,
-		version
-	) } ${ chapter }${ verse ? ':' + verse : '' }`;
+	// Name the book in the interface language, like the rest of the interface.
+	const bookName =
+		( interfaceLanguage &&
+			bible.getTranslatedBookName( book, interfaceLanguage ) ) ||
+		book;
+	const title = `${ bookName } ${ chapter }${ verse ? ':' + verse : '' }`;
 
 	return (
 		<div
@@ -130,7 +135,7 @@ export default function AudioPlayer() {
 			</div>
 
 			<div className={ styles.details }>
-				<div className={ styles.title }>
+				<div className={ styles.title } dir="auto">
 					{ title }{ ' ' }
 					<span className={ styles.version }>{ version }</span>
 					{ status === 'loading' && (
