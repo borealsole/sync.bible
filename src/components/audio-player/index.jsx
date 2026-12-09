@@ -215,7 +215,10 @@ export default function AudioPlayer() {
 				</button>
 				<button
 					type="button"
-					onClick={ () => audioPlayer.stop() }
+					onClick={ () => {
+						audioPlayer.stop();
+						setShowOffline( false );
+					} }
 					title={ t( 'Close' ) }
 					className={ styles.close }
 				>

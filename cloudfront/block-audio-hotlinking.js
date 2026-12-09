@@ -12,6 +12,15 @@
 
 var ALLOWED_HOSTS = [ 'sync.bible', 'www.sync.bible', 'localhost', '127.0.0.1' ];
 
+// Answer CORS preflight (OPTIONS) requests here, as S3 refuses them. The
+// distribution's CORS response headers policy adds the Access-Control headers.
+function allowed( request ) {
+	if ( request.method === 'OPTIONS' ) {
+		return { statusCode: 204, statusDescription: 'No Content' };
+	}
+	return request;
+}
+
 // CloudFront calls handler, so it looks unused here.
 // eslint-disable-next-line no-unused-vars
 function handler( event ) {
@@ -19,14 +28,14 @@ function handler( event ) {
 	var referer = request.headers.referer;
 
 	if ( ! referer || ! referer.value ) {
-		return request;
+		return allowed( request );
 	}
 
 	var match = referer.value.match( /^https?:\/\/([^/:?#]+)/i );
 	var host = match ? match[ 1 ].toLowerCase() : '';
 
 	if ( ALLOWED_HOSTS.indexOf( host ) !== -1 ) {
-		return request;
+		return allowed( request );
 	}
 
 	return {

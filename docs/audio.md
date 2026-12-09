@@ -74,7 +74,7 @@ There are two caches, both kept when the app updates:
 
 ### CloudFront CORS
 
-Saving files needs the browser to be allowed to read them, so the distribution has a response headers policy, `sync-bible-audio-cors` (`cloudfront/audio-cors-response-headers-policy.json`), attached to its default behaviour, which also allows `OPTIONS` requests. It allows any origin: the files are public, and the hotlinking function above still refuses other websites. To recreate it:
+Saving files needs the browser to be allowed to read them, so the distribution has a response headers policy, `sync-bible-audio-cors` (`cloudfront/audio-cors-response-headers-policy.json`), attached to its default behaviour, which also allows `OPTIONS` requests. It allows any origin: the files are public, and the hotlinking function above still refuses other websites. S3 doesn't answer CORS preflight (`OPTIONS`) requests, so the hotlinking function answers them itself with a 204, and the policy adds the CORS headers. The app doesn't normally send preflight requests, but this keeps them from failing. To recreate it:
 
 ```sh
 aws cloudfront create-response-headers-policy --response-headers-policy-config file://cloudfront/audio-cors-response-headers-policy.json
