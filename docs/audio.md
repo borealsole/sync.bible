@@ -86,6 +86,28 @@ Then set `ResponseHeadersPolicyId` on the distribution's default cache behaviour
 
 Offline listening assumes every file served from our CloudFront distribution may be kept by listeners: today these are public domain, or hosted with Global Bible Tools' permission. **If any audio that isn't licensed for listeners to keep copies (for example, licensed for streaming only) is served in future, review this approach before serving it.** Options include serving it from a different host or path that `canSaveOffline()` in `src/lib/audio/offline.js` and `AUDIO_ORIGIN` in `public/sw.js` don't match, or adding a per-recording flag that turns off saving, and checking whether the browser's own cache is acceptable under that licence.
 
+## Generating verse timings
+
+openbible.com's BSB and KJV recordings come without verse timings, so the player can't start them from a verse or highlight verses. `scripts/verse-timings/align.py` generates timings for chapter recordings like these:
+
+1. Whisper (via [faster-whisper](https://github.com/SYSTRAN/faster-whisper), MIT licence, `small.en` model on the CPU) transcribes the chapter with a timestamp for every word.
+2. The words are matched against the verse text from `public/bibles` (numbers spelled out, punctuation removed), so small differences between the text and the reading, chapter announcements and mis-heard names don't matter.
+3. Each verse starts at its first matched word. Verses with no matched words are placed between their neighbours and flagged as estimated.
+4. Quality figures per chapter: how many words matched, verses flagged for low coverage, estimated starts or an implausible reading speed, and `--verify N` independent checks that re-transcribe 4 seconds from N verse starts and compare them with the verse's first words.
+
+Output is in the same format as `public/audio-timings/gbt` (an array of chapters, each an array of verse start times in seconds, `null` where a verse has no timing), plus a `report.json`.
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r scripts/verse-timings/requirements.txt
+# MP3s downloaded from openbible.com/audio/<narrator>/ into a folder, e.g. BSB_08_Rut_001.mp3
+.venv/bin/python scripts/verse-timings/align.py --version BSB --audio-dir <folder> \
+    --file-prefix BSB --books Rut,Psa:119,Jhn --out <output folder> --verify 3
+```
+
+It runs about 3 times faster than real time on 4 CPU cores. A whole recording (about 75 hours) takes roughly a day on such a machine, or much less with a GPU or by running books in parallel.
+
+The openbible.com sources don't use these timings yet: that is phase 2 (run the default BSB and KJV readings in full and load their timings in the app), then phase 3 (the other narrators).
+
 ## Other options considered
 
 - **Bible Brain (Faith Comes By Hearing)** – audio in 1,800+ languages, some with verse timestamps, but it needs an API key and our key request went unanswered. Support for it was removed; it could be added back if a key becomes available.
