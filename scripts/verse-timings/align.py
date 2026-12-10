@@ -91,7 +91,10 @@ def verse_text( verse ):
 	return text
 
 
-def transcribe( model, path ):
+def transcribe( model, path, cache=None ):
+	if cache and os.path.exists( cache ):
+		saved = json.load( open( cache ) )
+		return [ tuple( w ) for w in saved[ 'words' ] ], saved[ 'duration' ]
 	segments, info = model.transcribe(
 		path, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False
 	)
@@ -100,7 +103,78 @@ def transcribe( model, path ):
 		for word in segment.words or []:
 			for token in normalise( word.word ):
 				words.append( ( token, word.start, word.end ) )
+	if cache:
+		json.dump( { 'words': words, 'duration': info.duration }, open( cache, 'w' ) )
 	return words, info.duration
+
+
+def clip_words( model, audio, start, length ):
+	"""Transcribe part of a recording on its own, with times relative to the whole recording."""
+	with tempfile.TemporaryDirectory() as tmp:
+		clip = os.path.join( tmp, 'clip.wav' )
+		subprocess.run(
+			[ 'ffmpeg', '-v', 'error', '-ss', str( start ), '-t', str( length ), '-i', audio, '-ac', '1', '-ar', '16000', clip ],
+			check=True,
+		)
+		segments, _ = model.transcribe(
+			clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True
+		)
+		return [ ( token, w.start + start, w.end + start ) for s in segments for w in s.words for token in normalise( w.word ) ]
+
+
+def silences( audio ):
+	"""Pauses in the recording, as ( start, end ) pairs in seconds."""
+	result = subprocess.run(
+		[ 'ffmpeg', '-v', 'info', '-i', audio, '-af', 'silencedetect=n=-35dB:d=0.2', '-f', 'null', '-' ],
+		capture_output=True, text=True, check=True,
+	)
+	starts = [ float( m ) for m in re.findall( r'silence_start: ([\d.]+)', result.stderr ) ]
+	ends = [ float( m ) for m in re.findall( r'silence_end: ([\d.]+)', result.stderr ) ]
+	return list( zip( starts, ends ) )
+
+
+def snap_to_pauses( starts, pauses ):
+	"""Whisper's word times can be a few tenths of a second out. Where a pause
+	ends just around a verse start, start the verse just before the speech
+	after that pause instead."""
+	result, previous = [], -1.0
+	for s in starts:
+		if s is not None:
+			near = [ end for begin, end in pauses if s - 0.8 <= end <= s + 0.5 ]
+			if near:
+				s = round( max( min( near, key=lambda end: abs( end - s ) ) - 0.15, previous + 0.3, 0.0 ), 2 )
+			previous = s
+		result.append( s )
+	return result
+
+
+def repair_estimates( model, audio, verses, words, duration, starts, estimated ):
+	"""Whisper sometimes skips a stretch of a long recording. For verses that
+	had to be estimated, transcribe just the stretch between their timed
+	neighbours again and match those verses against it."""
+	starts = list( starts )
+	i = 0
+	while i < len( verses ):
+		if not estimated[ i ]:
+			i += 1
+			continue
+		j0 = i - 1
+		while j0 >= 0 and ( starts[ j0 ] is None or estimated[ j0 ] ):
+			j0 -= 1
+		j1 = i + 1
+		while j1 < len( verses ) and ( starts[ j1 ] is None or estimated[ j1 ] ):
+			j1 += 1
+		begin = starts[ j0 ] if j0 >= 0 else 0.0
+		end = starts[ j1 ] if j1 < len( verses ) else duration
+		first = max( j0, 0 )
+		local = clip_words( model, audio, begin, end - begin + 0.5 )
+		sub, _, sub_estimated, _, _ = align_chapter( verses[ first:j1 ], local, end )
+		for k in range( i, j1 ):
+			if estimated[ k ] and not sub_estimated[ k - first ] and sub[ k - first ] is not None:
+				starts[ k ] = sub[ k - first ]
+				estimated[ k ] = False
+		i = j1
+	return starts, estimated
 
 
 def align_chapter( verses, words, duration ):
@@ -118,33 +192,56 @@ def align_chapter( verses, words, duration ):
 		for k in range( block.size ):
 			ref_to_hyp[ block.a + k ] = block.b + k
 
-	starts, coverage = [], []
+	spans, coverage = [], []
 	position = 0
 	for index, verse in enumerate( verses ):
 		count = sum( 1 for v in ref_verse if v == index )
-		indexes = [ i for i in range( position, position + count ) ]
+		spans.append( list( range( position, position + count ) ) )
 		position += count
-		matched = [ i for i in indexes if i in ref_to_hyp ]
+		matched = [ i for i in spans[ -1 ] if i in ref_to_hyp ]
 		coverage.append( len( matched ) / count if count else None )
-		# The first matched word near the start of the verse, stepping back by
-		# an average word length for any unmatched words before it.
-		start = None
-		for offset, i in enumerate( indexes[ :6 ] ):
-			if i in ref_to_hyp:
-				start = words[ ref_to_hyp[ i ] ][ 1 ] - offset * 0.3
-				break
-		starts.append( start )
 
-	# Fill gaps by interpolating between known starts, and keep times increasing.
+	# A verse starts at the first of its opening words that is matched along
+	# with the word after it (a lone matched word is often a common word such
+	# as "the" or "may" matched in the wrong place), stepping back by an
+	# average word length for any unmatched words before it. Verses with too
+	# few matched words, or whose anchor lands after the next verse's words,
+	# are estimated from their neighbours instead.
+	def anchored( i, span ):
+		if i not in ref_to_hyp:
+			return False
+		return len( span ) == 1 or ( i + 1 in span and ref_to_hyp.get( i + 1 ) == ref_to_hyp[ i ] + 1 )
+
+	anchors = []
+	for index, span in enumerate( spans ):
+		anchor = None
+		if coverage[ index ] is not None and coverage[ index ] >= 0.34:
+			for offset, i in enumerate( span[ :6 ] ):
+				if anchored( i, span ):
+					anchor = ( ref_to_hyp[ i ], offset )
+					break
+		anchors.append( anchor )
+	starts = []
+	for index, anchor in enumerate( anchors ):
+		later = [ ref_to_hyp[ i ] for span in spans[ index + 1:index + 2 ] for i in span if i in ref_to_hyp ]
+		if anchor is None or ( later and anchor[ 0 ] >= min( later ) ):
+			starts.append( None )
+		else:
+			starts.append( words[ anchor[ 0 ] ][ 1 ] - anchor[ 1 ] * 0.3 )
+
+	# Fill gaps in proportion to the length of the verses in between, and
+	# keep times increasing.
 	known = [ ( i, s ) for i, s in enumerate( starts ) if s is not None ]
-	estimated = [ s is None and verses[ i ] for i, s in enumerate( starts ) ]
+	estimated = [ s is None and bool( verses[ i ] ) for i, s in enumerate( starts ) ]
+	lengths = [ len( verse_text( v ) ) if v else 0 for v in verses ]
 	for i, s in enumerate( starts ):
 		if s is None and verses[ i ]:
 			before = [ ( j, t ) for j, t in known if j < i ]
 			after = [ ( j, t ) for j, t in known if j > i ]
 			if before and after:
 				( j0, t0 ), ( j1, t1 ) = before[ -1 ], after[ 0 ]
-				starts[ i ] = t0 + ( t1 - t0 ) * ( i - j0 ) / ( j1 - j0 )
+				done, total = sum( lengths[ j0:i ] ), sum( lengths[ j0:j1 ] )
+				starts[ i ] = t0 + ( t1 - t0 ) * done / max( total, 1 )
 	result, previous = [], -1.0
 	for s in starts:
 		if s is None:
@@ -154,30 +251,37 @@ def align_chapter( verses, words, duration ):
 		result.append( round( s, 2 ) )
 		previous = s
 
-	# Reading speed per verse (characters per second), to catch implausible spans.
-	speeds = []
-	timed = [ i for i, s in enumerate( result ) if s is not None ]
-	for n, i in enumerate( timed ):
-		end = result[ timed[ n + 1 ] ] if n + 1 < len( timed ) else duration
-		length = len( verse_text( verses[ i ] ) )
-		speeds.append( length / max( end - result[ i ], 0.01 ) if length else None )
-
+	speeds = reading_speeds( verses, result, duration )
 	return result, coverage, estimated, speeds, len( ref_to_hyp ) / max( len( ref ), 1 )
 
 
-def snippet_starts_with_verse( model, audio, start, verse ):
-	"""Independent check: transcribe 4 seconds from the start and compare with the verse's first words."""
-	with tempfile.TemporaryDirectory() as tmp:
-		clip = os.path.join( tmp, 'clip.wav' )
-		subprocess.run(
-			[ 'ffmpeg', '-v', 'error', '-ss', str( start ), '-t', '4', '-i', audio, '-ac', '1', '-ar', '16000', clip ],
-			check=True,
-		)
-		segments, _ = model.transcribe( clip, language='en', beam_size=5, condition_on_previous_text=False )
-		heard = normalise( ' '.join( s.text for s in segments ) )[ :4 ]
+def reading_speeds( verses, starts, duration ):
+	"""Reading speed per timed verse (characters per second), to catch implausible spans."""
+	speeds = []
+	timed = [ i for i, s in enumerate( starts ) if s is not None ]
+	for n, i in enumerate( timed ):
+		end = starts[ timed[ n + 1 ] ] if n + 1 < len( timed ) else duration
+		length = len( verse_text( verses[ i ] ) )
+		speeds.append( length / max( end - starts[ i ], 0.01 ) if length else None )
+	return speeds
+
+
+def check_start( model, audio, start, verse ):
+	"""Independent check: transcribe a short clip around the start on its own,
+	find the verse's opening words in it and return how far after the start
+	they begin (None if they can't be found). A clip beginning mid-speech
+	often loses its first words, so it starts 2 seconds early."""
+	lead = min( 2.0, start )
+	heard = [ ( token, at - start ) for token, at, _ in clip_words( model, audio, start - lead, lead + 6 ) ]
 	expected = normalise( verse_text( verse ) )[ :3 ]
-	ratio = difflib.SequenceMatcher( None, ' '.join( expected ), ' '.join( heard[ :len( expected ) ] ) ).ratio()
-	return ratio, ' '.join( heard ), ' '.join( expected )
+	tokens = [ t for t, _ in heard ]
+	best, where = 0, None
+	for k in range( len( tokens ) ):
+		ratio = difflib.SequenceMatcher( None, ' '.join( expected ), ' '.join( tokens[ k:k + len( expected ) ] ) ).ratio()
+		if ratio > best:
+			best, where = ratio, k
+	offset = round( heard[ where ][ 1 ], 2 ) if where is not None and best >= 0.75 else None
+	return offset, ' '.join( tokens ), ' '.join( expected )
 
 
 def main():
@@ -191,6 +295,7 @@ def main():
 	parser.add_argument( '--model', default='small.en' )
 	parser.add_argument( '--verify', type=int, default=0, help='Verse starts to re-check per chapter' )
 	parser.add_argument( '--bibles', default='public/bibles' )
+	parser.add_argument( '--cache-dir', help='Keep transcripts here, so re-aligning needs no re-transcribing' )
 	args = parser.parse_args()
 
 	from faster_whisper import WhisperModel
@@ -216,9 +321,22 @@ def main():
 				args.audio_dir, f'{args.file_prefix}_{number:02d}_{code}_{chapter:03d}{args.file_suffix}.mp3'
 			)
 			began = time.time()
-			words, duration = transcribe( model, audio )
+			cache = None
+			if args.cache_dir:
+				os.makedirs( args.cache_dir, exist_ok=True )
+				cache = os.path.join( args.cache_dir, os.path.basename( audio ) + '.json' )
+			words, duration = transcribe( model, audio, cache )
 			verses = chapters[ chapter - 1 ]
 			starts, coverage, estimated, speeds, overall = align_chapter( verses, words, duration )
+			if any( estimated ):
+				starts, estimated = repair_estimates( model, audio, verses, words, duration, starts, estimated )
+			pauses = silences( audio )
+			starts = snap_to_pauses( starts, pauses )
+			# Starts just before speech that follows a pause: a good sign the
+			# start is at a verse boundary rather than mid-sentence.
+			timed_starts = [ s for i, s in enumerate( starts ) if s is not None and verses[ i ] ]
+			at_pause = sum( 1 for s in timed_starts if any( s - 0.05 <= end <= s + 0.35 for _, end in pauses ) )
+			speeds = reading_speeds( verses, starts, duration )
 			timings[ chapter - 1 ] = starts
 
 			flagged = []
@@ -238,20 +356,24 @@ def main():
 
 			checks = []
 			candidates = [ i for i, s in enumerate( starts ) if s is not None and verses[ i ] ]
-			for i in random.sample( candidates, min( args.verify, len( candidates ) ) ):
-				ratio, heard, expected = snippet_starts_with_verse( model, audio, starts[ i ], verses[ i ] )
-				checks.append( { 'verse': i + 1, 'start': starts[ i ], 'expected': expected, 'heard': heard, 'match': round( ratio, 2 ) } )
+			sample = random.sample( candidates, min( args.verify, len( candidates ) ) )
+			if args.verify:
+				sample += [ f[ 'verse' ] - 1 for f in flagged if f[ 'verse' ] - 1 in candidates and f[ 'verse' ] - 1 not in sample ]
+			for i in sample:
+				offset, heard, expected = check_start( model, audio, starts[ i ], verses[ i ] )
+				checks.append( { 'verse': i + 1, 'start': starts[ i ], 'expected': expected, 'heard': heard, 'offset': offset } )
 
 			entry = {
 				'book': code, 'chapter': chapter, 'duration': round( duration, 1 ),
 				'seconds': round( time.time() - began, 1 ), 'verses': sum( 1 for v in verses if v ),
 				'timed': sum( 1 for s in starts if s is not None ), 'word_match': round( overall, 3 ),
+				'at_pause': round( at_pause / max( len( timed_starts ), 1 ), 3 ),
 				'flagged': flagged, 'checks': checks,
 			}
 			report.append( entry )
 			print(
 				f"{code} {chapter}: {entry['timed']}/{entry['verses']} verses timed, "
-				f"{overall:.0%} of words matched, {len( flagged )} flagged, "
+				f"{overall:.0%} of words matched, {entry['at_pause']:.0%} start at a pause, {len( flagged )} flagged, "
 				f"{entry['duration']:.0f}s audio in {entry['seconds']:.0f}s",
 				flush=True,
 			)

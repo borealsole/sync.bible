@@ -92,8 +92,10 @@ openbible.com's BSB and KJV recordings come without verse timings, so the player
 
 1. Whisper (via [faster-whisper](https://github.com/SYSTRAN/faster-whisper), MIT licence, `small.en` model on the CPU) transcribes the chapter with a timestamp for every word.
 2. The words are matched against the verse text from `public/bibles` (numbers spelled out, punctuation removed), so small differences between the text and the reading, chapter announcements and mis-heard names don't matter.
-3. Each verse starts at its first matched word. Verses with no matched words are placed between their neighbours and flagged as estimated.
-4. Quality figures per chapter: how many words matched, verses flagged for low coverage, estimated starts or an implausible reading speed, and `--verify N` independent checks that re-transcribe 4 seconds from N verse starts and compare them with the verse's first words.
+3. Each verse starts at the first of its opening words that is matched together with the word after it. A lone matched word is often a common word ("the", "may") matched in the wrong verse, so it isn't trusted. Verses with too few matched words are flagged as estimated.
+4. Whisper occasionally skips a stretch of a long recording (it skipped about 10 seconds of the KJV Psalm 119 recording). For estimated verses, just the stretch between their timed neighbours is transcribed again and matched; only verses still unmatched after that are placed between their neighbours in proportion to their length.
+5. Whisper's word times can be a few tenths of a second out, so each start is moved to just before the speech that follows a nearby pause (found with ffmpeg's `silencedetect`), when there is one.
+6. Quality figures per chapter: how many words matched, how many starts sit just before speech that follows a pause, verses flagged for low coverage, estimated starts or an implausible reading speed, and `--verify N` checks that transcribe a short clip around N random verse starts (plus every flagged verse) on its own and report how far after the start the verse's first words are heard.
 
 Output is in the same format as `public/audio-timings/gbt` (an array of chapters, each an array of verse start times in seconds, `null` where a verse has no timing), plus a `report.json`.
 
@@ -101,8 +103,11 @@ Output is in the same format as `public/audio-timings/gbt` (an array of chapters
 python3 -m venv .venv && .venv/bin/pip install -r scripts/verse-timings/requirements.txt
 # MP3s downloaded from openbible.com/audio/<narrator>/ into a folder, e.g. BSB_08_Rut_001.mp3
 .venv/bin/python scripts/verse-timings/align.py --version BSB --audio-dir <folder> \
-    --file-prefix BSB --books Rut,Psa:119,Jhn --out <output folder> --verify 3
+    --file-prefix BSB --books Rut,Psa:119,Jhn --out <output folder> --verify 3 \
+    --cache-dir <transcripts folder>
 ```
+
+`--cache-dir` keeps each chapter's transcript, so the matching can be changed and re-run in seconds without transcribing again.
 
 It runs about 3 times faster than real time on 4 CPU cores. A whole recording (about 75 hours) takes roughly a day on such a machine, or much less with a GPU or by running books in parallel.
 
