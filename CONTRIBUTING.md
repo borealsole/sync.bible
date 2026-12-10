@@ -13,7 +13,7 @@ We'd love to hear about any issues you have or ideas for new features. You can j
 If you’d like to contribute code, first, you will need to run sync.bible locally. Here is the short version:
 
 1. Make sure you have git, node and npm installed
-2. Clone this repository locally with git@github.com:syncbible/sync.bible.git
+2. Clone this repository locally with git@github.com:borealsole/sync.bible.git
 3. Execute npm i to install packages
 4. Execute npm run dev to start the dev server
 5. Open http://localhost:7777 in your browser. I find it best to work in Firefox in private mode to avoid caching issues.
@@ -27,7 +27,7 @@ When you have a patch ready to submit in your local version you need to submit a
 3. Add the files you have changed: `git add filename.js`
 4. Commit the files: `git commit -m "Commit message goes here"
 5. Push your local branch to the remote server: `git push --set-upstream origin branch-name`
-6. Open the repo and use the GUI to create and submit a pull request from this branch: https://github.com/syncbible/sync.bible
+6. Open the repo and use the GUI to create and submit a pull request from this branch: https://github.com/borealsole/sync.bible
 
 ## Data Structure
 
