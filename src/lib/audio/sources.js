@@ -54,6 +54,41 @@ const OPENBIBLE_RECORDINGS = {
 	],
 };
 
+// Verse timings generated for some of these recordings by
+// scripts/verse-timings/align.py. index.json lists the books timed for each
+// recording folder, e.g. { souer: [ 'Gen', ... ] }.
+const OPENBIBLE_TIMINGS_PATH = 'audio-timings/openbible';
+let openBibleIndexPromise;
+
+function getOpenBibleIndex() {
+	if ( ! openBibleIndexPromise ) {
+		openBibleIndexPromise = fetchJson(
+			`${ OPENBIBLE_TIMINGS_PATH }/index.json`
+		).catch( ( error ) => {
+			openBibleIndexPromise = null;
+			throw error;
+		} );
+	}
+	return openBibleIndexPromise;
+}
+
+async function getOpenBibleTimestamps( folder, bookCode, chapter ) {
+	try {
+		const index = await getOpenBibleIndex();
+		if ( ! index[ folder ]?.includes( bookCode ) ) {
+			return null;
+		}
+		const timings = await getTimings(
+			`${ OPENBIBLE_TIMINGS_PATH }/${ folder }/${ bookCode }.json`
+		);
+		return toTimestamps( timings[ chapter - 1 ] );
+	} catch ( error ) {
+		// Without timings the chapter still plays, just not from a verse.
+		console.warn( error );
+		return null;
+	}
+}
+
 function getOpenBibleSources( version ) {
 	const recordings = OPENBIBLE_RECORDINGS[ version ] || [];
 	return recordings.map( ( { folder, suffix, narrator } ) => ( {
@@ -67,9 +102,14 @@ function getOpenBibleSources( version ) {
 			const bookIndex = getBookIndex( book );
 			const bookNumber = String( bookIndex + 1 ).padStart( 2, '0' );
 			const chapterNumber = String( chapter ).padStart( 3, '0' );
+			const bookCode = OPENBIBLE_CODES[ bookIndex ];
 			return {
-				url: `${ OPENBIBLE_BASE_URL }${ folder }/${ version }_${ bookNumber }_${ OPENBIBLE_CODES[ bookIndex ] }_${ chapterNumber }${ suffix }.mp3`,
-				timestamps: null,
+				url: `${ OPENBIBLE_BASE_URL }${ folder }/${ version }_${ bookNumber }_${ bookCode }_${ chapterNumber }${ suffix }.mp3`,
+				timestamps: await getOpenBibleTimestamps(
+					folder,
+					bookCode,
+					chapter
+				),
 			};
 		},
 	} ) );
@@ -124,7 +164,7 @@ const GBT_RECORDINGS = [
 ];
 
 let gbtIndexPromise;
-const gbtTimingsCache = new Map();
+const timingsCache = new Map();
 
 function fetchJson( url ) {
 	return fetch( url ).then( ( response ) => {
@@ -148,18 +188,39 @@ function getGbtIndex() {
 	return gbtIndexPromise;
 }
 
-function getGbtTimings( recording, bookCode ) {
-	const url = `${ GBT_TIMINGS_PATH }/${ recording }/${ bookCode }.json`;
-	if ( ! gbtTimingsCache.has( url ) ) {
-		gbtTimingsCache.set(
+// A book's verse timings: an array of chapters, each an array of verse start
+// times in seconds (null where a verse has none).
+function getTimings( url ) {
+	if ( ! timingsCache.has( url ) ) {
+		timingsCache.set(
 			url,
 			fetchJson( url ).catch( ( error ) => {
-				gbtTimingsCache.delete( url );
+				timingsCache.delete( url );
 				throw error;
 			} )
 		);
 	}
-	return gbtTimingsCache.get( url );
+	return timingsCache.get( url );
+}
+
+// { verse number: start time } for one chapter, or null if it has no timings.
+function toTimestamps( verses ) {
+	if ( ! verses ) {
+		return null;
+	}
+	const timestamps = {};
+	verses.forEach( ( start, index ) => {
+		if ( start !== null ) {
+			timestamps[ index + 1 ] = start;
+		}
+	} );
+	return timestamps;
+}
+
+function getGbtTimings( recording, bookCode ) {
+	return getTimings(
+		`${ GBT_TIMINGS_PATH }/${ recording }/${ bookCode }.json`
+	);
 }
 
 function getGbtChapterUrl( recording, bookCode, chapter ) {
@@ -216,12 +277,7 @@ async function getGbtSources( version, book ) {
 					throw new Error( 'This chapter hasn’t been recorded yet.' );
 				}
 
-				const timestamps = {};
-				verses.forEach( ( start, index ) => {
-					if ( start !== null ) {
-						timestamps[ index + 1 ] = start;
-					}
-				} );
+				const timestamps = toTimestamps( verses );
 
 				return {
 					url: getGbtChapterUrl(

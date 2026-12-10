@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 
 # Book names as used in public/bibles, in canonical order, with their
 # openbible.com file codes.
@@ -231,15 +232,25 @@ def align_chapter( verses, words, duration ):
 
 	# Fill gaps in proportion to the length of the verses in between, and
 	# keep times increasing.
+	# Verses missing from the text (a gap in public/bibles, or a verse the
+	# translation leaves out) are timed too, as if of typical length, so the
+	# player can still start near them; a missing first verse starts at 0.
 	known = [ ( i, s ) for i, s in enumerate( starts ) if s is not None ]
-	estimated = [ s is None and bool( verses[ i ] ) for i, s in enumerate( starts ) ]
+	estimated = [ s is None for s in starts ]
 	lengths = [ len( verse_text( v ) ) if v else 0 for v in verses ]
+	typical = sorted( n for n in lengths if n )[ len( [ n for n in lengths if n ] ) // 2 ] if any( lengths ) else 1
+	lengths = [ n or typical for n in lengths ]
 	for i, s in enumerate( starts ):
-		if s is None and verses[ i ]:
+		if s is None:
 			before = [ ( j, t ) for j, t in known if j < i ]
 			after = [ ( j, t ) for j, t in known if j > i ]
+			if not before and not verses[ i ] and after:
+				before = [ ( -1, 0.0 ) ]
 			if before and after:
 				( j0, t0 ), ( j1, t1 ) = before[ -1 ], after[ 0 ]
+				if j0 < 0:
+					starts[ i ] = 0.0
+					continue
 				done, total = sum( lengths[ j0:i ] ), sum( lengths[ j0:j1 ] )
 				starts[ i ] = t0 + ( t1 - t0 ) * done / max( total, 1 )
 	result, previous = [], -1.0
@@ -287,10 +298,13 @@ def check_start( model, audio, start, verse ):
 def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument( '--version', required=True, help='Version file in public/bibles, e.g. BSB' )
-	parser.add_argument( '--audio-dir', required=True )
+	parser.add_argument( '--audio-dir', required=True, help='Where the MP3s are, or are downloaded to with --audio-url' )
+	parser.add_argument( '--audio-url', help='Download each MP3 from here (and delete it afterwards) when not in --audio-dir, e.g. https://openbible.com/audio/souer/' )
+	parser.add_argument( '--report', help='Where to write report.json (default: in --out)' )
+	parser.add_argument( '--redo', action='store_true', help='Time chapters again even if --out already has them' )
 	parser.add_argument( '--file-prefix', required=True, help='e.g. BSB for BSB_08_Rut_001.mp3' )
 	parser.add_argument( '--file-suffix', default='', help='e.g. _H for BSB_08_Rut_001_H.mp3' )
-	parser.add_argument( '--books', required=True, help='Comma separated codes, optionally with chapters: Rut,Jhn,Psa:119' )
+	parser.add_argument( '--books', required=True, help='"all", or comma separated codes, optionally with chapters: Rut,Jhn,Psa:119+120' )
 	parser.add_argument( '--out', required=True )
 	parser.add_argument( '--model', default='small.en' )
 	parser.add_argument( '--verify', type=int, default=0, help='Verse starts to re-check per chapter' )
@@ -304,10 +318,12 @@ def main():
 	bible = json.load( open( os.path.join( args.bibles, args.version + '.json' ), encoding='utf-8' ) )[ 'books' ]
 	codes = { code: ( number, name ) for number, ( name, code ) in enumerate( BOOKS, 1 ) }
 	os.makedirs( args.out, exist_ok=True )
-	report = []
+	report_path = args.report or os.path.join( args.out, 'report.json' )
+	report = json.load( open( report_path ) ) if os.path.exists( report_path ) else []
 	random.seed( 1 )
+	specs = [ code for _, code in BOOKS ] if args.books == 'all' else args.books.split( ',' )
 
-	for spec in args.books.split( ',' ):
+	for spec in specs:
 		code, _, only = spec.partition( ':' )
 		number, name = codes[ code ]
 		chapters = bible[ name ]
@@ -317,9 +333,24 @@ def main():
 		timings += [ None ] * ( len( chapters ) - len( timings ) )
 
 		for chapter in wanted:
-			audio = os.path.join(
-				args.audio_dir, f'{args.file_prefix}_{number:02d}_{code}_{chapter:03d}{args.file_suffix}.mp3'
-			)
+			if timings[ chapter - 1 ] and not args.redo:
+				continue
+			filename = f'{args.file_prefix}_{number:02d}_{code}_{chapter:03d}{args.file_suffix}.mp3'
+			audio = os.path.join( args.audio_dir, filename )
+			downloaded = False
+			if not os.path.exists( audio ) and args.audio_url:
+				os.makedirs( args.audio_dir, exist_ok=True )
+				for attempt in range( 4 ):
+					try:
+						urllib.request.urlretrieve( args.audio_url + filename, audio + '.part' )
+						os.replace( audio + '.part', audio )
+						downloaded = True
+						break
+					except OSError as error:
+						print( f'Download failed ({ error }), retrying', flush=True )
+						time.sleep( 30 * ( attempt + 1 ) )
+				if not downloaded:
+					raise SystemExit( f'Could not download { filename }' )
 			began = time.time()
 			cache = None
 			if args.cache_dir:
@@ -342,6 +373,8 @@ def main():
 			flagged = []
 			for i, verse in enumerate( verses ):
 				if not verse:
+					if starts[ i ] is not None:
+						flagged.append( { 'verse': i + 1, 'reasons': [ 'not in text, estimated' ] } )
 					continue
 				reasons = []
 				if coverage[ i ] is not None and coverage[ i ] < 0.5:
@@ -370,15 +403,19 @@ def main():
 				'at_pause': round( at_pause / max( len( timed_starts ), 1 ), 3 ),
 				'flagged': flagged, 'checks': checks,
 			}
-			report.append( entry )
 			print(
 				f"{code} {chapter}: {entry['timed']}/{entry['verses']} verses timed, "
 				f"{overall:.0%} of words matched, {entry['at_pause']:.0%} start at a pause, {len( flagged )} flagged, "
 				f"{entry['duration']:.0f}s audio in {entry['seconds']:.0f}s",
 				flush=True,
 			)
-			json.dump( timings, open( output_path, 'w' ) )
-			json.dump( report, open( os.path.join( args.out, 'report.json' ), 'w' ), indent=1 )
+			report = [ r for r in report if ( r[ 'book' ], r[ 'chapter' ] ) != ( code, chapter ) ] + [ entry ]
+			with open( output_path + '.part', 'w' ) as f:
+				json.dump( timings, f, separators=( ',', ':' ) )
+			os.replace( output_path + '.part', output_path )
+			json.dump( report, open( report_path, 'w' ), indent=1 )
+			if downloaded:
+				os.remove( audio )
 
 
 if __name__ == '__main__':
