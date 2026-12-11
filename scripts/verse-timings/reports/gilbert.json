@@ -943,34 +943,19 @@
 "book": "Jer",
 "chapter": 48,
 "duration": 422.8,
-"seconds": 106.4,
+"seconds": 62.2,
 "verses": 47,
 "timed": 47,
-"word_match": 0.964,
-"at_pause": 0.936,
-"flagged": [
-{
-"verse": 23,
-"reasons": [
-"coverage 43%",
-"estimated"
-]
-}
-],
+"word_match": 0.965,
+"at_pause": 0.979,
+"flagged": [],
 "checks": [
 {
-"verse": 30,
-"start": 250.77,
-"expected": "i know his",
-"heard": "haughtiness of heart i know his insolence declares the lord but it is futile his boasting is as empty as the lords blood",
-"offset": 0.04
-},
-{
-"verse": 23,
-"start": 196.43,
-"expected": "upon kiriathaim beth",
-"heard": "and beth deblitham upon kyria tham beth gamule and beth mian upon kyrioth",
-"offset": null
+"verse": 9,
+"start": 77.82,
+"expected": "put salt on",
+"heard": "the lord has said put salt on moab for she will be laid waste her cities will become desolate with no",
+"offset": -0.02
 }
 ]
 },
@@ -1338,10 +1323,10 @@
 "book": "Ezk",
 "chapter": 10,
 "duration": 192.1,
-"seconds": 66.8,
+"seconds": 50.5,
 "verses": 22,
 "timed": 22,
-"word_match": 0.935,
+"word_match": 0.931,
 "at_pause": 0.909,
 "flagged": [
 {
@@ -1361,17 +1346,17 @@
 ],
 "checks": [
 {
-"verse": 21,
-"start": 179.59,
-"expected": "each had four",
-"heard": "and i knew that they were cherubim each had four faces and four wings with what looked like human hands under their wings their face",
-"offset": 0.08
+"verse": 19,
+"start": 159.42,
+"expected": "as i watched",
+"heard": "and stood above the cherubim as i watched the cherubim lifted their wings and rose up from the ground with the wheels beside them as i saw them",
+"offset": -0.04
 },
 {
 "verse": 7,
 "start": 66.47,
 "expected": "then one of",
-"heard": "stood beside a wheel then one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them",
+"heard": "stood beside a wheel then one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them then i saw that one of the cherubim reached out his hand and took some of the fire that was among them",
 "offset": 0.04
 },
 {
@@ -2961,11 +2946,11 @@
 "book": "2Sa",
 "chapter": 12,
 "duration": 275.7,
-"seconds": 82.9,
+"seconds": 64.9,
 "verses": 31,
 "timed": 31,
 "word_match": 0.938,
-"at_pause": 0.839,
+"at_pause": 0.871,
 "flagged": [
 {
 "verse": 31,
@@ -2977,11 +2962,11 @@
 ],
 "checks": [
 {
-"verse": 16,
-"start": 134.36,
-"expected": "david pleaded with",
-"heard": "david and he became ill david pleaded with god for the boy he fasted and went into his house and spent the night lying in sackcloth",
-"offset": 0.22
+"verse": 28,
+"start": 247.08,
+"expected": "now therefore assemble",
+"heard": "captured the water supply of the city now therefore assemble the rest of the troops lay siege to the city and capture it other",
+"offset": 0.08
 },
 {
 "verse": 31,
@@ -3196,34 +3181,47 @@
 "book": "2Sa",
 "chapter": 23,
 "duration": 279.2,
-"seconds": 108.6,
+"seconds": 78.5,
 "verses": 39,
 "timed": 39,
-"word_match": 0.912,
-"at_pause": 0.795,
+"word_match": 0.911,
+"at_pause": 0.846,
 "flagged": [
 {
 "verse": 31,
 "reasons": [
-"coverage 29%",
+"coverage 43%",
 "estimated"
+]
+},
+{
+"verse": 34,
+"reasons": [
+"coverage 33%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 7,
-"start": 49.99,
-"expected": "the man who",
-"heard": "for they can never be gathered by hand the man who touches them must be armed with iron or with the shaft of a spear the fire burns them to ash",
-"offset": 0.12
+"verse": 5,
+"start": 34.09,
+"expected": "is not my",
+"heard": "on the sprouting grass of the earth is not my house right with god for he has established with me an everlasting covenant ordered and secure",
+"offset": 0.08
 },
 {
 "verse": 31,
-"start": 237.79,
+"start": 237.83,
 "expected": "abi albon the",
-"heard": "gash abi albin the arbithite asmaveh the barhamite aliaba the shayalbanite the sons of jeh",
-"offset": -0.8
+"heard": "gash abi albin the arbithite as maveh the barhamite alayaba the shayalbanite the sons of jason",
+"offset": -0.84
+},
+{
+"verse": 34,
+"start": 249.65,
+"expected": "eliphelet son of",
+"heard": "of shehar the hararite eliphilat son of ahazbai the maakathite illyim son of ahithafel the gailin",
+"offset": 0.26
 }
 ]
 },
@@ -3271,33 +3269,19 @@
 "book": "1Ki",
 "chapter": 2,
 "duration": 434.1,
-"seconds": 100.9,
+"seconds": 74.7,
 "verses": 46,
 "timed": 46,
-"word_match": 0.969,
-"at_pause": 0.913,
-"flagged": [
-{
-"verse": 12,
-"reasons": [
-"coverage 38%"
-]
-}
-],
+"word_match": 0.984,
+"at_pause": 1.0,
+"flagged": [],
 "checks": [
 {
-"verse": 2,
-"start": 8.44,
-"expected": "i am about",
-"heard": "he charged his son solomon i am about to go the way of all the earth so be strong and prove yourself a man and keep",
-"offset": 0.08
-},
-{
-"verse": 12,
-"start": 108.18,
-"expected": "so solomon sat",
-"heard": "thirty three years in jerusalem so solomon sat on the throne of his father david and his kingdom was firmly established",
-"offset": 0.04
+"verse": 17,
+"start": 143.8,
+"expected": "adonijah replied please",
+"heard": "your request she told him adonizer replied please speak to king solomon since he will not turn you down let him give",
+"offset": 0.2
 }
 ]
 },
@@ -3325,11 +3309,11 @@
 "book": "1Ki",
 "chapter": 4,
 "duration": 244.8,
-"seconds": 75.8,
+"seconds": 58.5,
 "verses": 34,
 "timed": 34,
-"word_match": 0.911,
-"at_pause": 0.941,
+"word_match": 0.901,
+"at_pause": 0.824,
 "flagged": [
 {
 "verse": 9,
@@ -3340,18 +3324,18 @@
 ],
 "checks": [
 {
-"verse": 1,
-"start": 1.95,
-"expected": "so king solomon",
-"heard": "first kings chapter four so king solomon ruled over israel and these were his chief officials",
-"offset": 1.85
+"verse": 8,
+"start": 48.58,
+"expected": "and these were",
+"heard": "visions for one month of the year and these were their names ben hur in the hill country of ephraim ben deaker in maycaz",
+"offset": 0.2
 },
 {
 "verse": 9,
-"start": 54.02,
+"start": 54.0,
 "expected": "ben deker in",
-"heard": "frame ben deaker in maycaz in shay album in beth shemesh and in elon beth hainan then he said",
-"offset": -0.94
+"heard": "frame ben deaker in may caz in shae album in beth shemesh and in elon beth hainan then he said",
+"offset": -0.92
 }
 ]
 },
@@ -3699,11 +3683,11 @@
 "book": "1Ki",
 "chapter": 22,
 "duration": 449.7,
-"seconds": 131.9,
+"seconds": 114.0,
 "verses": 53,
 "timed": 53,
-"word_match": 0.978,
-"at_pause": 0.981,
+"word_match": 0.973,
+"at_pause": 0.962,
 "flagged": [
 {
 "verse": 26,
@@ -3714,18 +3698,18 @@
 ],
 "checks": [
 {
-"verse": 36,
-"start": 311.7,
-"expected": "as the sun",
-"heard": "and that evening he died as the sun was setting the cry rang out in the army every man to his own city and every man to every man to every man to every man to every",
-"offset": 0.16
+"verse": 32,
+"start": 271.34,
+"expected": "when the chariot",
+"heard": "except the king of israel when the chariot commander saw jehoshaphat they said surely this is the king of israel so they",
+"offset": 0.04
 },
 {
 "verse": 26,
-"start": 225.08,
+"start": 225.39,
 "expected": "and the king",
-"heard": "me on that day when you go and hide in an inner room take micaiah and return him to aemon the governor of the city and to joash the kings son",
-"offset": -0.32
+"heard": "on that day when you go and hide in an inner room take micaiah and return him to aemon the governor of the city and to joash the kings son",
+"offset": -0.64
 }
 ]
 },
@@ -3813,10 +3797,10 @@
 "book": "2Ki",
 "chapter": 5,
 "duration": 302.3,
-"seconds": 72.0,
+"seconds": 95.4,
 "verses": 27,
 "timed": 27,
-"word_match": 0.967,
+"word_match": 0.973,
 "at_pause": 0.889,
 "flagged": [
 {
@@ -3828,11 +3812,11 @@
 ],
 "checks": [
 {
-"verse": 4,
-"start": 34.14,
-"expected": "and naaman went",
-"heard": "you would cure him of his leprosy and naaman went and told his master what the girl from the land of israel had said go now said the king of israel",
-"offset": 0.22
+"verse": 25,
+"start": 267.02,
+"expected": "when gehazi went",
+"heard": "then they departed when gehazi went in and stood before his master elisha asked him ya hazi wherever you",
+"offset": 0.06
 },
 {
 "verse": 16,
@@ -4434,33 +4418,19 @@
 "book": "Jhn",
 "chapter": 10,
 "duration": 340.1,
-"seconds": 76.2,
+"seconds": 44.6,
 "verses": 42,
 "timed": 42,
-"word_match": 0.978,
-"at_pause": 0.857,
-"flagged": [
-{
-"verse": 10,
-"reasons": [
-"coverage 32%"
-]
-}
-],
+"word_match": 0.995,
+"at_pause": 0.929,
+"flagged": [],
 "checks": [
 {
-"verse": 42,
-"start": 336.39,
-"expected": "and many in",
-"heard": "this man was true and many in that place believed in jesus",
-"offset": 0.08
-},
-{
-"verse": 10,
-"start": 75.87,
-"expected": "the thief comes",
-"heard": "and find pasture the thief comes only to steal and kill and destroy i have come that they",
-"offset": -0.06
+"verse": 29,
+"start": 237.5,
+"expected": "my father who",
+"heard": "them out of my hand my father who has given them to me is greater than all no one can snatch them out of my fathers hand",
+"offset": 0.06
 }
 ]
 },
@@ -5422,7 +5392,7 @@
 "book": "Pro",
 "chapter": 7,
 "duration": 147.0,
-"seconds": 27.8,
+"seconds": 24.6,
 "verses": 27,
 "timed": 27,
 "word_match": 0.947,
@@ -5436,13 +5406,6 @@
 }
 ],
 "checks": [
-{
-"verse": 25,
-"start": 129.2,
-"expected": "do not let",
-"heard": "to the words of my mouth do not let your heart turn aside to her ways do not stray into her paths for i am not afraid of you i am afraid of you i am afraid of you i am afraid of you",
-"offset": 0.1
-},
 {
 "verse": 16,
 "start": 77.79,
@@ -5496,33 +5459,19 @@
 "book": "Pro",
 "chapter": 10,
 "duration": 186.8,
-"seconds": 28.8,
+"seconds": 41.9,
 "verses": 32,
 "timed": 32,
-"word_match": 0.972,
-"at_pause": 0.906,
-"flagged": [
-{
-"verse": 15,
-"reasons": [
-"coverage 44%"
-]
-}
-],
+"word_match": 0.992,
+"at_pause": 0.875,
+"flagged": [],
 "checks": [
 {
-"verse": 25,
-"start": 139.12,
-"expected": "when the whirlwind",
-"heard": "righteous will be granted when the whirlwind passes the wicked are no more but the righteous are secure forever",
-"offset": 0.08
-},
-{
-"verse": 15,
-"start": 82.83,
-"expected": "the wealth of",
-"heard": "ull invites destruction the wealth of the rich man is his fortified city but poverty is the ruin of the poor",
-"offset": 0.22
+"verse": 9,
+"start": 49.64,
+"expected": "he who walks",
+"heard": "lips will come to ruin he who walks in integrity walks securely but he who perverts his ways will be found out",
+"offset": 0.02
 }
 ]
 },
@@ -8177,90 +8126,19 @@
 "book": "Psa",
 "chapter": 25,
 "duration": 128.7,
-"seconds": 59.9,
+"seconds": 28.4,
 "verses": 22,
 "timed": 22,
-"word_match": 0.762,
-"at_pause": 0.773,
-"flagged": [
-{
-"verse": 1,
-"reasons": [
-"coverage 0%",
-"estimated"
-]
-},
-{
-"verse": 2,
-"reasons": [
-"coverage 0%",
-"estimated"
-]
-},
-{
-"verse": 3,
-"reasons": [
-"coverage 0%",
-"estimated"
-]
-},
-{
-"verse": 4,
-"reasons": [
-"coverage 0%",
-"estimated"
-]
-},
-{
-"verse": 5,
-"reasons": [
-"coverage 30%",
-"estimated"
-]
-}
-],
+"word_match": 0.988,
+"at_pause": 0.682,
+"flagged": [],
 "checks": [
 {
 "verse": 19,
 "start": 104.17,
 "expected": "consider my enemies",
 "heard": "away all my sins consider my enemies for they are many and they hate me with vicious hatred",
-"offset": 0.14
-},
-{
-"verse": 1,
-"start": 0.0,
-"expected": "to you o",
-"heard": "psalm twenty five of david to your lord i lift up my soul",
-"offset": 4.12
-},
-{
-"verse": 2,
-"start": 2.83,
-"expected": "in you my",
-"heard": "psalm twenty five of david to your lord i lift up my soul in you my god i trust",
-"offset": 3.4
-},
-{
-"verse": 3,
-"start": 10.75,
-"expected": "surely none who",
-"heard": "do not let me be put to shame do not let my enemies exalt over me surely none who wait for you will be put to shame",
-"offset": 4.26
-},
-{
-"verse": 4,
-"start": 20.31,
-"expected": "show me your",
-"heard": "those who are faithless without cause will be disgraced show me your ways o lord teach me your paths guide me in your",
-"offset": 1.72
-},
-{
-"verse": 5,
-"start": 23.49,
-"expected": "guide me in",
-"heard": "show me your ways o lord teach me your paths guide me in your truth and teach me for you are the god of my soul",
-"offset": 2.08
+"offset": 0.44
 }
 ]
 },
@@ -9209,72 +9087,19 @@
 "book": "Psa",
 "chapter": 72,
 "duration": 138.9,
-"seconds": 49.0,
+"seconds": 32.7,
 "verses": 20,
 "timed": 20,
-"word_match": 0.812,
-"at_pause": 1.0,
-"flagged": [
-{
-"verse": 1,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 2,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 3,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 4,
-"reasons": [
-"coverage 0%"
-]
-}
-],
+"word_match": 0.991,
+"at_pause": 0.95,
+"flagged": [],
 "checks": [
-{
-"verse": 19,
-"start": 125.48,
-"expected": "and blessed be",
-"heard": "alone does marvelous deeds and bless be his glorious name forever may all the earth be filled with his glory amen",
-"offset": -0.52
-},
-{
-"verse": 1,
-"start": 5.72,
-"expected": "endow the king",
-"heard": "solomon endow the king with your justice o god and the son of the king with your righteousness",
-"offset": 0.34
-},
-{
-"verse": 2,
-"start": 11.7,
-"expected": "may he judge",
-"heard": "with your righteousness may he judge your people with righteousness and youre afflicted with justice",
-"offset": 0.26
-},
 {
 "verse": 3,
 "start": 17.29,
 "expected": "may the mountains",
-"heard": "may the mountains bring peace to the people and the hills bring righteousness may he vindicate",
-"offset": -0.82
-},
-{
-"verse": 4,
-"start": 22.35,
-"expected": "may he vindicate",
-"heard": "hills bring righteousness may he vindicate the afflicted among the people may he save the children of the needy and crush the oppressed",
-"offset": 0.18
+"heard": "may the mountains bring peace to the people and the hills bring righteousness may he vindicate the mountains",
+"offset": -0.74
 }
 ]
 },
@@ -9302,55 +9127,72 @@
 "book": "Psa",
 "chapter": 74,
 "duration": 145.8,
-"seconds": 44.3,
+"seconds": 98.6,
 "verses": 23,
 "timed": 23,
-"word_match": 0.829,
-"at_pause": 0.783,
+"word_match": 0.794,
+"at_pause": 0.87,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
-"coverage 5%",
-"estimated"
+"coverage 5%"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
+]
+},
+{
+"verse": 18,
+"reasons": [
+"coverage 47%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 2,
-"start": 8.12,
-"expected": "remember your congregation",
-"heard": "at us forever o god why does your anger smolder against the sheep of your pasture remember your congregation",
-"offset": 4.14
+"verse": 9,
+"start": 53.72,
+"expected": "there are no",
+"heard": "where god met us in the lamb there are no signs for us to see there is no longer any prophet and none of us",
+"offset": 0.44
 },
 {
 "verse": 1,
-"start": 0.19,
+"start": 5.14,
 "expected": "why have you",
-"heard": "psalm seventy four a mass skill of asaph why have you rejected",
-"offset": 4.87
+"heard": "asaf why have you rejected us forever o god why does your anger smolder against the sheep of your pasture",
+"offset": 0.2
+},
+{
+"verse": 2,
+"start": 12.09,
+"expected": "remember your congregation",
+"heard": "cheap of your pasture remember your congregation which you purchased long ago and redeemed as the tribe of your",
+"offset": 0.16
 },
 {
 "verse": 3,
-"start": 20.05,
+"start": 21.51,
 "expected": "turn your steps",
-"heard": "inheritance mount zion where you dwell turn your steps to the everlasting ruins to everything in the sanctuary that you are",
-"offset": 1.56
+"heard": "zion where you dwell turn your steps to the everlasting ruins to everything in the sanctuary the enemy has destroyed",
+"offset": 0.16
+},
+{
+"verse": 18,
+"start": 106.85,
+"expected": "remember how the",
+"heard": "the summer and winter remember how the enemy has mocked you o lord how a foolish people has burned your name",
+"offset": 0.18
 }
 ]
 },
@@ -9578,7 +9420,7 @@
 "book": "Psa",
 "chapter": 86,
 "duration": 118.2,
-"seconds": 63.0,
+"seconds": 92.0,
 "verses": 17,
 "timed": 17,
 "word_match": 0.791,
@@ -9587,67 +9429,56 @@
 {
 "verse": 1,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 17,
-"start": 107.96,
-"expected": "show me a",
-"heard": "the son of your maidservant show me a sign of your goodness that my enemies may see and be ashamed for you o lo",
-"offset": 0.12
+"verse": 4,
+"start": 23.29,
+"expected": "bring joy to",
+"heard": "to you all day long bring joy to your servant for to you o lord i lift up my soul",
+"offset": 0.86
 },
 {
 "verse": 1,
-"start": 0.32,
+"start": 4.68,
 "expected": "incline your ear",
-"heard": "psalm eighty six a prayer of david incline your ear o lord forward",
-"offset": 4.52
+"heard": "david incline your ear o lord and answer me for i am poor and needy",
+"offset": 0.0
 },
 {
 "verse": 2,
-"start": 6.45,
+"start": 11.1,
 "expected": "preserve my soul",
-"heard": "incline your ear o lord and answer me for i am poor and needy preserve my soul",
-"offset": 4.66
+"heard": "needy preserve my soul for i am godly you are my god save your servant who",
+"offset": 0.1
 },
 {
 "verse": 3,
-"start": 15.95,
+"start": 18.76,
 "expected": "be merciful to",
-"heard": "you are my god savior servant who trusts in you be merciful to me o lord for i call to you all",
-"offset": 2.94
-},
-{
-"verse": 4,
-"start": 23.1,
-"expected": "bring joy to",
-"heard": "call to you all day long bring joy to your servant for to you o lord i lift up my",
-"offset": 1.18
+"heard": "who trusts in you be merciful to me o lord for i call to you all day long bring joy to",
+"offset": -0.02
 }
 ]
 },
@@ -9836,11 +9667,11 @@
 "book": "Psa",
 "chapter": 95,
 "duration": 74.7,
-"seconds": 40.6,
+"seconds": 74.8,
 "verses": 9,
 "timed": 10,
 "word_match": 0.616,
-"at_pause": 0.778,
+"at_pause": 1.0,
 "flagged": [
 {
 "verse": 1,
@@ -9851,29 +9682,25 @@
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 5,
 "reasons": [
-"coverage 20%",
-"estimated"
+"coverage 20%"
 ]
 }
 ],
@@ -9882,36 +9709,36 @@
 "verse": 9,
 "start": 54.56,
 "expected": "where your fathers",
-"heard": "nasa in the wilderness where your fathers tested and tried me though they had seen my work for forty years i was a",
-"offset": -0.2
+"heard": "in the wilderness where your fathers tested and tried me though they had seen my work for forty years i was a",
+"offset": -1.02
 },
 {
 "verse": 2,
-"start": 6.71,
+"start": 9.84,
 "expected": "let us enter",
-"heard": "lord let us shout to the rock of our salvation let us enter his presence with thanksgiving",
-"offset": 3.26
+"heard": "of our salvation let us enter his presence with thanksgiving let us make a joyful noise to him in song",
+"offset": 0.04
 },
 {
 "verse": 3,
-"start": 14.38,
+"start": 16.07,
 "expected": "for the lord",
-"heard": "let us make a joyful noise to him in song for the lord is a great god a great king above all gods",
-"offset": 1.84
+"heard": "to him in song for the lord is a great god a great king above all gods in his hand are the two of them",
+"offset": 0.06
 },
 {
 "verse": 4,
-"start": 19.38,
+"start": 21.01,
 "expected": "in his hand",
-"heard": "god a great king above all gods in his hand are the depths of the earth and the mountain peaks belong to him",
-"offset": 1.74
+"heard": "above all gods in his hand are the depths of the earth and the mountain peaks belong to him the sea",
+"offset": -0.04
 },
 {
 "verse": 5,
 "start": 26.5,
 "expected": "the sea is",
-"heard": "peaks belonged to him the sea is his for he made it and his hands formed the dry land o come o come o come o come o come o come",
-"offset": 0.06
+"heard": "peaks belonged to him the sea is his for he made it and his hands formed the dry land",
+"offset": 0.08
 }
 ]
 },
@@ -9919,11 +9746,11 @@
 "book": "Psa",
 "chapter": 96,
 "duration": 91.7,
-"seconds": 41.9,
+"seconds": 84.9,
 "verses": 11,
 "timed": 12,
 "word_match": 0.659,
-"at_pause": 0.818,
+"at_pause": 1.0,
 "flagged": [
 {
 "verse": 1,
@@ -9934,60 +9761,63 @@
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 5,
 "reasons": [
-"coverage 6%",
-"estimated"
+"coverage 6%"
 ]
 }
 ],
 "checks": [
 {
+"verse": 9,
+"start": 49.9,
+"expected": "worship the lord",
+"heard": "enter his courts worship the lord in the splendor of his holiness tremble before him all the earth",
+"offset": 0.2
+},
+{
 "verse": 2,
-"start": 6.72,
+"start": 8.28,
 "expected": "sing to the",
-"heard": "sing to the lord all the earth sing to the lord bless his name proclaim his salvation",
-"offset": -1.38
+"heard": "lord all the earth sing to the lord bless his name proclaim his salvation day after day",
+"offset": 0.12
 },
 {
 "verse": 3,
-"start": 11.27,
+"start": 14.22,
 "expected": "declare his glory",
-"heard": "bless his name proclaim his salvation day after day declare his glory among the nations",
-"offset": 2.98
+"heard": "salvation day after day declare his glory among the nations his wonderful deeds among all peoples for great",
+"offset": -0.4
 },
 {
 "verse": 4,
-"start": 18.16,
+"start": 19.72,
 "expected": "for great is",
-"heard": "his wonderful deeds among all peoples for great is the lord and greatly to be praised he is to be feared",
-"offset": 1.7
+"heard": "deeds among all peoples for great is the lord and greatly to be praised he is to be feared above all gods",
+"offset": 0.06
 },
 {
 "verse": 5,
-"start": 24.83,
+"start": 26.08,
 "expected": "for all the",
-"heard": "he is to be feared above all gods for all the gods of the nations are idols but it is the lord who made the heavens",
-"offset": 1.32
+"heard": "fear it above all gods for all the gods of the nations are idols but it is the lord who made the heavens splendor and magic",
+"offset": 0.04
 }
 ]
 },
@@ -10189,7 +10019,7 @@
 "book": "Psa",
 "chapter": 105,
 "duration": 228.0,
-"seconds": 72.4,
+"seconds": 136.8,
 "verses": 43,
 "timed": 44,
 "word_match": 0.897,
@@ -10204,67 +10034,63 @@
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 5,
 "reasons": [
-"coverage 7%",
-"estimated"
+"coverage 7%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 14,
-"start": 70.75,
-"expected": "he let no",
-"heard": "one kingdom to another he let no man oppress them he rebuke kings on their behalf do not touch my anointed ones",
-"offset": 0.04
+"verse": 32,
+"start": 158.14,
+"expected": "he gave them",
+"heard": "throughout their country he gave them hail for rain with lightning throughout their land he struck their vines and fig trees",
+"offset": 0.06
 },
 {
 "verse": 2,
-"start": 6.06,
+"start": 9.42,
 "expected": "sing to him",
-"heard": "to the lord call upon his name make known his deeds among the nations sing to him sing praises to him",
-"offset": 3.94
+"heard": "his deeds among the nations sing to him sing praises to him tell of all his wonders glory",
+"offset": 0.76
 },
 {
 "verse": 3,
-"start": 10.89,
+"start": 14.86,
 "expected": "glory in his",
-"heard": "sing to him sing praises to him tell of all his wonders glory and his holy name",
-"offset": 4.1
+"heard": "of all his wonders glory in his holy name let the hearts of those who seek the lord rejoice seek out the lord",
+"offset": -0.94
 },
 {
 "verse": 4,
-"start": 18.38,
+"start": 20.02,
 "expected": "seek out the",
-"heard": "let the hearts of those who seek the lord rejoice seek out the lord and his strength seek his face always",
-"offset": 1.96
+"heard": "those who seek the lord rejoice seek out the lord and his strength seek his face always remember the",
+"offset": 0.34
 },
 {
 "verse": 5,
-"start": 22.8,
+"start": 24.82,
 "expected": "remember the wonders",
-"heard": "lord and his strength seek his face always remember the wonders he has done his marvels",
-"offset": 2.54
+"heard": "seek his face always remember the wonders he has done his marvels and the judgements he has pronounced",
+"offset": 0.62
 }
 ]
 },
@@ -10887,51 +10713,18 @@
 "book": "Psa",
 "chapter": 133,
 "duration": 28.4,
-"seconds": 21.4,
+"seconds": 9.6,
 "verses": 3,
 "timed": 3,
-"word_match": 0.033,
+"word_match": 1.0,
 "at_pause": 1.0,
-"flagged": [
-{
-"verse": 1,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 2,
-"reasons": [
-"coverage 4%"
-]
-},
-{
-"verse": 3,
-"reasons": [
-"coverage 4%"
-]
-}
-],
+"flagged": [],
 "checks": [
-{
-"verse": 2,
-"start": 11.94,
-"expected": "it is like",
-"heard": "others live together in harmony it is like fine oil on the head running down on the beard running down aarons beard over the co",
-"offset": 0.16
-},
-{
-"verse": 1,
-"start": 7.14,
-"expected": "behold how good",
-"heard": "of david behold how good and pleasant it is when brothers live together in harmony it is like fine oil",
-"offset": 0.18
-},
 {
 "verse": 3,
 "start": 19.5,
 "expected": "it is like",
-"heard": "the collar of his robes it is like the dew of hermon falling on the mountains of zion for there the lord has bestowed the blood of the lord and the blood of the lord and the blood of the lord and the blood of the lord and the blood of the lord and the blood of the lord",
+"heard": "the collar of his robes it is like the dew of hermon falling on the mountains of zion for there the lord has bestowed the blood on the mountain of zion",
 "offset": 0.02
 }
 ]
@@ -10987,11 +10780,11 @@
 "book": "Psa",
 "chapter": 136,
 "duration": 139.1,
-"seconds": 82.7,
+"seconds": 98.4,
 "verses": 24,
 "timed": 25,
 "word_match": 0.812,
-"at_pause": 0.875,
+"at_pause": 0.958,
 "flagged": [
 {
 "verse": 1,
@@ -11002,67 +10795,63 @@
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 5,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 19,
-"start": 97.37,
-"expected": "sihon king of",
-"heard": "of the amorites his loving devotion endures forever and all king of the amorites his",
-"offset": null
+"verse": 14,
+"start": 71.45,
+"expected": "and led israel",
+"heard": "his loving devotion endures forever and let israel through the mist his loving devotion endures forever lets wept pharaoh in",
+"offset": 0.22
 },
 {
 "verse": 2,
-"start": 5.08,
+"start": 9.42,
 "expected": "give thanks to",
-"heard": "give thanks to the lord for he is good his loving devotion endures forever give thanks to the god of god",
-"offset": -2.0
+"heard": "give thanks to the god of gods his loving devotion endures forever",
+"offset": -0.56
 },
 {
 "verse": 3,
-"start": 11.7,
+"start": 14.69,
 "expected": "give thanks to",
-"heard": "thanks to the god of gods his loving devotion endures forever give thanks to the lord of lords his loving dev",
-"offset": 3.14
+"heard": "endures forever give thanks to the lord of lords his loving devotion endures forever he alone",
+"offset": -0.78
 },
 {
 "verse": 4,
-"start": 17.99,
+"start": 19.91,
 "expected": "he alone does",
-"heard": "his loving devotion endures forever he alone does great wonders his loving devotion endures forever",
-"offset": 2.2
+"heard": "endures forever he alone does great wonders his loving devotion endures forever by his insight",
+"offset": 0.28
 },
 {
 "verse": 5,
-"start": 23.64,
+"start": 24.89,
 "expected": "by his insight",
-"heard": "his loving devotion endures forever by his insight he made the heavens his loving devotion endures forever",
-"offset": 1.44
+"heard": "his loving devotion endures forever by his insight he made the heavens his loving devotion endures forever he spread out the",
+"offset": 0.0
 }
 ]
 },
@@ -11097,62 +10886,52 @@
 "book": "Psa",
 "chapter": 138,
 "duration": 66.7,
-"seconds": 28.4,
+"seconds": 26.5,
 "verses": 8,
 "timed": 8,
 "word_match": 0.614,
-"at_pause": 0.625,
+"at_pause": 0.75,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 6,
-"start": 40.08,
-"expected": "though the lord",
-"heard": "of the lord is great though the lord is on high he attends to the lowly but the proud he knows from afar",
-"offset": -0.02
+"verse": 3,
+"start": 22.34,
+"expected": "on the day",
+"heard": "above all else on the day i called you answered me you emboldened me and strengthened my soul",
+"offset": 0.02
 },
 {
 "verse": 1,
-"start": 0.25,
+"start": 4.04,
 "expected": "i give you",
-"heard": "psalm one hundred thirty eight of david i give you thanks with all my heart",
-"offset": 4.05
+"heard": "of david i give you thanks with all my heart before the gods i sing your praises",
+"offset": 0.2
 },
 {
 "verse": 2,
-"start": 6.5,
+"start": 10.62,
 "expected": "i bow down",
-"heard": "i give you thanks with all my heart before the gods i sing your praises i bow down toward your holy temple",
-"offset": 4.14
-},
-{
-"verse": 3,
-"start": 21.68,
-"expected": "on the day",
-"heard": "word above all else on the day i called you answered me you emboldened me and strengthened",
-"offset": 0.68
+"heard": "your praises i bow down toward your holy temple and give thanks to your name for your loving devotion and your faith",
+"offset": -0.08
 }
 ]
 },
@@ -11260,62 +11039,59 @@
 "book": "Psa",
 "chapter": 144,
 "duration": 108.3,
-"seconds": 36.4,
+"seconds": 35.5,
 "verses": 15,
 "timed": 15,
 "word_match": 0.76,
-"at_pause": 0.867,
+"at_pause": 0.933,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 6%",
-"estimated"
+"coverage 6%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 11,
-"start": 68.24,
-"expected": "set me free",
-"heard": "from the deadly sword set me free and rescue me from the grasp of foreigners whose mouths speak falsehood whose right hands are",
-"offset": 0.08
+"verse": 10,
+"start": 62.86,
+"expected": "to him who",
+"heard": "will make music to you to him who gives victory to kings who frees his servant david from the deadly sword set me free",
+"offset": 0.12
 },
 {
 "verse": 1,
-"start": 0.07,
+"start": 4.56,
 "expected": "blessed be the",
-"heard": "psalm one hundred forty four of david lets be the lord my rock",
-"offset": 4.17
+"heard": "blessed be the lord my rock who trains my hands for war my fingers for battle",
+"offset": -2.0
 },
 {
 "verse": 2,
-"start": 7.57,
+"start": 10.62,
 "expected": "he is my",
-"heard": "i rock who trains my hands for war my fingers for battle he is my steadfast love and my fortress",
-"offset": 3.66
+"heard": "my fingers for battle he is my steadfast love and my fortress my stronghold and my deliverer",
+"offset": 0.64
 },
 {
 "verse": 3,
-"start": 21.02,
+"start": 22.01,
 "expected": "o lord what",
-"heard": "o lord what is man that you regard him the son of man",
-"offset": 0.18
+"heard": "whose people is under me o lord what is man that you regard him the son of man that you think of him",
+"offset": 0.06
 }
 ]
 },
@@ -12678,7 +12454,7 @@
 "book": "1Ch",
 "chapter": 1,
 "duration": 342.9,
-"seconds": 68.9,
+"seconds": 82.3,
 "verses": 54,
 "timed": 54,
 "word_match": 0.797,
@@ -12728,11 +12504,11 @@
 ],
 "checks": [
 {
-"verse": 9,
-"start": 44.43,
-"expected": "the sons of",
-"heard": "put and canaan the sons of cush siba havela sapta rehama and siva",
-"offset": 0.12
+"verse": 52,
+"start": 331.3,
+"expected": "oholibamah elah pinon",
+"heard": "thet aholibama ela pinon kienaz teeman mibzar magdia",
+"offset": -1.28
 },
 {
 "verse": 21,
@@ -12763,13 +12539,6 @@
 "offset": 1.32
 },
 {
-"verse": 52,
-"start": 331.3,
-"expected": "oholibamah elah pinon",
-"heard": "thet aholibama ela pinon kienaz teeman mibzar magdia",
-"offset": -1.28
-},
-{
 "verse": 53,
 "start": 334.42,
 "expected": "kenaz teman mibzar",
@@ -12782,32 +12551,26 @@
 "book": "1Ch",
 "chapter": 2,
 "duration": 372.5,
-"seconds": 90.9,
+"seconds": 102.8,
 "verses": 55,
 "timed": 55,
-"word_match": 0.791,
-"at_pause": 0.927,
+"word_match": 0.838,
+"at_pause": 0.964,
 "flagged": [
 {
 "verse": 14,
 "reasons": [
 "estimated"
 ]
-},
-{
-"verse": 47,
-"reasons": [
-"coverage 45%"
-]
 }
 ],
 "checks": [
 {
-"verse": 37,
-"start": 237.31,
-"expected": "zabad was the",
-"heard": "nathan was the father of zabad zabad was the father of eflau eflau was the father of obed obed was the father of",
-"offset": 0.24
+"verse": 49,
+"start": 309.16,
+"expected": "she was also",
+"heard": "of sheber and tirana she was also the mother of sheath father of madmana and of shiva father of makmana",
+"offset": 0.14
 },
 {
 "verse": 14,
@@ -12815,13 +12578,6 @@
 "expected": "nethanel fourth raddai",
 "heard": "two nd shimia three rd nathaniel four th radi five th ozam six th and david seven th",
 "offset": null
-},
-{
-"verse": 47,
-"start": 296.21,
-"expected": "the sons of",
-"heard": "aaron was the father of gazes the sons of jadai reigam jotham gishan pellet",
-"offset": 0.1
 }
 ]
 },
@@ -12829,7 +12585,7 @@
 "book": "1Ch",
 "chapter": 3,
 "duration": 186.2,
-"seconds": 30.0,
+"seconds": 35.5,
 "verses": 24,
 "timed": 24,
 "word_match": 0.833,
@@ -12877,7 +12633,7 @@
 "book": "1Ch",
 "chapter": 4,
 "duration": 351.3,
-"seconds": 47.4,
+"seconds": 52.0,
 "verses": 43,
 "timed": 43,
 "word_match": 0.84,
@@ -12931,42 +12687,12 @@
 "book": "1Ch",
 "chapter": 6,
 "duration": 511.6,
-"seconds": 128.7,
+"seconds": 92.5,
 "verses": 81,
 "timed": 81,
-"word_match": 0.804,
-"at_pause": 0.975,
+"word_match": 0.862,
+"at_pause": 0.926,
 "flagged": [
-{
-"verse": 33,
-"reasons": [
-"coverage 42%"
-]
-},
-{
-"verse": 34,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 35,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 36,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 37,
-"reasons": [
-"coverage 25%"
-]
-},
 {
 "verse": 58,
 "reasons": [
@@ -12990,46 +12716,11 @@
 ],
 "checks": [
 {
-"verse": 64,
-"start": 404.24,
-"expected": "so the israelites",
-"heard": "gad and zebulun so the israelites gave to the levites these cities and their pasturelands they assigned by lot this day to israel",
-"offset": 0.22
-},
-{
-"verse": 33,
-"start": 205.64,
-"expected": "these are the",
-"heard": "to the regulations given them these are the men who served together with their sons from the coethites heman the",
+"verse": 16,
+"start": 94.55,
+"expected": "the sons of",
+"heard": "the hand of nebuchadnezzar the sons of levi gersham kohath and moreri these are the names of the sons of levi gersham kohath and moreri",
 "offset": 0.08
-},
-{
-"verse": 34,
-"start": 215.24,
-"expected": "the son of",
-"heard": "the son of samuel the son of elkanah the son of jerome the son of eliel the son of toa",
-"offset": -2.0
-},
-{
-"verse": 35,
-"start": 221.37,
-"expected": "the son of",
-"heard": "the son of toa the son of zuf the son of elkanah the son of mahath the son of amasi",
-"offset": -2.0
-},
-{
-"verse": 36,
-"start": 227.44,
-"expected": "the son of",
-"heard": "the son of elkanah the son of joel the son of azaria",
-"offset": -0.18
-},
-{
-"verse": 37,
-"start": 233.82,
-"expected": "the son of",
-"heard": "the son of zephaniah the son of tehaph the son of asir the son of abiasaph the son of korah",
-"offset": -2.0
 },
 {
 "verse": 58,
@@ -13058,10 +12749,10 @@
 "book": "1Ch",
 "chapter": 7,
 "duration": 340.0,
-"seconds": 57.0,
+"seconds": 99.6,
 "verses": 40,
 "timed": 40,
-"word_match": 0.816,
+"word_match": 0.809,
 "at_pause": 0.925,
 "flagged": [
 {
@@ -13086,11 +12777,11 @@
 ],
 "checks": [
 {
-"verse": 29,
-"start": 248.67,
-"expected": "and along the",
-"heard": "and along the borders of manasseh were bethshene taianak megiddo and doris",
-"offset": -2.0
+"verse": 32,
+"start": 275.32,
+"expected": "heber was the",
+"heard": "was the father of beersaeth heber was the father of jaflet shomer and hotham and of their sister shua",
+"offset": 0.18
 },
 {
 "verse": 33,
@@ -13119,7 +12810,7 @@
 "book": "1Ch",
 "chapter": 8,
 "duration": 235.0,
-"seconds": 88.0,
+"seconds": 124.1,
 "verses": 40,
 "timed": 40,
 "word_match": 0.785,
@@ -13142,7 +12833,8 @@
 {
 "verse": 15,
 "reasons": [
-"coverage 33%"
+"coverage 33%",
+"estimated"
 ]
 },
 {
@@ -13155,8 +12847,7 @@
 {
 "verse": 19,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
@@ -13190,11 +12881,11 @@
 ],
 "checks": [
 {
-"verse": 31,
-"start": 158.16,
-"expected": "gedor ahio zecher",
-"heard": "nadab ghidor ahayo zikr and miklath who was the father of shimiah",
-"offset": null
+"verse": 29,
+"start": 146.22,
+"expected": "jeiel the father",
+"heard": "and they lived in jerusalem giles the father of gibeon lived in gibeon his wifes name was makah and dabden was his father",
+"offset": 0.46
 },
 {
 "verse": 4,
@@ -13226,9 +12917,9 @@
 },
 {
 "verse": 19,
-"start": 108.96,
+"start": 107.81,
 "expected": "jakim zichri zabdi",
-"heard": "jacob zikrai zabdai elieenai zilithai eliel adiah",
+"heard": "jacob zikrai zabdai elieenai zilithai eliel",
 "offset": null
 },
 {
@@ -13251,6 +12942,13 @@
 "expected": "shamsherai shehariah athaliah",
 "heard": "shamschrei shahariah athalyah jarushaya elijah and zikrai",
 "offset": -2.0
+},
+{
+"verse": 31,
+"start": 158.16,
+"expected": "gedor ahio zecher",
+"heard": "nadab ghidor ahayo zikr and miklath who was the father of shimiah",
+"offset": null
 }
 ]
 },
@@ -13298,7 +12996,7 @@
 "book": "1Ch",
 "chapter": 11,
 "duration": 314.5,
-"seconds": 70.6,
+"seconds": 78.8,
 "verses": 47,
 "timed": 47,
 "word_match": 0.919,
@@ -13327,11 +13025,11 @@
 ],
 "checks": [
 {
-"verse": 14,
-"start": 111.11,
-"expected": "but eleazar and",
-"heard": "the troops fled from the philistines but aliezer and david stationed themselves in the middle of the field and defended it they struck down the philistines",
-"offset": null
+"verse": 31,
+"start": 239.11,
+"expected": "ithai son of",
+"heard": "of baena the nataphothite aethi son of ribeye from gebea of the benjamites benea of the parathenite hooray from the braille benea benea benea benea benea benea",
+"offset": 0.26
 },
 {
 "verse": 27,
@@ -13360,7 +13058,7 @@
 "book": "1Ch",
 "chapter": 12,
 "duration": 308.4,
-"seconds": 49.4,
+"seconds": 121.7,
 "verses": 40,
 "timed": 40,
 "word_match": 0.924,
@@ -13377,42 +13075,29 @@
 "reasons": [
 "estimated"
 ]
-},
-{
-"verse": 12,
-"reasons": [
-"coverage 33%"
-]
 }
 ],
 "checks": [
 {
-"verse": 7,
-"start": 56.06,
-"expected": "and joelah and",
-"heard": "who were korahites and joela and zebediah the sons of jerome from ghidor some gaddites defected to david and zebediah",
-"offset": 0.18
+"verse": 9,
+"start": 74.57,
+"expected": "ezer the chief",
+"heard": "his gazelles on the mountains ezer the chief obadiah the second in command eli of the third mishman of the fourth",
+"offset": 0.26
 },
 {
 "verse": 5,
 "start": 46.19,
 "expected": "eluzai jerimoth bealiah",
-"heard": "jeramoth beliah shemeriah and shephatiah the herephite elkanah ishaiah azaral",
+"heard": "jeramoth beliah shemeriah and shephatiah the harrifite elkanah ishaiah azaral",
 "offset": null
 },
 {
 "verse": 6,
 "start": 51.19,
 "expected": "elkanah isshiah azarel",
-"heard": "elkanah ishaiah azaral joazer and jashobim who were korahites and joela and zebedah",
+"heard": "elkanah ishaiah azaral joazer and jashobium who were korahites and joela and zebedah",
 "offset": -2.0
-},
-{
-"verse": 12,
-"start": 85.66,
-"expected": "johanan the eighth",
-"heard": "eliall vii johainen viii elzebad ix jeremiah x and macbainie the illini",
-"offset": null
 }
 ]
 },
@@ -13440,19 +13125,12 @@
 "book": "1Ch",
 "chapter": 14,
 "duration": 119.7,
-"seconds": 27.4,
+"seconds": 60.7,
 "verses": 17,
 "timed": 17,
-"word_match": 0.964,
+"word_match": 0.967,
 "at_pause": 0.882,
 "flagged": [
-{
-"verse": 5,
-"reasons": [
-"coverage 33%",
-"estimated"
-]
-},
 {
 "verse": 6,
 "reasons": [
@@ -13469,32 +13147,25 @@
 ],
 "checks": [
 {
-"verse": 1,
-"start": 5.13,
-"expected": "now hiram king",
-"heard": "now hyrum king of tyre sent envoys to david along with cedar logs stonemasons and kharram",
-"offset": -0.28
-},
-{
-"verse": 5,
-"start": 35.28,
-"expected": "ibhar elishua elpelet",
-"heard": "ibbhar elishua alphelot noga nifeg jaffaiah elishama beliada",
-"offset": -2.0
+"verse": 3,
+"start": 21.29,
+"expected": "and david took",
+"heard": "for the sake of his people israel and david took more wives in jerusalem and became the father of more sons and daughters these are the names of the people of israel",
+"offset": 0.18
 },
 {
 "verse": 6,
-"start": 37.51,
+"start": 36.43,
 "expected": "nogah nepheg japhia",
-"heard": "pellet noga nifeg jafaya elishama beliada and oliphilet",
+"heard": "ashua alphelot noga nifeg jafaya elishama beliada and aliphilah",
 "offset": null
 },
 {
 "verse": 7,
-"start": 39.54,
+"start": 38.47,
 "expected": "elishama beeliada and",
-"heard": "nephek japhaiah elishama bileida and aliphilet when the philistines heard that david had been annoying the",
-"offset": 0.18
+"heard": "noga nifeg jaffaiah elishama beliada and eliphilet",
+"offset": 1.28
 }
 ]
 },
@@ -13682,14 +13353,14 @@
 "book": "1Ch",
 "chapter": 24,
 "duration": 200.0,
-"seconds": 39.2,
+"seconds": 101.5,
 "verses": 31,
 "timed": 31,
-"word_match": 0.848,
+"word_match": 0.838,
 "at_pause": 0.968,
 "flagged": [
 {
-"verse": 15,
+"verse": 13,
 "reasons": [
 "estimated"
 ]
@@ -13697,18 +13368,18 @@
 ],
 "checks": [
 {
-"verse": 29,
-"start": 173.83,
-"expected": "from kish jerahmeel",
-"heard": "who had no sons from kish jaramil the son of kish and the sons of muschai malai",
-"offset": 0.1
+"verse": 9,
+"start": 73.51,
+"expected": "the fifth to",
+"heard": "the four th to siorum the five th to malchaija the six th to mezumen the seven th to hackoz the eight th to abba the eight th to abba the eight th to malchaija the eight th to malchaija the eight th to malchaija",
+"offset": null
 },
 {
-"verse": 15,
-"start": 93.86,
-"expected": "the seventeenth to",
-"heard": "the sixteen th to immer the seventeen th to heezer the eighteen th to hapizaz the nineteen th to pethahiah the",
-"offset": 0.2
+"verse": 13,
+"start": 87.04,
+"expected": "the thirteenth to",
+"heard": "the twelve th to jacob the thirteen to hapa the fourteen th to jeshebiab the fifteen th to bilgah the sixteen th to",
+"offset": 0.24
 }
 ]
 },
@@ -13716,151 +13387,19 @@
 "book": "1Ch",
 "chapter": 25,
 "duration": 230.9,
-"seconds": 114.5,
+"seconds": 55.9,
 "verses": 31,
 "timed": 31,
-"word_match": 0.737,
-"at_pause": 0.871,
-"flagged": [
-{
-"verse": 18,
-"reasons": [
-"speed 1 chars/s"
-]
-},
-{
-"verse": 19,
-"reasons": [
-"speed 56 chars/s"
-]
-},
-{
-"verse": 20,
-"reasons": [
-"coverage 8%",
-"estimated",
-"speed 96 chars/s"
-]
-},
-{
-"verse": 21,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 223 chars/s"
-]
-},
-{
-"verse": 22,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 85 chars/s"
-]
-},
-{
-"verse": 23,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 213 chars/s"
-]
-},
-{
-"verse": 24,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 78 chars/s"
-]
-},
-{
-"verse": 25,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 210 chars/s"
-]
-},
-{
-"verse": 26,
-"reasons": [
-"coverage 8%",
-"estimated",
-"speed 71 chars/s"
-]
-}
-],
+"word_match": 0.882,
+"at_pause": 0.935,
+"flagged": [],
 "checks": [
 {
-"verse": 11,
-"start": 118.19,
-"expected": "the fourth to",
-"heard": "brothers twelve in all the fourth to israel his sons and his brothers twelve in all the fifth to nethinac the fourth to israel the fourth to israel his sons and his brothers",
-"offset": 0.12
-},
-{
-"verse": 18,
-"start": 153.34,
-"expected": "the eleventh to",
-"heard": "brothers twelve in all the eleven to azrael his sons and his brothers twelve in all the twelve to ha",
-"offset": 0.12
-},
-{
-"verse": 19,
-"start": 195.59,
-"expected": "the twelfth to",
-"heard": "brothers twelve and all the nineteen th to malothi his sons and his brothers twelve and all the twenty th to malothi his brothers twelve and all the twenty th to malothi his sons and his brothers",
-"offset": null
-},
-{
-"verse": 20,
-"start": 196.71,
-"expected": "the thirteenth to",
-"heard": "and all the nineteen th to malothi his sons and his brothers twelve and all the twenty th to eliathar",
-"offset": null
-},
-{
-"verse": 21,
-"start": 197.38,
-"expected": "the fourteenth to",
-"heard": "nineteen th to malothi his sons and his brothers twelve and all the twenty th to eliotha his son",
-"offset": null
-},
-{
-"verse": 22,
-"start": 197.68,
-"expected": "the fifteenth to",
-"heard": "nineteen th to malothi his sons and his brothers twelve and all the twenty th to eliathar his sons",
-"offset": null
-},
-{
-"verse": 23,
-"start": 198.43,
-"expected": "the sixteenth to",
-"heard": "malothi his sons and his brothers twelve and all the twenty th to eliotha his sons and his brothers",
-"offset": null
-},
-{
-"verse": 24,
-"start": 198.73,
-"expected": "the seventeenth to",
-"heard": "uthai his sons and his brothers twelve and all the twenty th to eliathah his sons and his brothers",
-"offset": null
-},
-{
-"verse": 25,
-"start": 199.63,
-"expected": "the eighteenth to",
-"heard": "sons and his brothers twelve and all the twentieth to eliathah his sons and his brothers twelve and all",
-"offset": null
-},
-{
-"verse": 26,
-"start": 199.93,
-"expected": "the nineteenth to",
-"heard": "and his brothers twelve and all the twenty th to eliathah his sons and his brothers twelve and all",
-"offset": null
+"verse": 4,
+"start": 47.5,
+"expected": "from the sons",
+"heard": "giving thanks and praise to the lord from the sons of heman vukiah mataniah uzziel shabu",
+"offset": 0.5
 }
 ]
 },
@@ -14148,10 +13687,10 @@
 "book": "2Ch",
 "chapter": 11,
 "duration": 175.4,
-"seconds": 33.2,
+"seconds": 83.8,
 "verses": 23,
 "timed": 23,
-"word_match": 0.945,
+"word_match": 0.939,
 "at_pause": 0.957,
 "flagged": [
 {
@@ -14171,7 +13710,7 @@
 {
 "verse": 9,
 "reasons": [
-"coverage 33%",
+"coverage 0%",
 "estimated"
 ]
 }
@@ -14195,7 +13734,7 @@
 "verse": 8,
 "start": 52.83,
 "expected": "gath mareshah ziph",
-"heard": "adjulam gath marisha ziff anuram lake ish azika zora",
+"heard": "adjulam gath marisha ziff adiram lake ish azika zora",
 "offset": -0.54
 },
 {
@@ -14291,22 +13830,23 @@
 "book": "2Ch",
 "chapter": 16,
 "duration": 146.8,
-"seconds": 72.0,
+"seconds": 295.6,
 "verses": 14,
 "timed": 14,
-"word_match": 0.079,
+"word_match": 0.118,
 "at_pause": 0.5,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
-"coverage 18%"
+"coverage 18%",
+"speed 18300 chars/s"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
+"coverage 29%",
 "estimated"
 ]
 },
@@ -14320,7 +13860,7 @@
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
+"coverage 3%",
 "estimated"
 ]
 },
@@ -14334,7 +13874,7 @@
 {
 "verse": 6,
 "reasons": [
-"coverage 0%",
+"coverage 17%",
 "estimated"
 ]
 },
@@ -14397,9 +13937,9 @@
 "checks": [
 {
 "verse": 13,
-"start": 120.68,
+"start": 118.63,
 "expected": "so in the",
-"heard": "for they had sworn it with all their heart then they had sought him earnestly and he was found by them so the lord gave them rest on every side of the earth",
+"heard": "and all judah rejoiced over the oath for they had sworn it with all their heart then they had sought him earnestly and he was found by them",
 "offset": null
 },
 {
@@ -14411,79 +13951,79 @@
 },
 {
 "verse": 2,
-"start": 61.76,
+"start": 10.48,
 "expected": "so asa withdrew",
-"heard": "and removed the detestable idols from the whole land of judah and benjamin and from the cities he had captured in the hill country of ephraim",
+"heard": "of odette so he went out to meet asa and said to him listen to me asa and all judah and benjamin the lord is with us",
 "offset": null
 },
 {
 "verse": 3,
-"start": 68.06,
+"start": 20.86,
 "expected": "let there be",
-"heard": "in the hill country of ephraim he then restored the altar of the lord that was in front of the portico of the lords temple and he assembled all judah and",
+"heard": "he will be found by you but if you forsake him he will forsake you for many years israel has been without the true god",
 "offset": null
 },
 {
 "verse": 4,
-"start": 74.27,
+"start": 32.66,
 "expected": "and ben hadad",
-"heard": "and he assembled all judah and benjamin along with those from the tribes of ephraim manasseh and simeon who had settled among the tribes of ephraim",
+"heard": "in their distress they turned to the lord the god of israel and sought him and he was found by them in those days there was no safety for tra",
 "offset": null
 },
 {
 "verse": 5,
-"start": 79.25,
+"start": 42.59,
 "expected": "when baasha learned",
-"heard": "manasseh and simeon who had settled among them for great numbers had come over to him from israel when they saw that the lord his god was with them",
+"heard": "of the lands had many conflicts nation was crushed by nation and city by city for god afflicted them with all kinds of adversity",
 "offset": null
 },
 {
 "verse": 6,
-"start": 82.23,
+"start": 48.05,
 "expected": "then king asa",
-"heard": "them for great numbers had come over to him from israel when they saw that the lord his god was with him so they gathered together in jerusalem in the",
+"heard": "for god afflicted them with all kinds of adversity but as for you be strong do not be discouraged for your work will be",
 "offset": null
 },
 {
 "verse": 7,
-"start": 88.06,
+"start": 58.75,
 "expected": "at that time",
-"heard": "so they gather together in jerusalem in the third month of the fifteenth year of esas reign at that time they sacrifice to the lord seven hundred oxen",
-"offset": 2.94
+"heard": "to see if azariah son of oded the prophet he took courage and removed the detestable idols from the whole land of judah and benjamin",
+"offset": null
 },
 {
 "verse": 8,
-"start": 94.13,
+"start": 70.31,
 "expected": "were not the",
-"heard": "to the lord seven hundred oxen and seven thousand sheep from all the plunder they had brought back then they entered into a covenant to seek the lord",
+"heard": "restored the altar of the lord that was in front of the portico of the lords temple and he assembled all judah and benjamin along with those from the tribes of",
 "offset": null
 },
 {
 "verse": 9,
-"start": 99.02,
+"start": 78.21,
 "expected": "for the eyes",
-"heard": "then they entered into a covenant to seek the lord the god of their fathers with all their heart and soul and whoever would not seek the lord",
+"heard": "zavifram manasseh and simeon who had settled among them for great numbers had come over to him from israel when they saw that the lord was the king of israel",
 "offset": null
 },
 {
 "verse": 10,
-"start": 105.51,
+"start": 91.98,
 "expected": "asa was angry",
-"heard": "and whoever would not seek the lord the god of israel would be put to death whether young or old man or woman they took a",
+"heard": "as rain at that time they sacrificed to the lord seven hundred oxen and seven thousand sheep from all the plunder they had brought back then they entra",
 "offset": null
 },
 {
 "verse": 11,
-"start": 110.96,
+"start": 100.06,
 "expected": "now the rest",
-"heard": "or old man or woman they took an oath to the lord with a loud voice with shouting trumpets and rams horns",
+"heard": "into a covenant to seek the lord the god of their fathers with all their heart and soul and whoever would not seek the lord the god of the lord",
 "offset": null
 },
 {
 "verse": 12,
-"start": 114.6,
+"start": 106.86,
 "expected": "in the thirty",
-"heard": "loud voice with shouting trumpets and rams horns and all judah rejoiced over the oath for they had sworn it with all their",
+"heard": "lord the god of israel would be put to death whether young or old man or woman they took an oath to the lord with a loud",
 "offset": null
 },
 {
@@ -14919,263 +14459,72 @@
 "book": "Ezr",
 "chapter": 2,
 "duration": 408.8,
-"seconds": 152.3,
+"seconds": 214.2,
 "verses": 70,
 "timed": 70,
-"word_match": 0.726,
-"at_pause": 0.829,
+"word_match": 0.871,
+"at_pause": 0.971,
 "flagged": [
 {
-"verse": 34,
+"verse": 4,
 "reasons": [
 "coverage 25%"
 ]
 },
 {
-"verse": 35,
+"verse": 5,
 "reasons": [
-"coverage 30%"
+"coverage 0%"
 ]
 },
 {
-"verse": 44,
+"verse": 10,
 "reasons": [
-"speed 1 chars/s"
+"coverage 25%"
 ]
 },
 {
-"verse": 45,
+"verse": 11,
 "reasons": [
-"speed 103 chars/s"
-]
-},
-{
-"verse": 46,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 58 chars/s"
-]
-},
-{
-"verse": 47,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 136 chars/s"
-]
-},
-{
-"verse": 48,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 46 chars/s"
-]
-},
-{
-"verse": 49,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 257 chars/s"
-]
-},
-{
-"verse": 50,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 43 chars/s"
-]
-},
-{
-"verse": 51,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 270 chars/s"
-]
-},
-{
-"verse": 52,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 52 chars/s"
-]
-},
-{
-"verse": 53,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 67 chars/s"
-]
-},
-{
-"verse": 54,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 74 chars/s"
-]
-},
-{
-"verse": 55,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 420 chars/s"
-]
-},
-{
-"verse": 56,
-"reasons": [
-"coverage 0%",
-"speed 263 chars/s"
-]
-},
-{
-"verse": 57,
-"reasons": [
-"coverage 0%",
-"speed 66 chars/s"
-]
-},
-{
-"verse": 58,
-"reasons": [
-"coverage 12%"
+"coverage 25%"
 ]
 }
 ],
 "checks": [
-{
-"verse": 64,
-"start": 351.42,
-"expected": "the whole assembly",
-"heard": "the urim and thummim the whole assembly numbered forty two three hundred sixty in addition to their seven three hundred",
-"offset": 0.04
-},
-{
-"verse": 34,
-"start": 158.06,
-"expected": "the men of",
-"heard": "seven hundred twenty five the men of jericho three hundred forty five and the descendants of seneah three zero",
-"offset": 0.08
-},
-{
-"verse": 35,
-"start": 161.56,
-"expected": "and the descendants",
-"heard": "three hundred forty five and the descendants of senea three thousand six hundred thirty the priests the descendants of senea three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty three thousand six hundred thirty",
-"offset": -0.02
-},
-{
-"verse": 44,
-"start": 218.04,
-"expected": "the descendants of",
-"heard": "the descendants of tabaoth the descendants of kiras the descendants of sayaha the descendants of paedon",
-"offset": -2.0
-},
-{
-"verse": 45,
-"start": 288.42,
-"expected": "the descendants of",
-"heard": "peruda the descendants of jaela the descendants of darkon the descendants of giddel the descendants of shephatiah the descendants of giddel the descendants of shephatiah",
-"offset": -0.74
-},
-{
-"verse": 46,
-"start": 289.21,
-"expected": "the descendants of",
-"heard": "the descendants of jaela the descendants of darkon the descendants of giddel the descendants of shephatiah",
-"offset": -2.0
-},
-{
-"verse": 47,
-"start": 290.58,
-"expected": "the descendants of",
-"heard": "the descendants of darkon the descendants of giddel the descendants of shephatiah the descendants of hatel the descendants of shephatiah the descendants of shephatiah the descendants",
-"offset": -2.0
-},
-{
-"verse": 48,
-"start": 291.16,
-"expected": "the descendants of",
-"heard": "the descendants of darkon the descendants of giddel the descendants of shephatiah the descendants of hatel the descendants of giddel the descendants of shephatiah",
-"offset": -2.0
-},
-{
-"verse": 49,
-"start": 292.86,
-"expected": "the descendants of",
-"heard": "the descendants of giddel the descendants of shephatiah the descendants of hatel the descendants of pokeroth has aba",
-"offset": -2.0
-},
-{
-"verse": 50,
-"start": 293.16,
-"expected": "the descendants of",
-"heard": "the descendants of giddell the descendants of shephatiah the descendants of hatel the descendants of pokeroth has a bam",
-"offset": -2.0
-},
-{
-"verse": 51,
-"start": 295.05,
-"expected": "the descendants of",
-"heard": "descendants of shephatiah the descendants of hatel the descendants of pokeroth hazabam and the descendants of amai",
-"offset": 0.26
-},
-{
-"verse": 52,
-"start": 295.35,
-"expected": "the descendants of",
-"heard": "descendants of shephatiah the descendants of hatel the descendants of pochareth hazabam and the descendants of amai",
-"offset": -0.14
-},
-{
-"verse": 53,
-"start": 296.92,
-"expected": "the descendants of",
-"heard": "the descendants of hatel the descendants of pokhoreth hazabam and the descendants of amai the temple servants and descendants of",
-"offset": -2.0
-},
-{
-"verse": 54,
-"start": 298.1,
-"expected": "the descendants of",
-"heard": "tell the descendants of pochareth has a bam and the descendants of amai the temple servants and descendants of the servants of soth",
-"offset": -1.12
-},
-{
-"verse": 55,
-"start": 298.88,
-"expected": "the descendants of",
-"heard": "the descendants of pokhoreth has a bam and the descendants of amai the temple servants and descendants of the servants of solomon number",
-"offset": -2.0
-},
-{
-"verse": 56,
-"start": 299.18,
-"expected": "the descendants of",
-"heard": "descendants of pokeroth has a bam and the descendants of amai the temple servants and descendants of the servants of solomon number three",
-"offset": 0.46
-},
-{
-"verse": 57,
-"start": 299.48,
-"expected": "the descendants of",
-"heard": "of pokhoreth has a bam and the descendants of amai the temple servants and descendants of the servants of solomon number three hundred",
-"offset": 0.14
-},
 {
 "verse": 58,
 "start": 301.36,
 "expected": "the temple servants",
 "heard": "and the descendants of amai the temple servants and descendants of the servants of solomon numbered three hundred ninety two in all",
 "offset": 0.12
+},
+{
+"verse": 4,
+"start": 37.59,
+"expected": "the descendants of",
+"heard": "two one hundred seventy two the descendants of shefatiah three hundred seventy two the descendants of eirah",
+"offset": 0.4
+},
+{
+"verse": 5,
+"start": 41.97,
+"expected": "the descendants of",
+"heard": "three hundred seventy two the descendants of eirah seven hundred seventy five the descendants of pahath moab",
+"offset": 0.04
+},
+{
+"verse": 10,
+"start": 64.82,
+"expected": "the descendants of",
+"heard": "seven hundred sixty the descendants of benai six hundred forty two the descendants of bibi six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two six hundred forty two",
+"offset": 0.02
+},
+{
+"verse": 11,
+"start": 68.51,
+"expected": "the descendants of",
+"heard": "six hundred forty two the descendants of bibi six hundred twenty three the descendants of asgad",
+"offset": 0.18
 }
 ]
 },
@@ -15323,53 +14672,59 @@
 "book": "Ezr",
 "chapter": 10,
 "duration": 370.3,
-"seconds": 92.6,
+"seconds": 283.7,
 "verses": 44,
 "timed": 44,
-"word_match": 0.859,
+"word_match": 0.85,
 "at_pause": 0.977,
 "flagged": [
 {
+"verse": 27,
+"reasons": [
+"coverage 25%"
+]
+},
+{
+"verse": 28,
+"reasons": [
+"coverage 0%"
+]
+},
+{
 "verse": 29,
 "reasons": [
-"coverage 33%"
+"coverage 0%"
 ]
 },
 {
 "verse": 30,
 "reasons": [
-"coverage 0%"
+"coverage 20%"
 ]
 },
 {
 "verse": 31,
 "reasons": [
-"coverage 0%"
+"coverage 40%"
 ]
 },
 {
 "verse": 32,
+"reasons": [
+"estimated"
+]
+},
+{
+"verse": 35,
 "reasons": [
 "coverage 0%",
 "estimated"
 ]
 },
 {
-"verse": 33,
-"reasons": [
-"coverage 31%"
-]
-},
-{
-"verse": 35,
-"reasons": [
-"coverage 33%",
-"estimated"
-]
-},
-{
 "verse": 36,
 "reasons": [
+"coverage 33%",
 "estimated"
 ]
 },
@@ -15397,46 +14752,46 @@
 ],
 "checks": [
 {
-"verse": 43,
-"start": 353.24,
-"expected": "and from the",
-"heard": "mariah and joseph and from the descendants of nebo jaiel mattathiah zabat zabina",
-"offset": 0.08
+"verse": 31,
+"start": 302.57,
+"expected": "from the descendants",
+"heard": "binuai and manasseh from the descendants of haerem ela izer isha ijah malka ijah shemayah",
+"offset": 0.14
+},
+{
+"verse": 27,
+"start": 267.5,
+"expected": "from the descendants",
+"heard": "and elijah from the descendants of zattu elioenai eliasheb madaniah je",
+"offset": 0.16
+},
+{
+"verse": 28,
+"start": 276.74,
+"expected": "from the descendants",
+"heard": "at anaziza from the descendants of beebai jehohenan hananiah zabai and af",
+"offset": 0.06
 },
 {
 "verse": 29,
 "start": 283.54,
 "expected": "from the descendants",
-"heard": "goodbye and aflai from the descendants of vani meshulam malek adiah jeshub",
+"heard": "goodbye and aflai from the descendants of vani meshulim malek adiah jeshub",
 "offset": 0.1
 },
 {
 "verse": 30,
 "start": 291.91,
 "expected": "from the descendants",
-"heard": "chial and jeramoth from the descendants of pahath moab adna khilal benaiah maisiah",
+"heard": "chiao and jeramoth from the descendants of pahath moab adna khilal benaiah maisiah",
 "offset": 0.1
-},
-{
-"verse": 31,
-"start": 302.57,
-"expected": "from the descendants",
-"heard": "binuwai and manasa from the descendants of haerem ela izer isha ijah malka ijah shemaya",
-"offset": 0.14
 },
 {
 "verse": 32,
 "start": 309.44,
 "expected": "benjamin malluch and",
 "heard": "shemaiah shemian benjamin malek and shemeriah from the descendants of hashem",
-"offset": 0.1
-},
-{
-"verse": 33,
-"start": 312.46,
-"expected": "from the descendants",
-"heard": "malek and shemeriah from the descendants of hashem madanai matata zabad eliphilat",
-"offset": 0.12
+"offset": 0.14
 },
 {
 "verse": 35,
@@ -15449,14 +14804,14 @@
 "verse": 36,
 "start": 330.54,
 "expected": "vaniah meremoth eliashib",
-"heard": "vadiah kelluhai vonaiah marimoth eliasheb madaniah madanai and jai",
+"heard": "vadaya kelohi vonaia marimoth eliasheb madanaya madanai and jain",
 "offset": 0.14
 },
 {
 "verse": 37,
 "start": 333.82,
 "expected": "mattaniah mattenai and",
-"heard": "aromoth eliashib madanaya madanai and jayasu from the descendants of binuai shimmi",
+"heard": "aromoth eliashib madanaya madanai and jayasu from the descendants of binoui shimi",
 "offset": null
 },
 {
@@ -15599,171 +14954,40 @@
 "book": "Neh",
 "chapter": 7,
 "duration": 481.4,
-"seconds": 269.0,
+"seconds": 241.4,
 "verses": 73,
 "timed": 73,
-"word_match": 0.741,
-"at_pause": 0.822,
+"word_match": 0.893,
+"at_pause": 0.932,
 "flagged": [
 {
-"verse": 9,
+"verse": 18,
 "reasons": [
-"coverage 25%"
+"speed 3 chars/s"
 ]
 },
 {
-"verse": 10,
+"verse": 19,
 "reasons": [
-"coverage 0%"
+"coverage 38%"
 ]
 },
 {
-"verse": 16,
+"verse": 20,
 "reasons": [
-"coverage 12%"
+"coverage 0%",
+"speed 97 chars/s"
 ]
 },
 {
-"verse": 37,
+"verse": 21,
 "reasons": [
-"coverage 9%"
-]
-},
-{
-"verse": 47,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 48,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 49,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 50,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 51,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 52,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 53,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 54,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 55,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 56,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 57,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 58,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 59,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 60,
-"reasons": [
-"coverage 0%"
+"coverage 25%",
+"speed 157 chars/s"
 ]
 }
 ],
 "checks": [
-{
-"verse": 58,
-"start": 344.17,
-"expected": "the descendants of",
-"heard": "the descendants of pareida the descendants of jaller the descendants of darkon the descendants of gittle",
-"offset": -2.0
-},
-{
-"verse": 9,
-"start": 97.58,
-"expected": "the descendants of",
-"heard": "one hundred seventy two the descendants of shevatiah three hundred seventy two the descendants of eirah",
-"offset": -0.06
-},
-{
-"verse": 10,
-"start": 101.54,
-"expected": "the descendants of",
-"heard": "three hundred seventy two the descendants of eirah six hundred fifty two the descendants of pahath mohath",
-"offset": 0.28
-},
-{
-"verse": 16,
-"start": 128.32,
-"expected": "the descendants of",
-"heard": "six hundred forty eight the descendants of bibi six hundred twenty eight the descendants of asgad cheers",
-"offset": 0.22
-},
-{
-"verse": 37,
-"start": 212.01,
-"expected": "the men of",
-"heard": "three hundred forty five the men of lod heydid and ono seven hundred twenty one and the desesti",
-"offset": -0.06
-},
-{
-"verse": 47,
-"start": 277.32,
-"expected": "the descendants of",
-"heard": "the descendants of tabah the descendants of kiras the descendants of sia the descendants of paedon",
-"offset": -2.0
-},
-{
-"verse": 48,
-"start": 283.0,
-"expected": "the descendants of",
-"heard": "the descendants of paedon the descendants of labena the descendants of haggabah the descendants of shammai",
-"offset": -2.0
-},
 {
 "verse": 49,
 "start": 289.48,
@@ -15772,73 +14996,31 @@
 "offset": -2.0
 },
 {
-"verse": 50,
-"start": 295.25,
+"verse": 18,
+"start": 136.58,
 "expected": "the descendants of",
-"heard": "the descendants of gehar the descendants of rhea the descendants of reason the descendants of nakoda",
-"offset": -2.0
+"heard": "in three hundred twenty two the descendants of adonikam six hundred sixty seven the descendants of big bye",
+"offset": 0.0
 },
 {
-"verse": 51,
-"start": 301.17,
+"verse": 19,
+"start": 148.59,
 "expected": "the descendants of",
-"heard": "the descendants of nakoda the descendants of gazim the descendants of azah the descendants of passiah",
-"offset": -2.0
+"heard": "six hundred fifty five the descendants of ator thru hezekiah ninety eight the descendants of hashem",
+"offset": 0.1
 },
 {
-"verse": 52,
-"start": 307.04,
+"verse": 20,
+"start": 152.96,
 "expected": "the descendants of",
-"heard": "the descendants of pasir the descendants of bessai the descendants of mayunim the descendants of nafoshisem",
-"offset": -2.0
+"heard": "aya ninety eight the descendants of hashem three hundred twenty eight the descendants of bezai three zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero",
+"offset": 0.22
 },
 {
-"verse": 53,
-"start": 313.09,
+"verse": 21,
+"start": 153.26,
 "expected": "the descendants of",
-"heard": "the descendants of nafoshisem the descendants of backbuck the descendants of hakufa the descendants of hohr",
-"offset": -2.0
-},
-{
-"verse": 54,
-"start": 319.23,
-"expected": "the descendants of",
-"heard": "the descendants of harher the descendants of basleth the descendants of mahayda the descendants of harsha",
-"offset": -2.0
-},
-{
-"verse": 55,
-"start": 325.16,
-"expected": "the descendants of",
-"heard": "the descendants of harsha the descendants of barkos the descendants of sisera the descendants of timah",
-"offset": -2.0
-},
-{
-"verse": 56,
-"start": 331.2,
-"expected": "the descendants of",
-"heard": "the descendants of timah the descendants of neziah and the descendants of hatayfah the descendants of the servants of sa a",
-"offset": -2.0
-},
-{
-"verse": 57,
-"start": 335.48,
-"expected": "the descendants of",
-"heard": "and the descendants of hataifa the descendants of the servants of solomon the descendants of sothai the descendants of sothra",
-"offset": -1.9
-},
-{
-"verse": 59,
-"start": 349.24,
-"expected": "the descendants of",
-"heard": "con the descendants of gittel the descendants of shephatiah the descendants of haddell the descendants of pokerath",
-"offset": -1.1
-},
-{
-"verse": 60,
-"start": 358.87,
-"expected": "the temple servants",
-"heard": "the descendants of ammon the temple servants and descendants of the servants of solomon numbered three hundred ninety two in all the phi",
+"heard": "ninety eight the descendants of hashem three hundred twenty eight the descendants of bezai three hundred",
 "offset": -0.06
 }
 ]
@@ -15887,11 +15069,11 @@
 "book": "Neh",
 "chapter": 10,
 "duration": 285.0,
-"seconds": 271.0,
+"seconds": 450.2,
 "verses": 39,
 "timed": 39,
-"word_match": 0.906,
-"at_pause": 0.974,
+"word_match": 0.877,
+"at_pause": 0.897,
 "flagged": [
 {
 "verse": 3,
@@ -15903,7 +15085,7 @@
 {
 "verse": 4,
 "reasons": [
-"coverage 0%",
+"coverage 33%",
 "estimated"
 ]
 },
@@ -15912,12 +15094,6 @@
 "reasons": [
 "coverage 33%",
 "estimated"
-]
-},
-{
-"verse": 6,
-"reasons": [
-"speed 4 chars/s"
 ]
 },
 {
@@ -15972,36 +15148,53 @@
 {
 "verse": 21,
 "reasons": [
-"coverage 33%",
+"coverage 0%",
 "estimated"
 ]
 },
 {
 "verse": 22,
 "reasons": [
-"coverage 33%",
+"coverage 0%",
 "estimated"
 ]
 },
 {
 "verse": 23,
 "reasons": [
-"coverage 33%",
-"estimated"
+"coverage 0%",
+"estimated",
+"speed 3 chars/s"
+]
+},
+{
+"verse": 24,
+"reasons": [
+"coverage 0%",
+"speed 83 chars/s"
 ]
 },
 {
 "verse": 25,
 "reasons": [
 "coverage 0%",
-"estimated"
+"estimated",
+"speed 4 chars/s"
+]
+},
+{
+"verse": 26,
+"reasons": [
+"coverage 0%",
+"speed 67 chars/s"
 ]
 },
 {
 "verse": 27,
 "reasons": [
-"coverage 25%",
-"estimated"
+"coverage 0%",
+"estimated",
+"speed 5 chars/s"
 ]
 }
 ],
@@ -16033,13 +15226,6 @@
 "expected": "harim meremoth obadiah",
 "heard": "malek harem marimoth obadiah daniel ginnathon baroque",
 "offset": -0.96
-},
-{
-"verse": 6,
-"start": 25.69,
-"expected": "daniel ginnethon baruch",
-"heard": "heirim marimoth obadiah daniel ginnathon baruch meshulim abadiah abadiah abadiah",
-"offset": 1.26
 },
 {
 "verse": 7,
@@ -16092,37 +15278,51 @@
 },
 {
 "verse": 21,
-"start": 96.15,
+"start": 93.62,
 "expected": "meshezabel zadok jaddua",
+"heard": "ash mashulam heezer machezebel zadok jandua palataya jandua jandua jandua",
+"offset": 1.34
+},
+{
+"verse": 22,
+"start": 96.15,
+"expected": "pelatiah hanan anaiah",
 "heard": "one four ten",
 "offset": null
 },
 {
-"verse": 22,
-"start": 100.03,
-"expected": "pelatiah hanan anaiah",
-"heard": "peletiah hainan aniah hoshiah hananiah hasheb",
-"offset": -2.0
-},
-{
 "verse": 23,
-"start": 103.62,
+"start": 98.54,
 "expected": "hoshea hananiah hasshub",
-"heard": "hoshia hananiah hashub halohash pilha shobek shubek shubek shubek shubek",
-"offset": -2.0
-},
-{
-"verse": 25,
-"start": 110.0,
-"expected": "rehum hashabnah maaseiah",
-"heard": "ha shobek raham hashabna me asiah ahijah hanan",
+"heard": "haidak jandua pelletia hainan anaya hoshia hananaya and haidak",
 "offset": null
 },
 {
+"verse": 24,
+"start": 107.66,
+"expected": "hallohesh pilha shobek",
+"heard": "hello hash pilha shobek raham hashabna me assiah",
+"offset": -1.0
+},
+{
+"verse": 25,
+"start": 107.96,
+"expected": "rehum hashabnah maaseiah",
+"heard": "halohash pilha shobek raham hashabna me asiah",
+"offset": null
+},
+{
+"verse": 26,
+"start": 115.08,
+"expected": "ahijah hanan anan",
+"heard": "isaiah ahijah hanin anin maloch haerem and baena",
+"offset": -1.04
+},
+{
 "verse": 27,
-"start": 116.2,
+"start": 115.38,
 "expected": "malluch harim and",
-"heard": "aija hainan einan malak haerem and baena the rest of the people",
+"heard": "ahijah hanin anin malek haerem and baena the rest of the video will end soon",
 "offset": null
 }
 ]
@@ -16131,11 +15331,11 @@
 "book": "Neh",
 "chapter": 11,
 "duration": 301.8,
-"seconds": 111.0,
+"seconds": 118.3,
 "verses": 36,
 "timed": 36,
-"word_match": 0.879,
-"at_pause": 0.944,
+"word_match": 0.876,
+"at_pause": 0.972,
 "flagged": [
 {
 "verse": 29,
@@ -16160,11 +15360,11 @@
 ],
 "checks": [
 {
-"verse": 7,
-"start": 71.18,
-"expected": "from the descendants",
-"heard": "one hundred sixty eight men of valor from the descendants of benjamin salu son of mishulam the son of joet the son of",
-"offset": 0.14
+"verse": 9,
+"start": 90.41,
+"expected": "joel son of",
+"heard": "nine hundred twenty eight men joel son of zikrai was the officer over them and judah son of hasanua was over",
+"offset": 0.28
 },
 {
 "verse": 29,
@@ -16193,7 +15393,7 @@
 "book": "Neh",
 "chapter": 12,
 "duration": 415.8,
-"seconds": 220.7,
+"seconds": 354.8,
 "verses": 47,
 "timed": 47,
 "word_match": 0.857,
@@ -16261,8 +15461,7 @@
 {
 "verse": 18,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
@@ -16275,7 +15474,8 @@
 {
 "verse": 20,
 "reasons": [
-"coverage 0%"
+"coverage 0%",
+"estimated"
 ]
 },
 {
@@ -16287,11 +15487,11 @@
 ],
 "checks": [
 {
-"verse": 32,
-"start": 242.08,
-"expected": "hoshaiah and half",
-"heard": "right toward the dangate hoshiah and half the leaders of judah followed along with azariah ezra",
-"offset": 0.26
+"verse": 37,
+"start": 283.7,
+"expected": "at the fountain",
+"heard": "ezra the scribe led the procession at the fountain gate they climbed the steps of the city of david on the ascent to the wall and",
+"offset": 0.94
 },
 {
 "verse": 2,
@@ -16372,9 +15572,9 @@
 },
 {
 "verse": 20,
-"start": 126.7,
+"start": 125.24,
 "expected": "of sallai kallai",
-"heard": "of salei kalei of amok iber of ilkiah hashebiah of amok iber of ilkiah of hashebiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah of ilkiah",
+"heard": "of selai kalei of amuk eber of ilkayah",
 "offset": -2.0
 },
 {
@@ -16390,7 +15590,7 @@
 "book": "Neh",
 "chapter": 13,
 "duration": 336.1,
-"seconds": 85.0,
+"seconds": 87.3,
 "verses": 31,
 "timed": 31,
 "word_match": 0.968,
@@ -16405,11 +15605,11 @@
 ],
 "checks": [
 {
-"verse": 1,
-"start": 2.94,
-"expected": "at that time",
-"heard": "amiah chapter thirteen at that time the book of moses was read aloud in the hearing of the people",
-"offset": 0.08
+"verse": 28,
+"start": 298.25,
+"expected": "even one of",
+"heard": "by marrying foreign women even one of the sons of jehoiada son of eleuship the high priest had become a son in law to",
+"offset": 0.2
 },
 {
 "verse": 23,
@@ -16584,7 +15784,7 @@
 "book": "Est",
 "chapter": 9,
 "duration": 305.7,
-"seconds": 90.0,
+"seconds": 110.3,
 "verses": 32,
 "timed": 32,
 "word_match": 0.978,
@@ -16599,8 +15799,7 @@
 {
 "verse": 8,
 "reasons": [
-"coverage 33%",
-"estimated"
+"coverage 33%"
 ]
 },
 {
@@ -16611,6 +15810,13 @@
 }
 ],
 "checks": [
+{
+"verse": 5,
+"start": 49.0,
+"expected": "the jews put",
+"heard": "became more and more powerful the jews put all their enemies to the sword killing and destroying them and they did as they pleased to those who had the power of the sword",
+"offset": 0.18
+},
 {
 "verse": 7,
 "start": 62.33,
@@ -16627,10 +15833,10 @@
 },
 {
 "verse": 9,
-"start": 67.71,
+"start": 68.83,
 "expected": "parmashta arisai aridai",
-"heard": "dalia aridatha parmashta arasai aridai and visatha they killed these ten sons of",
-"offset": 0.26
+"heard": "oradatha parmashta arasai eridai and visatthah they killed these ten sons of haman son of hamad",
+"offset": -0.84
 }
 ]
 },
@@ -17982,59 +17188,19 @@
 "book": "Luk",
 "chapter": 3,
 "duration": 341.9,
-"seconds": 121.6,
+"seconds": 72.5,
 "verses": 38,
 "timed": 38,
-"word_match": 0.879,
-"at_pause": 0.921,
-"flagged": [
-{
-"verse": 33,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 34,
-"reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 35,
-"reasons": [
-"coverage 0%"
-]
-}
-],
+"word_match": 0.944,
+"at_pause": 0.895,
+"flagged": [],
 "checks": [
 {
-"verse": 1,
-"start": 4.46,
-"expected": "in the fifteenth",
-"heard": "in the fifteen th year of the reign of tiberius caesar while pontius pilate was governor of jus",
-"offset": -2.0
-},
-{
-"verse": 33,
-"start": 288.49,
-"expected": "the son of",
-"heard": "the son of nashon the son of amenadab the son of admin the son of arnai the son of",
-"offset": -2.0
-},
-{
-"verse": 34,
-"start": 299.47,
-"expected": "the son of",
-"heard": "the son of judah the son of jacob the son of isaac the son of abraham the son of tyra",
-"offset": -2.0
-},
-{
-"verse": 35,
-"start": 307.7,
-"expected": "the son of",
-"heard": "the son of nahor the son of sirog the son of ryu the son of pilag the son of",
-"offset": -2.0
+"verse": 17,
+"start": 151.26,
+"expected": "his winnowing fork",
+"heard": "and with fire his winnowing fork is in his hand to clear his threshing floor and to gather the wheat into his barn",
+"offset": 0.08
 }
 ]
 },
@@ -18242,11 +17408,11 @@
 "book": "Luk",
 "chapter": 14,
 "duration": 468.5,
-"seconds": 328.9,
+"seconds": 672.8,
 "verses": 35,
 "timed": 35,
 "word_match": 0.082,
-"at_pause": 0.629,
+"at_pause": 0.6,
 "flagged": [
 {
 "verse": 1,
@@ -18493,17 +17659,24 @@
 ],
 "checks": [
 {
-"verse": 2,
-"start": 117.42,
-"expected": "right there before",
-"heard": "and she was a widow and a large crowd from the town was with her when the lord saw her she saw her and saw her and saw her and saw her and saw her",
+"verse": 8,
+"start": 197.53,
+"expected": "when you are",
+"heard": "to many who were blind so he replied go back and report to john what you have seen and heard the blind were",
 "offset": null
 },
 {
 "verse": 1,
-"start": 99.26,
+"start": 99.24,
 "expected": "one sabbath jesus",
 "heard": "soon afterward jesus went to a town called nahyan his disciples went with him",
+"offset": null
+},
+{
+"verse": 2,
+"start": 117.42,
+"expected": "right there before",
+"heard": "and she was a widow and a large crowd from the town was with her when the lord saw her she was a widow and she was a widow and she was a widow and",
 "offset": null
 },
 {
@@ -18515,16 +17688,16 @@
 },
 {
 "verse": 4,
-"start": 142.26,
+"start": 142.3,
 "expected": "but they remained",
 "heard": "set up and began to speak then jesus gave him back to his mother a sense of awe swept over all",
 "offset": null
 },
 {
 "verse": 5,
-"start": 157.42,
+"start": 157.45,
 "expected": "and he asked",
-"heard": "god has visited his people and the news about jesus spread throughout judea and all the surrounding region",
+"heard": "on has visited his people and the news about jesus spread throughout judea and all the surrounding region",
 "offset": null
 },
 {
@@ -18542,15 +17715,8 @@
 "offset": null
 },
 {
-"verse": 8,
-"start": 197.53,
-"expected": "when you are",
-"heard": "to many who were blind so he replied go back and report to john what you have seen and heard the blind were",
-"offset": null
-},
-{
 "verse": 9,
-"start": 219.65,
+"start": 219.67,
 "expected": "then the host",
 "heard": "count of me after johns messengers had left jesus began to speak to the crowds about john",
 "offset": null
@@ -18573,14 +17739,14 @@
 "verse": 12,
 "start": 290.95,
 "expected": "then jesus said",
-"heard": "gods purpose for themselves because they had not been baptized by john to what then can i compare the men of this church to the men of this church",
+"heard": "gods purpose for themselves because they had not been baptized by john to what then can i compare the men of this church to the men of the church",
 "offset": null
 },
 {
 "verse": 13,
-"start": 326.4,
+"start": 326.38,
 "expected": "but when you",
-"heard": "say look at this glutton and drunkard a friend of tax collectors and sinners but wisdom is vindicated",
+"heard": "you say look at this glutton and drunkard a friend of tax collectors and sinners but wisdom is vindicated",
 "offset": null
 },
 {
@@ -18599,9 +17765,9 @@
 },
 {
 "verse": 16,
-"start": 379.7,
+"start": 379.34,
 "expected": "but jesus replied",
-"heard": "but jesus answered him simon i have something to tell you tell me teacher",
+"heard": "the sinner but jesus answered him simon i have something to tell you tell me teacher",
 "offset": null
 },
 {
@@ -18620,9 +17786,9 @@
 },
 {
 "verse": 19,
-"start": 393.38,
+"start": 393.35,
 "expected": "another said i",
-"heard": "one owed him five hundred denarii and the other fifty when they were unable to repay him he forgave",
+"heard": "one owed him five hundred denarii and the other fifty when they were unable to repay him he forg",
 "offset": null
 },
 {
@@ -18676,14 +17842,14 @@
 },
 {
 "verse": 27,
-"start": 430.38,
+"start": 430.36,
 "expected": "and whoever does",
-"heard": "you did not greet me with a kiss but she has not stopped kissing my feet since i arrived you did not anoint my he",
+"heard": "you did not greet me with a kiss but she has not stopped kissing my feet since i arrived",
 "offset": null
 },
 {
 "verse": 28,
-"start": 433.3,
+"start": 433.28,
 "expected": "which of you",
 "heard": "but she has not stopped kissing my feet since i arrived you did not anoint my head with oil but she has anointed my feet with oil",
 "offset": null
@@ -18713,12 +17879,12 @@
 "verse": 32,
 "start": 451.82,
 "expected": "and if he",
-"heard": "then jesus said to her your sins are forgiven but those at the table began to say to them",
+"heard": "little then jesus said to her your sins are forgiven but those at the table began to say to them",
 "offset": null
 },
 {
 "verse": 33,
-"start": 456.9,
+"start": 456.89,
 "expected": "in the same",
 "heard": "but those at the table began to say to themselves who is this who even forgives sins",
 "offset": null
@@ -19143,11 +18309,11 @@
 "book": "Gen",
 "chapter": 10,
 "duration": 181.0,
-"seconds": 41.7,
+"seconds": 73.5,
 "verses": 32,
 "timed": 32,
-"word_match": 0.877,
-"at_pause": 1.0,
+"word_match": 0.868,
+"at_pause": 0.969,
 "flagged": [
 {
 "verse": 27,
@@ -19159,18 +18325,17 @@
 {
 "verse": 28,
 "reasons": [
-"coverage 33%",
 "estimated"
 ]
 }
 ],
 "checks": [
 {
-"verse": 25,
-"start": 139.84,
-"expected": "two sons were",
-"heard": "shiloh was the father of iber two sons were born to iber one was named peleg because in his days the earth was divided and his",
-"offset": 0.06
+"verse": 32,
+"start": 172.18,
+"expected": "all these are",
+"heard": "languages lands and nations all these are the clans of noahs sons according to their generations and nations from these the nations of the earth",
+"offset": 0.16
 },
 {
 "verse": 27,
@@ -19181,10 +18346,10 @@
 },
 {
 "verse": 28,
-"start": 155.83,
+"start": 156.64,
 "expected": "obal abimael sheba",
-"heard": "dikla obol abimeel sheba ophir havela and jobab all these were the sons of dikla obol abimeel sheba ophir havela and jobab",
-"offset": -0.7
+"heard": "obol abimeel sheba ophir havela and jobab all these were the sons of joktan",
+"offset": -2.0
 }
 ]
 },
@@ -19412,33 +18577,19 @@
 "book": "Gen",
 "chapter": 22,
 "duration": 199.2,
-"seconds": 33.0,
+"seconds": 45.8,
 "verses": 24,
 "timed": 24,
-"word_match": 0.952,
-"at_pause": 0.875,
-"flagged": [
-{
-"verse": 22,
-"reasons": [
-"coverage 33%"
-]
-}
-],
+"word_match": 0.954,
+"at_pause": 0.917,
+"flagged": [],
 "checks": [
 {
-"verse": 19,
-"start": 158.36,
-"expected": "abraham went back",
-"heard": "pause you have obeyed my voice abraham went back to his servants and they got up and set out together for beersheba and abraham settled",
-"offset": 0.26
-},
-{
-"verse": 22,
-"start": 179.2,
-"expected": "chesed hazo pildash",
-"heard": "he said heizo pildash jidlaff and bethuel and bethuel became the father of rebecca",
-"offset": -1.7
+"verse": 15,
+"start": 130.77,
+"expected": "and the angel",
+"heard": "of the lord it will be provided and the angel of the lord called to abraham from heaven a second time saying by myself i have sworn",
+"offset": 0.06
 }
 ]
 },
@@ -19486,19 +18637,12 @@
 "book": "Gen",
 "chapter": 25,
 "duration": 238.0,
-"seconds": 43.7,
+"seconds": 78.0,
 "verses": 34,
 "timed": 34,
-"word_match": 0.93,
-"at_pause": 0.882,
+"word_match": 0.946,
+"at_pause": 0.912,
 "flagged": [
-{
-"verse": 4,
-"reasons": [
-"coverage 35%",
-"speed 40 chars/s"
-]
-},
 {
 "verse": 15,
 "reasons": [
@@ -19509,24 +18653,17 @@
 ],
 "checks": [
 {
-"verse": 2,
-"start": 8.41,
-"expected": "and she bore",
-"heard": "wife named katura and she bore him zemran jokshin midan midian ishback and",
-"offset": 0.16
-},
-{
-"verse": 4,
-"start": 28.56,
-"expected": "the sons of",
-"heard": "all these were descendants of keturah abraham left everything he owned to isaac",
-"offset": null
+"verse": 31,
+"start": 213.1,
+"expected": "first sell me",
+"heard": "why he was also called edom first sell me your birthright jacob replied look said esau i am about to die",
+"offset": 0.04
 },
 {
 "verse": 15,
 "start": 92.53,
 "expected": "hadad tema jetur",
-"heard": "duma massa heydad tima jeter nefish and karama",
+"heard": "duma massa heydad tima jeter nefish and kerama",
 "offset": 0.26
 }
 ]
@@ -19735,10 +18872,10 @@
 "book": "Gen",
 "chapter": 36,
 "duration": 310.3,
-"seconds": 64.9,
+"seconds": 108.0,
 "verses": 43,
 "timed": 43,
-"word_match": 0.865,
+"word_match": 0.857,
 "at_pause": 0.977,
 "flagged": [
 {
@@ -19751,17 +18888,17 @@
 ],
 "checks": [
 {
-"verse": 34,
-"start": 245.04,
-"expected": "when jobab died",
-"heard": "azra reigned in his place when jobab died husham from the land of the timonites reigned in his place when husham died",
-"offset": 0.0
+"verse": 42,
+"start": 297.41,
+"expected": "kenaz teman mibzar",
+"heard": "pinon kienis tieman mibzar magdiel and irem these were the chiefs of the irem",
+"offset": -0.9
 },
 {
 "verse": 41,
 "start": 294.78,
 "expected": "oholibamah elah pinon",
-"heard": "jaythith aholibama ela pynan kienis teman mibzar magdiel",
+"heard": "jaythith aholibama ela pynan kienis tiamen mibzar magdiel",
 "offset": -1.3
 }
 ]
@@ -20570,7 +19707,7 @@
 "book": "Exo",
 "chapter": 27,
 "duration": 160.4,
-"seconds": 40.7,
+"seconds": 45.0,
 "verses": 21,
 "timed": 21,
 "word_match": 0.958,
@@ -20585,11 +19722,11 @@
 ],
 "checks": [
 {
-"verse": 11,
-"start": 71.33,
-"expected": "likewise there are",
-"heard": "bands on the posts likewise there are to be curtains on the north side one hundred cubits long with twenty posts and twenty bronze bases",
-"offset": 0.24
+"verse": 5,
+"start": 34.16,
+"expected": "set the grate",
+"heard": "corners of the mesh set the grate beneath the ledge of the altar so that the mesh comes halfway up the altar additionally make sure that the mesh comes halfway up the altar",
+"offset": 0.1
 },
 {
 "verse": 12,
@@ -21104,33 +20241,19 @@
 "book": "Lev",
 "chapter": 13,
 "duration": 467.1,
-"seconds": 107.9,
+"seconds": 236.7,
 "verses": 59,
 "timed": 59,
-"word_match": 0.961,
-"at_pause": 0.932,
-"flagged": [
-{
-"verse": 38,
-"reasons": [
-"coverage 0%"
-]
-}
-],
+"word_match": 0.985,
+"at_pause": 0.898,
+"flagged": [],
 "checks": [
 {
-"verse": 8,
-"start": 71.15,
-"expected": "the priest will",
-"heard": "again to the priest the priest will re examine him and if the rash is spread on the skin the priest must pronounce him unclean",
-"offset": 0.1
-},
-{
-"verse": 38,
-"start": 305.16,
-"expected": "when a man",
-"heard": "priests is to pronounce them clean when a man or a woman has white spots on the skin the priest shall examine them and if the spots are dull white",
-"offset": 0.12
+"verse": 37,
+"start": 294.19,
+"expected": "if however in",
+"heard": "hair the person is unclean if however in his sight the scaly outbreak is unchanged and black hair has grown in it",
+"offset": 0.08
 }
 ]
 },
@@ -23245,46 +22368,33 @@
 "book": "Jos",
 "chapter": 12,
 "duration": 180.5,
-"seconds": 76.4,
+"seconds": 64.1,
 "verses": 24,
 "timed": 24,
-"word_match": 0.842,
+"word_match": 0.868,
 "at_pause": 1.0,
 "flagged": [
 {
-"verse": 16,
+"verse": 23,
 "reasons": [
-"coverage 0%"
-]
-},
-{
-"verse": 17,
-"reasons": [
-"coverage 10%"
+"coverage 33%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 7,
-"start": 66.88,
-"expected": "and these are",
-"heard": "and the half tribe of manasseh and these are the kings of the land that joshua and the israelites conquered beyond the jordan to the west from bel",
-"offset": 0.06
+"verse": 3,
+"start": 29.44,
+"expected": "as well as",
+"heard": "that is half of gilead as well as the araba east of the sea of kinnereth to the sea of the araba the salt sea eastward of the sea of kinnereth east of the sea of kinnereth east of kinnereth",
+"offset": 0.16
 },
 {
-"verse": 16,
-"start": 128.8,
+"verse": 23,
+"start": 166.27,
 "expected": "the king of",
-"heard": "the king of libna one the king of agulam one the king of makita one the king of bethel",
-"offset": -2.0
-},
-{
-"verse": 17,
-"start": 135.91,
-"expected": "the king of",
-"heard": "of bethel one the king of tipua one the king of heifer one the king of aphek",
-"offset": 0.18
+"heard": "carmel one the king of dore and nafath dore one the king of goim and gilgal",
+"offset": 0.2
 }
 ]
 },
@@ -23292,7 +22402,7 @@
 "book": "Jos",
 "chapter": 13,
 "duration": 287.8,
-"seconds": 66.3,
+"seconds": 100.3,
 "verses": 33,
 "timed": 33,
 "word_match": 0.913,
@@ -23308,11 +22418,11 @@
 ],
 "checks": [
 {
-"verse": 7,
-"start": 63.26,
-"expected": "now therefore divide",
-"heard": "as i have commanded you now therefore divide this land as an inheritance to the nine tribes in the half tribe of manasseh",
-"offset": 0.04
+"verse": 17,
+"start": 147.88,
+"expected": "to heshbon and",
+"heard": "whole plateau beyond medaba to heshban and all its cities on the plateau including dibin baymaf bael",
+"offset": -0.5
 },
 {
 "verse": 18,
@@ -23347,7 +22457,7 @@
 "book": "Jos",
 "chapter": 15,
 "duration": 386.1,
-"seconds": 249.6,
+"seconds": 423.5,
 "verses": 63,
 "timed": 63,
 "word_match": 0.817,
@@ -23471,7 +22581,8 @@
 {
 "verse": 49,
 "reasons": [
-"coverage 33%"
+"coverage 33%",
+"estimated"
 ]
 },
 {
@@ -23512,11 +22623,11 @@
 ],
 "checks": [
 {
-"verse": 2,
-"start": 12.35,
-"expected": "their southern border",
-"heard": "stream southern boundary their southern border started at the bay on the southern tip of the salt sea proceeded south of the ascent of",
-"offset": 0.16
+"verse": 8,
+"start": 61.62,
+"expected": "from there the",
+"heard": "and came out at n rogel from there the border went up the valley of hinnom along the southern slope of the jebusites that is jerusalem",
+"offset": 0.12
 },
 {
 "verse": 22,
@@ -23639,9 +22750,9 @@
 },
 {
 "verse": 49,
-"start": 307.49,
+"start": 306.4,
 "expected": "dannah kiriath sannah",
-"heard": "saka danna kiryasana that is deber anab ashtama anim",
+"heard": "ear saka danna kiryasana that is dibur anab ashtama",
 "offset": null
 },
 {
@@ -23725,7 +22836,7 @@
 "book": "Jos",
 "chapter": 18,
 "duration": 241.8,
-"seconds": 80.7,
+"seconds": 120.6,
 "verses": 28,
 "timed": 28,
 "word_match": 0.892,
@@ -23769,11 +22880,11 @@
 ],
 "checks": [
 {
-"verse": 20,
-"start": 190.85,
-"expected": "on the east",
-"heard": "this was the southern border on the east side the border was the jordan these were the borders around the inheritance of the clans of the tribe of bed",
-"offset": 0.22
+"verse": 16,
+"start": 151.85,
+"expected": "then it went",
+"heard": "spring at the waters of neftoa then it went down to the foot of the hill that faces the valley of hinnom at the northern end of the valley of re",
+"offset": 0.1
 },
 {
 "verse": 22,
@@ -23816,7 +22927,7 @@
 "book": "Jos",
 "chapter": 19,
 "duration": 337.8,
-"seconds": 141.3,
+"seconds": 211.5,
 "verses": 51,
 "timed": 51,
 "word_match": 0.851,
@@ -23872,13 +22983,8 @@
 "verse": 37,
 "reasons": [
 "coverage 25%",
-"estimated"
-]
-},
-{
-"verse": 38,
-"reasons": [
-"estimated"
+"estimated",
+"speed 4 chars/s"
 ]
 },
 {
@@ -23975,13 +23081,6 @@
 "offset": null
 },
 {
-"verse": 38,
-"start": 235.14,
-"expected": "iron migdal el",
-"heard": "hazor kedash adriai and hazor iran migdalel horem bethany and",
-"offset": null
-},
-{
 "verse": 42,
 "start": 263.64,
 "expected": "shaalabbin aijalon ithlah",
@@ -24035,7 +23134,7 @@
 "book": "Jos",
 "chapter": 21,
 "duration": 308.5,
-"seconds": 80.1,
+"seconds": 111.3,
 "verses": 45,
 "timed": 45,
 "word_match": 0.897,
@@ -24057,11 +23156,11 @@
 ],
 "checks": [
 {
-"verse": 45,
-"start": 300.38,
-"expected": "not one of",
-"heard": "all their enemies into their hand not one of all the lords good promises to the house of israel had failed everything was fulfilled",
-"offset": 0.16
+"verse": 29,
+"start": 194.61,
+"expected": "jarmuth and en",
+"heard": "dabrath jarmoth and angannum four cities together with their pasture lands from the tribe of asher",
+"offset": null
 },
 {
 "verse": 14,
@@ -24283,7 +23382,7 @@
 "book": "Jdg",
 "chapter": 8,
 "duration": 319.8,
-"seconds": 59.0,
+"seconds": 77.6,
 "verses": 35,
 "timed": 35,
 "word_match": 0.925,
@@ -24298,11 +23397,11 @@
 ],
 "checks": [
 {
-"verse": 25,
-"start": 223.44,
-"expected": "we will give",
-"heard": "because they were ishmaelites we will give them gladly they replied so they spread out a garment and each man threw an earring",
-"offset": 0.06
+"verse": 31,
+"start": 277.6,
+"expected": "his concubine who",
+"heard": "since he had many wives his concubine who dwelt in shechem also bore him a son and he named him abimelech",
+"offset": 0.12
 },
 {
 "verse": 33,
@@ -24477,7 +23576,7 @@
 "book": "Jdg",
 "chapter": 17,
 "duration": 355.5,
-"seconds": 362.8,
+"seconds": 633.4,
 "verses": 13,
 "timed": 13,
 "word_match": 0.112,
@@ -24487,15 +23586,15 @@
 "verse": 1,
 "reasons": [
 "coverage 27%",
-"estimated"
+"estimated",
+"speed 1 chars/s"
 ]
 },
 {
 "verse": 2,
 "reasons": [
 "coverage 31%",
-"estimated",
-"speed 5 chars/s"
+"speed 22300 chars/s"
 ]
 },
 {
@@ -24581,10 +23680,10 @@
 ],
 "checks": [
 {
-"verse": 8,
-"start": 205.48,
-"expected": "this man left",
-"heard": "then the lords of the philistines came to her bringing the money in their hands and having lulled him to sleep on her lap she called",
+"verse": 11,
+"start": 303.21,
+"expected": "and agreed to",
+"heard": "samson entertain them then samson called out to the lord o lord god please remember me strengthen me o god",
 "offset": null
 },
 {
@@ -24596,9 +23695,9 @@
 },
 {
 "verse": 2,
-"start": 10.29,
+"start": 56.24,
 "expected": "said to his",
-"heard": "went in to spend the night with her when the gazites heard that samson was there they surrounded that place and lay in wait for him all night at the",
+"heard": "him up and subdue him then each of us will give you eleven hundred shekels of silver so delilah said to sampson",
 "offset": null
 },
 {
@@ -24637,6 +23736,13 @@
 "offset": null
 },
 {
+"verse": 8,
+"start": 205.48,
+"expected": "this man left",
+"heard": "then the lords of the philistines came to her bringing the money in their hands and having lulled him to sleep on her lap she called",
+"offset": null
+},
+{
 "verse": 9,
 "start": 237.38,
 "expected": "where are you",
@@ -24648,13 +23754,6 @@
 "start": 267.49,
 "expected": "stay with me",
 "heard": "delivered into our hands our enemy who destroyed our land and multiplied our dead and while",
-"offset": null
-},
-{
-"verse": 11,
-"start": 303.21,
-"expected": "and agreed to",
-"heard": "samson entertain them then samson called out to the lord o lord god please remember me strengthen me o god",
 "offset": null
 },
 {
@@ -24757,7 +23856,7 @@
 "book": "Rut",
 "chapter": 1,
 "duration": 198.7,
-"seconds": 49.0,
+"seconds": 51.5,
 "verses": 22,
 "timed": 22,
 "word_match": 0.959,
@@ -24771,6 +23870,13 @@
 }
 ],
 "checks": [
+{
+"verse": 5,
+"start": 42.41,
+"expected": "both mahlon and",
+"heard": "lived in moab about ten years both malon and killian also died and naomi was left without her two sons and with",
+"offset": 0.22
+},
 {
 "verse": 12,
 "start": 93.5,
@@ -25704,11 +24810,11 @@
 "book": "Num",
 "chapter": 3,
 "duration": 372.1,
-"seconds": 85.3,
+"seconds": 95.8,
 "verses": 51,
 "timed": 51,
-"word_match": 0.933,
-"at_pause": 0.941,
+"word_match": 0.94,
+"at_pause": 0.922,
 "flagged": [
 {
 "verse": 42,
@@ -25720,17 +24826,17 @@
 ],
 "checks": [
 {
-"verse": 17,
-"start": 116.39,
-"expected": "these were the",
-"heard": "as he had been commanded these were the sons of levi by name gershon kohath and moreri",
-"offset": 0.06
+"verse": 37,
+"start": 260.5,
+"expected": "as well as",
+"heard": "all the service for these items as well as the posts of the surrounding courtyard with their bases tent pegs and ropes mos",
+"offset": 0.16
 },
 {
 "verse": 42,
-"start": 307.48,
+"start": 307.64,
 "expected": "so moses numbered",
-"heard": "israel and the livestock of the levites in place of all the firstborn of the livestock of the israelites the total number of the firstborn males among the levites is the total number of the firstborn firstborn males among the levites",
+"heard": "the livestock of the levites in place of all the firstborn of the livestock of the israelites",
 "offset": null
 }
 ]
@@ -25813,113 +24919,40 @@
 "book": "Num",
 "chapter": 7,
 "duration": 658.4,
-"seconds": 229.1,
+"seconds": 189.0,
 "verses": 89,
 "timed": 89,
-"word_match": 0.65,
-"at_pause": 0.64,
+"word_match": 0.652,
+"at_pause": 0.663,
 "flagged": [
 {
-"verse": 13,
+"verse": 25,
 "reasons": [
 "speed 2 chars/s"
 ]
 },
 {
-"verse": 19,
+"verse": 30,
+"reasons": [
+"speed 2 chars/s"
+]
+},
+{
+"verse": 37,
 "reasons": [
 "speed 4 chars/s"
-]
-},
-{
-"verse": 25,
-"reasons": [
-"speed 4 chars/s"
-]
-},
-{
-"verse": 41,
-"reasons": [
-"speed 493 chars/s"
-]
-},
-{
-"verse": 42,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 257 chars/s"
 ]
 },
 {
 "verse": 43,
 "reasons": [
-"coverage 0%",
-"estimated",
-"speed 290 chars/s"
-]
-},
-{
-"verse": 44,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 187 chars/s"
-]
-},
-{
-"verse": 45,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 167 chars/s"
-]
-},
-{
-"verse": 46,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 110 chars/s"
-]
-},
-{
-"verse": 47,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 470 chars/s"
-]
-},
-{
-"verse": 48,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 283 chars/s"
-]
-},
-{
-"verse": 49,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 743 chars/s"
-]
-},
-{
-"verse": 50,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 187 chars/s"
+"speed 4 chars/s"
 ]
 },
 {
 "verse": 51,
 "reasons": [
-"coverage 0%",
-"estimated",
+"coverage 12%",
 "speed 250 chars/s"
 ]
 },
@@ -25928,7 +24961,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 54 chars/s"
+"speed 110 chars/s"
 ]
 },
 {
@@ -25936,7 +24969,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 477 chars/s"
+"speed 14300 chars/s"
 ]
 },
 {
@@ -25950,7 +24983,7 @@
 {
 "verse": 55,
 "reasons": [
-"coverage 0%",
+"coverage 3%",
 "estimated",
 "speed 743 chars/s"
 ]
@@ -25960,7 +24993,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 193 chars/s"
+"speed 187 chars/s"
 ]
 },
 {
@@ -25984,7 +25017,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 335 chars/s"
+"speed 480 chars/s"
 ]
 },
 {
@@ -25992,7 +25025,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 267 chars/s"
+"speed 125 chars/s"
 ]
 },
 {
@@ -26008,7 +25041,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 147 chars/s"
+"speed 187 chars/s"
 ]
 },
 {
@@ -26048,7 +25081,7 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 429 chars/s"
+"speed 743 chars/s"
 ]
 },
 {
@@ -26080,247 +25113,339 @@
 "reasons": [
 "coverage 0%",
 "estimated",
-"speed 356 chars/s"
+"speed 487 chars/s"
+]
+},
+{
+"verse": 72,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 267 chars/s"
+]
+},
+{
+"verse": 73,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 22300 chars/s"
+]
+},
+{
+"verse": 74,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 187 chars/s"
+]
+},
+{
+"verse": 75,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 250 chars/s"
+]
+},
+{
+"verse": 76,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 110 chars/s"
+]
+},
+{
+"verse": 77,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 463 chars/s"
+]
+},
+{
+"verse": 78,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 263 chars/s"
+]
+},
+{
+"verse": 79,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 743 chars/s"
+]
+},
+{
+"verse": 80,
+"reasons": [
+"coverage 0%",
+"estimated",
+"speed 122 chars/s"
+]
+},
+{
+"verse": 81,
+"reasons": [
+"speed 250 chars/s"
 ]
 }
 ],
 "checks": [
 {
-"verse": 58,
-"start": 496.67,
-"expected": "one male goat",
-"heard": "oats and five male lambs a year old this was the offering of ahaisir son of amishadai on the eleventh day",
-"offset": null
-},
-{
-"verse": 13,
-"start": 89.42,
-"expected": "his offering was",
-"heard": "drew near with his offering his offering was one silver platter weighing one hundred thirty shekels and one silver ball weighing seven",
-"offset": 0.12
-},
-{
-"verse": 19,
-"start": 255.9,
-"expected": "the offering he",
-"heard": "the eater of the simeonites drew near his offering was one silver platter weighing one hundred thirty shekels and one silver bowl",
-"offset": null
+"verse": 9,
+"start": 62.87,
+"expected": "but he did",
+"heard": "son of aaron the priest but he did not give any to the coethites since they were to carry",
+"offset": 0.22
 },
 {
 "verse": 25,
-"start": 340.77,
+"start": 173.61,
 "expected": "his offering was",
-"heard": "his offering was one silver platter weighing a hundred and thirty shekels and one silver bowl weighing seventy",
-"offset": -0.32
+"heard": "the knights junior his offering was one silver platter weighing one hundred thirty shekels and one silver bowl weighing",
+"offset": -0.02
 },
 {
-"verse": 41,
-"start": 490.65,
-"expected": "and a peace",
-"heard": "male goat for a sin offering and a peace offering of two oxen five rams five male goats and five male lambs a year",
-"offset": 0.18
-},
-{
-"verse": 42,
-"start": 490.95,
-"expected": "on the sixth",
-"heard": "goat for a sin offering and a peace offering of two oxen five rams five male goats and five male lambs a year old",
+"verse": 30,
+"start": 292.48,
+"expected": "on the fourth",
+"heard": "son of zerashadai on the sixth day eliassaph son of duel the leader of the gadites drew near",
 "offset": null
+},
+{
+"verse": 37,
+"start": 382.2,
+"expected": "his offering was",
+"heard": "his offering was one silver platter weighing one hundred thirty shekels",
+"offset": -2.0
 },
 {
 "verse": 43,
-"start": 491.25,
+"start": 466.53,
 "expected": "his offering was",
-"heard": "for a sin offering and a peace offering of two oxen five rams five male goats and five male lambs a year old",
-"offset": -1.68
-},
-{
-"verse": 44,
-"start": 492.02,
-"expected": "one gold dish",
-"heard": "offering and a peace offering of two oxen five rams five male goats and five male lambs a year old this was the end of the video",
-"offset": null
-},
-{
-"verse": 45,
-"start": 492.32,
-"expected": "one young bull",
-"heard": "and a peace offering of two oxen five rams five male goats and five male lambs a year old this was the offer of a peace offering of two oxen five rams five male goats and five male lambs a year old",
-"offset": null
-},
-{
-"verse": 46,
-"start": 492.77,
-"expected": "one male goat",
-"heard": "and a peace offering of two oxen five rams five male goats and five male lambs a year old this was the offering of a",
-"offset": 1.36
-},
-{
-"verse": 47,
-"start": 493.07,
-"expected": "and a peace",
-"heard": "offering of two oxen five rams five male goats and five male lambs a year old this was the offering of the aha is",
-"offset": null
-},
-{
-"verse": 48,
-"start": 493.37,
-"expected": "on the seventh",
-"heard": "offering of two oxen five rams five male goats and five male lambs a year old this was the offering of a ahyzer",
-"offset": null
-},
-{
-"verse": 49,
-"start": 493.67,
-"expected": "his offering was",
-"heard": "of two oxen five rams five male goats and five male lambs a year old",
-"offset": null
-},
-{
-"verse": 50,
-"start": 493.97,
-"expected": "one gold dish",
-"heard": "two oxen five rams five male goats and five male lambs a year old this was the offering of vahayzur son of ava",
-"offset": null
+"heard": "enites junier his offering was one silver platter weighing one hundred thirty shekels and one silver bowl weighing seventy",
+"offset": 0.06
 },
 {
 "verse": 51,
-"start": 494.27,
+"start": 566.34,
 "expected": "one young bull",
-"heard": "jackson five rams five male goats and five male lambs a year old this was the offering of ahaisur son of amishat and his son of amishat",
-"offset": null
+"heard": "echols filled with incense one young bull one ram and one male lamb a year old for a burnt offering",
+"offset": 0.1
 },
 {
 "verse": 52,
-"start": 494.57,
+"start": 566.64,
 "expected": "one male goat",
-"heard": "five rams five male goats and five male lambs a year old this was the offering of ahaisir son of amishadai",
-"offset": -0.58
+"heard": "filled with incense one young bull one ram and one male lamb a year old for a burnt offering",
+"offset": 2.48
 },
 {
 "verse": 53,
-"start": 495.18,
+"start": 566.94,
 "expected": "and a peace",
-"heard": "rams five male goats and five male lambs a year old this was the offering of ahaisir son of amishadai",
+"heard": "filled with incense one young bull one ram and one male lamb a year old for a burnt offering one male go",
 "offset": null
 },
 {
 "verse": 54,
-"start": 495.48,
+"start": 563.9,
 "expected": "on the eighth",
-"heard": "lambs five male goats and five male lambs a year old this was the offering of ahaisir son of amishadai",
+"heard": "one gold dish weighing ten shekels filled with incense one young bull one ram and one male lamb",
 "offset": null
 },
 {
 "verse": 55,
-"start": 495.78,
+"start": 564.2,
 "expected": "his offering was",
-"heard": "five male goats and five male lambs a year old this was the offering of vahayezer son of amishadai on the",
+"heard": "one gold dish weighing ten shekels filled with incense one young bull one ram and one male lamb",
 "offset": null
 },
 {
 "verse": 56,
-"start": 496.08,
+"start": 564.5,
 "expected": "one gold dish",
-"heard": "five male goats and five male lambs a year old this was the offering of vahayzur son of amishadai on the eleven th of august the",
-"offset": null
+"heard": "one gold dish weighing ten shekels filled with incense one young bull one ram and one male lamb a year old",
+"offset": -2.0
 },
 {
 "verse": 57,
-"start": 496.37,
+"start": 564.8,
 "expected": "one young bull",
-"heard": "male goats and five male lambs a year old this was the offering of ahaisir son of amishadai on the eleven th day of the day of the day of the day of the day of the day of the day of the",
-"offset": null
+"heard": "one gold dish weighing ten shekels filled with incense one young bull one ram and one male lamb a year old for a",
+"offset": 1.58
+},
+{
+"verse": 58,
+"start": 565.1,
+"expected": "one male goat",
+"heard": "gold dish weighing ten shekels filled with incense one young bull one ram and one male lamb a year old for a bernf",
+"offset": 4.04
 },
 {
 "verse": 59,
-"start": 496.97,
+"start": 565.4,
 "expected": "and a peace",
-"heard": "and five male lambs a year old this was the offering of vahayzur son of amishadai on the eleventh day pygge was given the offering of vahayzur son of amishadai on the eleventh day pygge was given the offering of vahayzur son of amishadai on the eleventh day pygge was given the offering of vahayzur son of amishadai",
+"heard": "dish weighing ten shekels filled with incense one young bull one ram and one male lamb a year old for a burnt off",
 "offset": null
 },
 {
 "verse": 60,
-"start": 497.4,
+"start": 565.7,
 "expected": "on the ninth",
-"heard": "five male lambs a year old this was the offering of ahaisir son of amishadai on the eleventh day peggy ol",
+"heard": "weighing ten shekels filled with incense one young bull one ram and one male lamb a year old for a burnt offering",
 "offset": null
 },
 {
 "verse": 61,
-"start": 497.7,
+"start": 566.34,
 "expected": "his offering was",
-"heard": "male lambs a year old this was the offering of vahayezer son of amishadai on the eleventh day peggy el son of vahayezer son of amishadai son of amishadai son of amishadai son of vahayezer",
+"heard": "echols filled with incense one young bull one ram and one male lamb a year old for a burnt offering",
 "offset": null
 },
 {
 "verse": 62,
-"start": 498.0,
+"start": 566.64,
 "expected": "one gold dish",
-"heard": "lambs a year old this was the offering of ahaisir son of amishadai on the eleventh day pegyol son of akram was the offering of ahaisir son of amishadai",
+"heard": "filled with incense one young bull one ram and one male lamb a year old for a burnt offering",
 "offset": null
 },
 {
 "verse": 63,
-"start": 498.38,
+"start": 566.94,
 "expected": "one young bull",
-"heard": "year old this was the offering of vahayzor son of amishadai on the eleventh day pegyol son of akran",
-"offset": null
+"heard": "filled with incense one young bull one ram and one male lamb a year old for a burnt offering one male go",
+"offset": -0.48
 },
 {
 "verse": 64,
-"start": 498.68,
+"start": 567.24,
 "expected": "one male goat",
-"heard": "old this was the offering of vahayzur son of amishadai on the eleventh day pegyol son of akran the lord the lord the lord the lord the",
-"offset": null
+"heard": "incense one young bull one ram and one male lamb a year old for a burnt offering one male goat for",
+"offset": 4.96
 },
 {
 "verse": 65,
-"start": 498.98,
+"start": 567.54,
 "expected": "and a peace",
-"heard": "this was the offering of vahayzur son of amishadai on the eleventh day pegyol son of akran the leader of the shaddai the shaddai the",
+"heard": "sense one young bull one ram and one male lamb a year old for a burnt offering one male goat for a sin",
 "offset": null
 },
 {
 "verse": 66,
-"start": 499.28,
+"start": 567.84,
 "expected": "on the tenth",
-"heard": "this was the offering of ahaisur son of amishadai on the eleven th day pegyol son of akran the leader of the",
+"heard": "one young bull one ram and one male lamb a year old for a burnt offering one male goat for a sin offer",
 "offset": null
 },
 {
 "verse": 67,
-"start": 499.58,
+"start": 568.14,
 "expected": "his offering was",
-"heard": "this was the offering of vahayzur son of amishadai on the eleventh day pegyol son of ocran the leader of the ashram and the leader of",
+"heard": "one young bull one ram and one male lamb a year old for a burnt offering one male goat for a sin offering",
 "offset": null
 },
 {
 "verse": 68,
-"start": 500.1,
+"start": 568.44,
 "expected": "one gold dish",
-"heard": "offering of ahaisir son of amishadai on the eleven th day pegyal son of akran the leader of the asherites tried to find a way out of the city of amishadai and the city of",
+"heard": "one young bull one ram and one male lamb a year old for a burnt offering one male goat for a sin offering",
 "offset": null
 },
 {
 "verse": 69,
-"start": 500.4,
+"start": 568.74,
 "expected": "one young bull",
-"heard": "of ahaisir son of amishadai on the eleventh day pegyol son of akran the leader of the asharites drew near",
+"heard": "young bull one ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a",
 "offset": null
 },
 {
 "verse": 70,
-"start": 500.7,
+"start": 569.04,
 "expected": "one male goat",
-"heard": "ha ezer son of amishadai on the eleventh day pegyol son of akran the leader of the asherites drew near",
-"offset": null
+"heard": "bull one ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a piece of meat for a burnt offering",
+"offset": 3.2
 },
 {
 "verse": 71,
-"start": 501.0,
+"start": 569.34,
 "expected": "and a peace",
-"heard": "caesar son of amishadai on the eleventh day pegyol son of ocran the leader of the asherites drew near",
+"heard": "one ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a piece off of a",
+"offset": 5.24
+},
+{
+"verse": 72,
+"start": 569.64,
+"expected": "on the eleventh",
+"heard": "one ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of",
+"offset": null
+},
+{
+"verse": 73,
+"start": 569.94,
+"expected": "his offering was",
+"heard": "on ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two",
+"offset": 3.42
+},
+{
+"verse": 74,
+"start": 569.9,
+"expected": "one gold dish",
+"heard": "one ram and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two",
+"offset": null
+},
+{
+"verse": 75,
+"start": 570.2,
+"expected": "one young bull",
+"heard": "lamb and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two ox",
+"offset": null
+},
+{
+"verse": 76,
+"start": 570.5,
+"expected": "one male goat",
+"heard": "and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen",
+"offset": 1.7
+},
+{
+"verse": 77,
+"start": 570.8,
+"expected": "and a peace",
+"heard": "and one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen",
+"offset": 3.7
+},
+{
+"verse": 78,
+"start": 571.1,
+"expected": "on the twelfth",
+"heard": "one male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen five rovers and one male lamb a year old for a burnt offering",
+"offset": null
+},
+{
+"verse": 79,
+"start": 571.4,
+"expected": "his offering was",
+"heard": "male lamb a year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen five ram",
+"offset": 1.92
+},
+{
+"verse": 80,
+"start": 571.7,
+"expected": "one gold dish",
+"heard": "i am a year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen five rams",
+"offset": null
+},
+{
+"verse": 81,
+"start": 572.16,
+"expected": "one young bull",
+"heard": "year old for a burnt offering one male goat for a sin offering and a peace offering of two oxen five rams five",
 "offset": null
 }
 ]
@@ -26809,7 +25934,7 @@
 "book": "Num",
 "chapter": 32,
 "duration": 316.1,
-"seconds": 62.6,
+"seconds": 67.7,
 "verses": 42,
 "timed": 42,
 "word_match": 0.949,
@@ -26831,11 +25956,11 @@
 ],
 "checks": [
 {
-"verse": 14,
-"start": 101.24,
-"expected": "now behold you",
-"heard": "in his sight was gone now behold you a brood of sinners have risen up in a place of your fathers to further stoke the birth of the lord",
-"offset": 0.06
+"verse": 17,
+"start": 125.58,
+"expected": "but we will",
+"heard": "and cities for our little ones but we will arm ourselves and be ready to go ahead of the israelites until we have brought them into their place",
+"offset": 0.08
 },
 {
 "verse": 35,
@@ -26848,7 +25973,7 @@
 "verse": 37,
 "start": 277.19,
 "expected": "the reubenites built",
-"heard": "built folds for their flocks the rubenites built up heshban elea kyriathaim as well as nebo and ba",
+"heard": "built folds for their flocks the rubenites built up heshban elea kyriathaeum as well as nebo and ba",
 "offset": 0.18
 }
 ]
@@ -26857,203 +25982,19 @@
 "book": "Num",
 "chapter": 33,
 "duration": 300.7,
-"seconds": 189.3,
+"seconds": 51.5,
 "verses": 56,
 "timed": 56,
-"word_match": 0.799,
-"at_pause": 0.714,
-"flagged": [
-{
-"verse": 13,
-"reasons": [
-"speed 2 chars/s"
-]
-},
-{
-"verse": 14,
-"reasons": [
-"coverage 37%"
-]
-},
-{
-"verse": 17,
-"reasons": [
-"coverage 40%",
-"speed 197 chars/s"
-]
-},
-{
-"verse": 18,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 163 chars/s"
-]
-},
-{
-"verse": 19,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 177 chars/s"
-]
-},
-{
-"verse": 20,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 158 chars/s"
-]
-},
-{
-"verse": 21,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 153 chars/s"
-]
-},
-{
-"verse": 22,
-"reasons": [
-"coverage 0%",
-"estimated",
-"speed 167 chars/s"
-]
-},
-{
-"verse": 23,
-"reasons": [
-"coverage 40%",
-"speed 36 chars/s"
-]
-},
-{
-"verse": 29,
-"reasons": [
-"speed 5 chars/s"
-]
-},
-{
-"verse": 34,
-"reasons": [
-"speed 38 chars/s"
-]
-},
-{
-"verse": 35,
-"reasons": [
-"coverage 0%",
-"estimated"
-]
-},
-{
-"verse": 36,
-"reasons": [
-"coverage 27%",
-"estimated"
-]
-}
-],
+"word_match": 0.903,
+"at_pause": 0.893,
+"flagged": [],
 "checks": [
 {
-"verse": 28,
-"start": 136.72,
+"verse": 8,
+"start": 52.15,
 "expected": "they set out",
-"heard": "and camped at tyra they set out from tyra and camped at mythka they set out from mythka and camped at hashem",
-"offset": 0.3
-},
-{
-"verse": 13,
-"start": 80.08,
-"expected": "they set out",
-"heard": "in and camped at dopka they set out from dopka and camped at eilish they set out from eilish and camped at rephidim",
-"offset": 0.1
-},
-{
-"verse": 14,
-"start": 108.1,
-"expected": "they set out",
-"heard": "and camped at remen piraz they set out from remen piraz and camped at libna they set out from libna and",
-"offset": 0.52
-},
-{
-"verse": 17,
-"start": 118.73,
-"expected": "they set out",
-"heard": "and camped at keylethuh they set out from keylethuh and camped at mount schieffer they set out from mount schieffer and camped at herr",
-"offset": 0.1
-},
-{
-"verse": 18,
-"start": 119.03,
-"expected": "they set out",
-"heard": "and camped at keylethuh they set out from keylethuh and camped at mount shiefer they set out from mount shiefer and camped at hareda",
-"offset": -0.18
-},
-{
-"verse": 19,
-"start": 119.33,
-"expected": "they set out",
-"heard": "at keylethuh they set out from keylethuh and camped at mt schieffer they set out from mt schieffer and camped at hareda",
-"offset": -0.46
-},
-{
-"verse": 20,
-"start": 119.63,
-"expected": "they set out",
-"heard": "keylethuh they set out from keylethuh and camped at mount shiefer they set out from mount shiefer and camped at hareda",
-"offset": -0.78
-},
-{
-"verse": 21,
-"start": 119.96,
-"expected": "they set out",
-"heard": "they set out from keylethuh and camped at mount schieffer they set out from mount schieffer and camped at hareda",
-"offset": -2.0
-},
-{
-"verse": 22,
-"start": 120.26,
-"expected": "they set out",
-"heard": "they set out from keylethuh and camped at mount shiefer they set out from mount shiefer and camped at hareda they set out from mount shiefer and camped at hareda",
-"offset": -2.0
-},
-{
-"verse": 23,
-"start": 120.56,
-"expected": "they set out",
-"heard": "they set out from keylethuh and camped at mount shiefer they set out from mount shiefer and camped at hareda they set out for",
-"offset": -2.0
-},
-{
-"verse": 29,
-"start": 139.4,
-"expected": "they set out",
-"heard": "from tyra and camped at mythka they set out from mythka and camped at hashmona they set out from hashmona and",
-"offset": 0.8
-},
-{
-"verse": 34,
-"start": 165.98,
-"expected": "they set out",
-"heard": "and camped at izzie and gieber they set out from izzie and gieber and camped at kadesh in the wilderness of zen they set out",
-"offset": 0.16
-},
-{
-"verse": 35,
-"start": 167.3,
-"expected": "they set out",
-"heard": "gieber they set out from izzy and gieber and camped at kadesh in the wilderness of zinn they set out from kadesh and",
-"offset": -1.12
-},
-{
-"verse": 36,
-"start": 168.95,
-"expected": "they set out",
-"heard": "zien gieber and camped at k in the wilderness of zinn they set out from k and camped at mount horr on the",
-"offset": 2.46
+"heard": "and they camped near migdall they set out from pihirath and crossed through the sea into the wilderness and they journeyed through the wilderness",
+"offset": 0.22
 }
 ]
 },
@@ -27794,6 +26735,1502 @@
 "expected": "now joshua son",
 "heard": "from moses came to an end now joshua son of nun was filled with the spirit of wisdom because moses had laid his hands on him",
 "offset": 0.16
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 1,
+"duration": 167.5,
+"seconds": 38.2,
+"verses": 24,
+"timed": 24,
+"word_match": 0.994,
+"at_pause": 0.917,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 31.13,
+"expected": "to whom be",
+"heard": "to the will of our god and father to whom be glory forever and ever amen",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 2,
+"duration": 195.3,
+"seconds": 44.6,
+"verses": 21,
+"timed": 21,
+"word_match": 0.998,
+"at_pause": 0.952,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 166.92,
+"expected": "for through the",
+"heard": "myself to be a law breaker for through the law i died to the law so that i might live to god i am god",
+"offset": -0.02
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 3,
+"duration": 225.1,
+"seconds": 47.8,
+"verses": 29,
+"timed": 29,
+"word_match": 0.993,
+"at_pause": 0.966,
+"flagged": [],
+"checks": [
+{
+"verse": 28,
+"start": 208.71,
+"expected": "there is neither",
+"heard": "ode yourselves with christ there is neither jew nor greek slave nor free male nor female for you are all",
+"offset": 0.1
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 4,
+"duration": 223.1,
+"seconds": 49.7,
+"verses": 31,
+"timed": 31,
+"word_match": 0.986,
+"at_pause": 0.968,
+"flagged": [],
+"checks": [
+{
+"verse": 26,
+"start": 176.65,
+"expected": "but the jerusalem",
+"heard": "but the jerusalem above is free and she is our mother for it is written rejo",
+"offset": -0.76
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 5,
+"duration": 185.5,
+"seconds": 43.4,
+"verses": 26,
+"timed": 26,
+"word_match": 0.996,
+"at_pause": 0.923,
+"flagged": [],
+"checks": [
+{
+"verse": 25,
+"start": 174.01,
+"expected": "since we live",
+"heard": "passions and desires since we live by the spirit let us walk in step with the spirit let us not become conceited",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Gal",
+"chapter": 6,
+"duration": 135.0,
+"seconds": 29.6,
+"verses": 18,
+"timed": 18,
+"word_match": 1.0,
+"at_pause": 0.944,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 21.4,
+"expected": "if anyone thinks",
+"heard": "fulfill the law of christ if anyone thinks he is something when he is nothing he deceives himself each one should test the law of christ",
+"offset": 0.16
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 1,
+"duration": 227.5,
+"seconds": 35.0,
+"verses": 31,
+"timed": 31,
+"word_match": 0.994,
+"at_pause": 0.935,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 37.18,
+"expected": "for in him",
+"heard": "given you in christ jesus for in him you have been enriched in every way in all speech and all knowledge because our god is in us",
+"offset": 0.06
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 2,
+"duration": 130.7,
+"seconds": 19.4,
+"verses": 16,
+"timed": 16,
+"word_match": 0.997,
+"at_pause": 0.75,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 19.82,
+"expected": "i came to",
+"heard": "i came to you in weakness and fear and with much trembling my message and my preaching",
+"offset": -0.72
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 3,
+"duration": 172.8,
+"seconds": 26.5,
+"verses": 23,
+"timed": 23,
+"word_match": 0.995,
+"at_pause": 0.783,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 64.44,
+"expected": "for we are",
+"heard": "it according to his own labor for we are gods fellow workers you are gods field gods building",
+"offset": 0.1
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 4,
+"duration": 181.9,
+"seconds": 28.5,
+"verses": 21,
+"timed": 21,
+"word_match": 1.0,
+"at_pause": 0.952,
+"flagged": [],
+"checks": [
+{
+"verse": 4,
+"start": 23.89,
+"expected": "my conscience is",
+"heard": "i do not even judge myself my conscience is clear but that does not vindicate me it is the lord who judges me",
+"offset": 0.14
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 5,
+"duration": 116.2,
+"seconds": 20.8,
+"verses": 13,
+"timed": 13,
+"word_match": 0.95,
+"at_pause": 1.0,
+"flagged": [
+{
+"verse": 10,
+"reasons": [
+"coverage 48%"
+]
+}
+],
+"checks": [
+{
+"verse": 8,
+"start": 64.12,
+"expected": "therefore let us",
+"heard": "has been sacrificed therefore let us keep the feast not with the old bread leavened with malice and wickedness",
+"offset": 0.08
+},
+{
+"verse": 10,
+"start": 78.19,
+"expected": "i was not",
+"heard": "with sexually immoral people i was not including the sexually immoral of this world or the greedy and swindlers or i do",
+"offset": 0.1
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 6,
+"duration": 167.6,
+"seconds": 26.4,
+"verses": 20,
+"timed": 20,
+"word_match": 0.998,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 15,
+"start": 121.75,
+"expected": "do you not",
+"heard": "he will raise us also do you not know that your bodies are members of christ shall i then take the members of christ and unite them with a",
+"offset": 0.18
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 7,
+"duration": 339.8,
+"seconds": 51.6,
+"verses": 40,
+"timed": 40,
+"word_match": 0.994,
+"at_pause": 0.775,
+"flagged": [],
+"checks": [
+{
+"verse": 31,
+"start": 242.32,
+"expected": "and those who",
+"heard": "purchase as if they had nothing and those who use the things of this world as if not dependent on them for this world an",
+"offset": 0.64
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 8,
+"duration": 107.8,
+"seconds": 16.6,
+"verses": 13,
+"timed": 13,
+"word_match": 0.952,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 11,
+"start": 85.1,
+"expected": "so this weak",
+"heard": "food sacrificed to idols so this weak brother for whom christ died is destroyed by your knowledge by sinning again",
+"offset": 0.22
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 9,
+"duration": 217.9,
+"seconds": 34.2,
+"verses": 27,
+"timed": 27,
+"word_match": 0.992,
+"at_pause": 0.889,
+"flagged": [],
+"checks": [
+{
+"verse": 13,
+"start": 90.12,
+"expected": "do you not",
+"heard": "hinder the gospel of christ do you not know that those who work in the temple eat of its food and those who serve at the altar partake of its oft",
+"offset": 0.22
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 10,
+"duration": 225.5,
+"seconds": 35.9,
+"verses": 33,
+"timed": 33,
+"word_match": 0.997,
+"at_pause": 0.97,
+"flagged": [],
+"checks": [
+{
+"verse": 14,
+"start": 93.22,
+"expected": "therefore my beloved",
+"heard": "you can stand up under it therefore my beloved flee from idolatry i speak to reasonable people",
+"offset": 0.12
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 11,
+"duration": 242.7,
+"seconds": 36.8,
+"verses": 34,
+"timed": 34,
+"word_match": 0.994,
+"at_pause": 0.971,
+"flagged": [],
+"checks": [
+{
+"verse": 7,
+"start": 48.4,
+"expected": "a man ought",
+"heard": "she should cover her head a man ought not to cover his head since he is the image and glory of god but the woman is the",
+"offset": 0.12
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 12,
+"duration": 216.8,
+"seconds": 33.2,
+"verses": 31,
+"timed": 31,
+"word_match": 0.995,
+"at_pause": 0.968,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 105.91,
+"expected": "and if the",
+"heard": "less a part of the body and if the ears should say because i am not an eye i do not belong to the body that would not make it a part of the body",
+"offset": 0.08
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 13,
+"duration": 108.9,
+"seconds": 18.5,
+"verses": 13,
+"timed": 13,
+"word_match": 0.996,
+"at_pause": 0.769,
+"flagged": [],
+"checks": [
+{
+"verse": 1,
+"start": 5.46,
+"expected": "if i speak",
+"heard": "if i speak in the tongues of men and of angels but have not love i am only a ringing",
+"offset": 0.16
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 14,
+"duration": 304.8,
+"seconds": 45.6,
+"verses": 40,
+"timed": 40,
+"word_match": 0.995,
+"at_pause": 0.925,
+"flagged": [],
+"checks": [
+{
+"verse": 25,
+"start": 196.98,
+"expected": "and the secrets",
+"heard": "and called to account by all and the secrets of his heart will be made known so he will fall face down and worship god",
+"offset": 0.02
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 15,
+"duration": 413.3,
+"seconds": 61.7,
+"verses": 58,
+"timed": 58,
+"word_match": 0.993,
+"at_pause": 0.966,
+"flagged": [],
+"checks": [
+{
+"verse": 28,
+"start": 184.73,
+"expected": "and when all",
+"heard": "who put everything under him and when all things have been subjected to him then the son himself will be made subject to him who put all things under him",
+"offset": 0.04
+}
+]
+},
+{
+"book": "1Co",
+"chapter": 16,
+"duration": 160.3,
+"seconds": 24.8,
+"verses": 24,
+"timed": 24,
+"word_match": 0.987,
+"at_pause": 0.958,
+"flagged": [],
+"checks": [
+{
+"verse": 20,
+"start": 137.54,
+"expected": "all the brothers",
+"heard": "that meets at their house all the brothers here send you greetings greet one another with a holy kiss this greeting",
+"offset": -0.04
+}
+]
+},
+{
+"book": "Php",
+"chapter": 1,
+"duration": 223.2,
+"seconds": 32.0,
+"verses": 30,
+"timed": 30,
+"word_match": 0.998,
+"at_pause": 0.867,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 25.0,
+"expected": "because of your",
+"heard": "of you i always pray with joy because of your partnership in the gospel from the first day until now being confi",
+"offset": 0.52
+}
+]
+},
+{
+"book": "Php",
+"chapter": 2,
+"duration": 205.7,
+"seconds": 28.9,
+"verses": 30,
+"timed": 30,
+"word_match": 0.997,
+"at_pause": 0.933,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 131.24,
+"expected": "now i hope",
+"heard": "and rejoice with me now i hope in the lord jesus to send timothy to you soon that i also may be cheered when i learn how you are doing this",
+"offset": 0.12
+}
+]
+},
+{
+"book": "Php",
+"chapter": 3,
+"duration": 168.6,
+"seconds": 24.7,
+"verses": 21,
+"timed": 21,
+"word_match": 0.996,
+"at_pause": 0.952,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 18.9,
+"expected": "for it is",
+"heard": "those mutilators of the flesh for it is we who are the circumcision we who worship by the spirit of god who glory in christ jesus",
+"offset": 0.28
+}
+]
+},
+{
+"book": "Php",
+"chapter": 4,
+"duration": 165.5,
+"seconds": 24.9,
+"verses": 23,
+"timed": 23,
+"word_match": 0.993,
+"at_pause": 0.913,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 67.03,
+"expected": "whatever you have",
+"heard": "think on these things whatever you have learned or received or heard from me or seen in me put it into practice",
+"offset": 0.1
+}
+]
+},
+{
+"book": "1Th",
+"chapter": 1,
+"duration": 83.6,
+"seconds": 11.1,
+"verses": 10,
+"timed": 10,
+"word_match": 0.996,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 18.89,
+"expected": "and continually recalling",
+"heard": "remembering you in our prayers and continually recalling before our god and father your work of faith your labor of love and your",
+"offset": -0.54
+}
+]
+},
+{
+"book": "1Th",
+"chapter": 2,
+"duration": 165.2,
+"seconds": 20.2,
+"verses": 20,
+"timed": 20,
+"word_match": 0.979,
+"at_pause": 0.85,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 151.13,
+"expected": "after all who",
+"heard": "but satan obstructed us after all who is our hope our joy our crown of boasting if it is not you yourselves",
+"offset": 0.12
+}
+]
+},
+{
+"book": "1Th",
+"chapter": 3,
+"duration": 102.8,
+"seconds": 13.0,
+"verses": 13,
+"timed": 13,
+"word_match": 1.0,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 13,
+"start": 90.28,
+"expected": "so that he",
+"heard": "as our love for you overflows so that he may establish your hearts in blamelessness and holiness before our god and father",
+"offset": 0.04
+}
+]
+},
+{
+"book": "1Th",
+"chapter": 4,
+"duration": 136.7,
+"seconds": 17.3,
+"verses": 18,
+"timed": 18,
+"word_match": 0.998,
+"at_pause": 0.833,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 23.55,
+"expected": "for it is",
+"heard": "authority of the lord jesus for it is gods will that you should be holy you must abstain from sexual immorality each of you",
+"offset": -0.66
+}
+]
+},
+{
+"book": "1Th",
+"chapter": 5,
+"duration": 148.7,
+"seconds": 18.1,
+"verses": 28,
+"timed": 28,
+"word_match": 0.995,
+"at_pause": 0.857,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 54.63,
+"expected": "for god has",
+"heard": "helmet of our hope of salvation for god has not appointed us to suffer wrath but to obtain salvation through our lord jesus christ",
+"offset": 0.06
+}
+]
+},
+{
+"book": "2Th",
+"chapter": 1,
+"duration": 100.0,
+"seconds": 12.9,
+"verses": 12,
+"timed": 12,
+"word_match": 0.997,
+"at_pause": 0.833,
+"flagged": [],
+"checks": [
+{
+"verse": 2,
+"start": 12.6,
+"expected": "grace and peace",
+"heard": "father and the lord jesus christ grace and peace to you from god our father and the lord jesus christ we are obligated to thank god for your support and support",
+"offset": 0.16
+}
+]
+},
+{
+"book": "2Th",
+"chapter": 2,
+"duration": 131.4,
+"seconds": 21.0,
+"verses": 17,
+"timed": 17,
+"word_match": 0.997,
+"at_pause": 0.824,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 116.41,
+"expected": "now may our",
+"heard": "speech or by letter now may our lord jesus christ himself and god our father who by grace has loved us and gave us a gift from the lord jesus christ and gave us a gift from the lord jesus christ",
+"offset": 0.2
+}
+]
+},
+{
+"book": "2Th",
+"chapter": 3,
+"duration": 121.9,
+"seconds": 15.4,
+"verses": 18,
+"timed": 18,
+"word_match": 0.992,
+"at_pause": 0.889,
+"flagged": [],
+"checks": [
+{
+"verse": 15,
+"start": 97.06,
+"expected": "yet do not",
+"heard": "yet do not regard him as an enemy but warn him as a brother",
+"offset": -0.26
+}
+]
+},
+{
+"book": "2Ti",
+"chapter": 1,
+"duration": 144.4,
+"seconds": 23.7,
+"verses": 18,
+"timed": 18,
+"word_match": 0.993,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 34.24,
+"expected": "i am reminded",
+"heard": "may be filled with joy i am reminded of your sincere faith which first dwelt in your grandmother lois and your mother eunice",
+"offset": 0.0
+}
+]
+},
+{
+"book": "2Ti",
+"chapter": 2,
+"duration": 186.3,
+"seconds": 28.5,
+"verses": 26,
+"timed": 26,
+"word_match": 0.992,
+"at_pause": 0.885,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 117.09,
+"expected": "nevertheless gods firm",
+"heard": "mind the faith of some nevertheless gods firm foundation stands bearing this seal the lord knows",
+"offset": 0.1
+}
+]
+},
+{
+"book": "2Ti",
+"chapter": 3,
+"duration": 132.0,
+"seconds": 19.5,
+"verses": 17,
+"timed": 17,
+"word_match": 0.987,
+"at_pause": 0.882,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 19.44,
+"expected": "unloving unforgiving slanderous",
+"heard": "ungrateful unholy unloving unforgiving slanderous without self control brutal",
+"offset": 0.18
+}
+]
+},
+{
+"book": "2Ti",
+"chapter": 4,
+"duration": 159.2,
+"seconds": 26.9,
+"verses": 22,
+"timed": 22,
+"word_match": 0.986,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 65.84,
+"expected": "make every effort",
+"heard": "to all who crave his appearing make every effort to come to me quickly because demas in his love of this world has deserted the world",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 11,
+"duration": 289.8,
+"seconds": 211.9,
+"verses": 36,
+"timed": 36,
+"word_match": 0.993,
+"at_pause": 0.889,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 70.03,
+"expected": "and david says",
+"heard": "to this very day and david says may their table become a snare and a trap a stumbling block and a ra",
+"offset": 0.2
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 12,
+"duration": 165.5,
+"seconds": 36.4,
+"verses": 21,
+"timed": 21,
+"word_match": 0.998,
+"at_pause": 0.905,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 136.8,
+"expected": "do not avenge",
+"heard": "live at peace with everyone do not avenge yourselves beloved but leave room for gods wrath for it is written",
+"offset": 0.24
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 13,
+"duration": 146.1,
+"seconds": 31.3,
+"verses": 14,
+"timed": 14,
+"word_match": 0.994,
+"at_pause": 0.714,
+"flagged": [],
+"checks": [
+{
+"verse": 14,
+"start": 135.68,
+"expected": "instead clothe yourselves",
+"heard": "not in dissension and jealousy instead clothe yourselves with the lord jesus christ and make no provision for the lord jesus christ",
+"offset": 1.06
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 14,
+"duration": 191.8,
+"seconds": 48.5,
+"verses": 23,
+"timed": 23,
+"word_match": 1.0,
+"at_pause": 0.87,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 16.49,
+"expected": "the one who",
+"heard": "the one who eats everything must not belittle the one who does not and the one who does not eat everything must not belittle the one who does not belittle the one who does not",
+"offset": -0.18
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 15,
+"duration": 250.2,
+"seconds": 64.7,
+"verses": 33,
+"timed": 33,
+"word_match": 0.997,
+"at_pause": 0.848,
+"flagged": [],
+"checks": [
+{
+"verse": 17,
+"start": 131.97,
+"expected": "therefore i exult",
+"heard": "by the holy spirit therefore i exult in christ jesus in my service to god i will not presume to speak of any of the lord jesus christ jesus christ jesus christ jesus christ jesus christ",
+"offset": 0.06
+}
+]
+},
+{
+"book": "Rom",
+"chapter": 16,
+"duration": 200.0,
+"seconds": 52.4,
+"verses": 25,
+"timed": 26,
+"word_match": 0.959,
+"at_pause": 0.88,
+"flagged": [
+{
+"verse": 24,
+"reasons": [
+"not in text, estimated"
+]
+}
+],
+"checks": [
+{
+"verse": 4,
+"start": 24.56,
+"expected": "who have risked",
+"heard": "my fellow workers in christ jesus who have risked their lives for me not only i but all the churches of the gentiles are great",
+"offset": 0.68
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 1,
+"duration": 164.5,
+"seconds": 26.1,
+"verses": 23,
+"timed": 23,
+"word_match": 1.0,
+"at_pause": 0.913,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 34.72,
+"expected": "he predestined us",
+"heard": "presence in love he predestined us for adoption as his sons through jesus christ according to the good pleasure of his way of life",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 2,
+"duration": 162.0,
+"seconds": 24.9,
+"verses": 22,
+"timed": 22,
+"word_match": 0.989,
+"at_pause": 0.818,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 134.81,
+"expected": "therefore you are",
+"heard": "therefore you are no longer strangers and foreigners but fellow citizens with the saints",
+"offset": -0.24
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 3,
+"duration": 147.9,
+"seconds": 23.5,
+"verses": 21,
+"timed": 21,
+"word_match": 1.0,
+"at_pause": 0.952,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 14.87,
+"expected": "that is the",
+"heard": "that was given to me for you that is the mystery made known to me by revelation as i have already written briefly in",
+"offset": 0.08
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 4,
+"duration": 215.6,
+"seconds": 32.6,
+"verses": 32,
+"timed": 32,
+"word_match": 0.995,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 17,
+"start": 112.78,
+"expected": "so i tell",
+"heard": "work of each individual part so i tell you this and insist on it in the lord that you must no longer walk as the gentile",
+"offset": 0.08
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 5,
+"duration": 203.7,
+"seconds": 30.8,
+"verses": 33,
+"timed": 33,
+"word_match": 0.996,
+"at_pause": 0.939,
+"flagged": [],
+"checks": [
+{
+"verse": 8,
+"start": 54.29,
+"expected": "for you were",
+"heard": "do not be partakers with them for you were once darkness but now you are light in the lord walk as children of light",
+"offset": 0.04
+}
+]
+},
+{
+"book": "Eph",
+"chapter": 6,
+"duration": 172.1,
+"seconds": 27.2,
+"verses": 24,
+"timed": 24,
+"word_match": 0.992,
+"at_pause": 0.833,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 105.01,
+"expected": "in addition to",
+"heard": "with the readiness of the gospel of peace in addition to all this take up the shield of faith with which you can extinguish the",
+"offset": 0.72
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 1,
+"duration": 164.4,
+"seconds": 18.7,
+"verses": 20,
+"timed": 20,
+"word_match": 0.991,
+"at_pause": 0.9,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 37.62,
+"expected": "the goal of",
+"heard": "work which is by faith the goal of our instruction is the love that comes from a pure heart a clear conscience and a sincere f",
+"offset": 0.06
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 2,
+"duration": 104.7,
+"seconds": 12.3,
+"verses": 15,
+"timed": 15,
+"word_match": 1.0,
+"at_pause": 0.933,
+"flagged": [],
+"checks": [
+{
+"verse": 10,
+"start": 69.96,
+"expected": "but with good",
+"heard": "or expensive clothes but with good deeds as is proper for women who profess to worship god a woman must learn in god",
+"offset": 0.3
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 3,
+"duration": 127.0,
+"seconds": 15.0,
+"verses": 16,
+"timed": 16,
+"word_match": 0.997,
+"at_pause": 0.875,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 22.29,
+"expected": "not dependent on",
+"heard": "able to teach not dependent on wine not violent but gentle peaceable and free of the",
+"offset": 0.22
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 4,
+"duration": 116.8,
+"seconds": 14.4,
+"verses": 16,
+"timed": 16,
+"word_match": 1.0,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 60.13,
+"expected": "this is a",
+"heard": "life and for the one to come this is a trustworthy saying worthy of full acceptance to this end we labor and strive",
+"offset": 0.08
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 5,
+"duration": 182.0,
+"seconds": 20.7,
+"verses": 25,
+"timed": 25,
+"word_match": 0.998,
+"at_pause": 0.96,
+"flagged": [],
+"checks": [
+{
+"verse": 4,
+"start": 18.43,
+"expected": "but if a",
+"heard": "the widows who are truly widows but if a widow has children or grandchildren they must first learn to show godliness to their own family",
+"offset": 0.18
+}
+]
+},
+{
+"book": "1Ti",
+"chapter": 6,
+"duration": 178.4,
+"seconds": 20.0,
+"verses": 21,
+"timed": 21,
+"word_match": 0.994,
+"at_pause": 0.905,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 125.31,
+"expected": "he alone is",
+"heard": "will bring about in his own time he alone is immortal and dwells in unapproachable light no one has ever seen him nor",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Col",
+"chapter": 1,
+"duration": 218.7,
+"seconds": 36.7,
+"verses": 29,
+"timed": 29,
+"word_match": 0.989,
+"at_pause": 0.966,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 26.84,
+"expected": "the faith and",
+"heard": "jesus and your love for all the saints the faith and love proceeding from the hope stored up for you in heaven of which you have already heard in the works of the lord",
+"offset": 0.68
+}
+]
+},
+{
+"book": "Col",
+"chapter": 2,
+"duration": 179.3,
+"seconds": 29.6,
+"verses": 23,
+"timed": 23,
+"word_match": 0.996,
+"at_pause": 0.957,
+"flagged": [],
+"checks": [
+{
+"verse": 19,
+"start": 137.78,
+"expected": "he has lost",
+"heard": "by his unspiritual mind he has lost connection to the head from whom the whole body supported and knit together by its joints and ligaments",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Col",
+"chapter": 3,
+"duration": 179.6,
+"seconds": 27.6,
+"verses": 25,
+"timed": 25,
+"word_match": 0.991,
+"at_pause": 0.96,
+"flagged": [],
+"checks": [
+{
+"verse": 25,
+"start": 172.81,
+"expected": "whoever does wrong",
+"heard": "the lord christ you are serving whoever does wrong will be repaid for his wrong and there is no favoritism",
+"offset": 0.14
+}
+]
+},
+{
+"book": "Col",
+"chapter": 4,
+"duration": 135.4,
+"seconds": 22.4,
+"verses": 18,
+"timed": 18,
+"word_match": 0.992,
+"at_pause": 0.944,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 14.78,
+"expected": "as you pray",
+"heard": "being watchful and thankful as you pray also for us that god may open to us a door for the word so that we may proclaim",
+"offset": -0.44
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 1,
+"duration": 209.4,
+"seconds": 33.7,
+"verses": 24,
+"timed": 24,
+"word_match": 0.992,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 5,
+"start": 34.87,
+"expected": "for just as",
+"heard": "ourselves have received from god for just as the sufferings of christ overflow to us so also through christ our comfort overflows",
+"offset": 0.12
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 2,
+"duration": 130.0,
+"seconds": 20.6,
+"verses": 17,
+"timed": 17,
+"word_match": 0.995,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 3,
+"start": 13.02,
+"expected": "i wrote as",
+"heard": "but those whom i have grieved i wrote as i did so that on my arrival i would not be saddened by those who ought to make me rejoice",
+"offset": -0.02
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 3,
+"duration": 142.9,
+"seconds": 21.9,
+"verses": 18,
+"timed": 18,
+"word_match": 0.997,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 9,
+"start": 68.46,
+"expected": "for if the",
+"heard": "be even more glorious or if the ministry of condemnation was glorious how much more glorious is the ministry of righteousness",
+"offset": 0.06
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 4,
+"duration": 161.8,
+"seconds": 25.4,
+"verses": 18,
+"timed": 18,
+"word_match": 0.995,
+"at_pause": 0.889,
+"flagged": [],
+"checks": [
+{
+"verse": 4,
+"start": 33.51,
+"expected": "the god of",
+"heard": "to those who are perishing the god of this age has blinded the minds of unbelievers so they cannot see the light of the gospel of god",
+"offset": 0.26
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 5,
+"duration": 182.2,
+"seconds": 27.2,
+"verses": 21,
+"timed": 21,
+"word_match": 0.998,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 123.24,
+"expected": "so from now",
+"heard": "and was raised again so from now on we regard no one according to the flesh although we once regarded christ",
+"offset": 0.1
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 6,
+"duration": 149.5,
+"seconds": 35.5,
+"verses": 18,
+"timed": 18,
+"word_match": 0.938,
+"at_pause": 0.944,
+"flagged": [
+{
+"verse": 18,
+"reasons": [
+"coverage 0%",
+"estimated"
+]
+}
+],
+"checks": [
+{
+"verse": 15,
+"start": 115.4,
+"expected": "what harmony is",
+"heard": "does light have with darkness what harmony is there between christ and belial or what does a believer have in common with an",
+"offset": -0.5
+},
+{
+"verse": 18,
+"start": 143.78,
+"expected": "and i will",
+"heard": "it says the lord touch no unclean thing and i will receive you",
+"offset": 1.38
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 7,
+"duration": 175.0,
+"seconds": 25.0,
+"verses": 16,
+"timed": 16,
+"word_match": 0.998,
+"at_pause": 0.75,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 169.64,
+"expected": "i rejoice that",
+"heard": "fear and trembling i rejoice that i can have complete confidence in you",
+"offset": 0.04
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 8,
+"duration": 196.6,
+"seconds": 30.1,
+"verses": 24,
+"timed": 24,
+"word_match": 1.0,
+"at_pause": 0.917,
+"flagged": [],
+"checks": [
+{
+"verse": 21,
+"start": 159.68,
+"expected": "for we are",
+"heard": "administer this generous gift for we are taking great care to do what is right not only in the eyes of the lord but also in the eyes of the lord",
+"offset": 0.14
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 9,
+"duration": 145.0,
+"seconds": 22.5,
+"verses": 15,
+"timed": 15,
+"word_match": 0.987,
+"at_pause": 0.867,
+"flagged": [],
+"checks": [
+{
+"verse": 7,
+"start": 64.52,
+"expected": "each one should",
+"heard": "also reap generously each one should give what he has decided in his heart to give not out of regret or compulsion",
+"offset": 0.14
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 10,
+"duration": 150.1,
+"seconds": 23.7,
+"verses": 18,
+"timed": 18,
+"word_match": 1.0,
+"at_pause": 0.889,
+"flagged": [],
+"checks": [
+{
+"verse": 7,
+"start": 50.18,
+"expected": "you are looking",
+"heard": "your obedience is complete you are looking at outward appearances if anyone is confident that he belongs to christ he",
+"offset": 0.12
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 11,
+"duration": 260.5,
+"seconds": 39.2,
+"verses": 33,
+"timed": 33,
+"word_match": 0.985,
+"at_pause": 0.909,
+"flagged": [],
+"checks": [
+{
+"verse": 7,
+"start": 53.04,
+"expected": "was it a",
+"heard": "to you in every way possible was it a sin for me to humble myself in order to exalt you because i preach the gospel of god to you",
+"offset": 0.18
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 12,
+"duration": 206.9,
+"seconds": 31.3,
+"verses": 21,
+"timed": 21,
+"word_match": 0.995,
+"at_pause": 1.0,
+"flagged": [],
+"checks": [
+{
+"verse": 16,
+"start": 144.95,
+"expected": "be that as",
+"heard": "will you love me less be that as it may i was not a burden to you but crafty as i am i caught you by trip",
+"offset": -0.54
+}
+]
+},
+{
+"book": "2Co",
+"chapter": 13,
+"duration": 117.5,
+"seconds": 18.8,
+"verses": 14,
+"timed": 14,
+"word_match": 1.0,
+"at_pause": 0.857,
+"flagged": [],
+"checks": [
+{
+"verse": 1,
+"start": 3.18,
+"expected": "this is the",
+"heard": "corinthians chapter thirteen this is the third time i am coming to you every matter must be established",
+"offset": 1.46
 }
 ]
 }
