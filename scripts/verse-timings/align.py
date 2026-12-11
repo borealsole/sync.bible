@@ -319,6 +319,7 @@ def main():
 	codes = { code: ( number, name ) for number, ( name, code ) in enumerate( BOOKS, 1 ) }
 	os.makedirs( args.out, exist_ok=True )
 	report_path = args.report or os.path.join( args.out, 'report.json' )
+	os.makedirs( os.path.dirname( os.path.abspath( report_path ) ), exist_ok=True )
 	report = json.load( open( report_path ) ) if os.path.exists( report_path ) else []
 	random.seed( 1 )
 	specs = [ code for _, code in BOOKS ] if args.books == 'all' else args.books.split( ',' )
