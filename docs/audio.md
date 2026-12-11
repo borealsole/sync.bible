@@ -117,6 +117,8 @@ python3 -m venv .venv && .venv/bin/pip install -r scripts/verse-timings/requirem
 python3 scripts/verse-timings/build-index.py   # then commit public/audio-timings/openbible
 ```
 
+The **Generate verse timings** GitHub Actions workflow (`.github/workflows/verse-timings.yml`) does this on GitHub's runners instead: it splits the recordings listed in `scripts/verse-timings/run.json` into about 16 jobs each (`scripts/verse-timings/plan-jobs.py`), runs them in parallel and commits the timings, plus quality reports in `scripts/verse-timings/reports`, back to the branch. It runs when `run.json` changes on the `audio-bible-playback` branch, or by hand from the Actions tab. Books already fully timed are skipped, so running it again carries on where it stopped. To time another narrator, add it to `run.json`.
+
 `--cache-dir` keeps each chapter's transcript, so the matching can be changed and re-run in seconds without transcribing again.
 
 It runs about 4 times faster than real time on 4 CPU cores (`small.en`; `base.en` is about twice as fast but put 3% of verse starts more than a second out in a test). A whole recording (75–90 hours) takes about a day on such a machine, or much less with a GPU or by running books in parallel.

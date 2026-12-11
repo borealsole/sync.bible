@@ -1,0 +1,7 @@
+{
+	"recordings": [
+		{ "version": "BSB", "folder": "souer", "prefix": "BSB", "suffix": "" },
+		{ "version": "KJV", "folder": "kjv", "prefix": "KJV", "suffix": "" }
+	],
+	"jobs_per_recording": 16
+}
