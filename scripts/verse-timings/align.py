@@ -96,14 +96,25 @@ def transcribe( model, path, cache=None ):
 	if cache and os.path.exists( cache ):
 		saved = json.load( open( cache ) )
 		return [ tuple( w ) for w in saved[ 'words' ] ], saved[ 'duration' ]
-	segments, info = model.transcribe(
-		path, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False
-	)
-	words = []
-	for segment in segments:
-		for word in segment.words or []:
-			for token in normalise( word.word ):
-				words.append( ( token, word.start, word.end ) )
+	# faster-whisper occasionally fails while working out word times
+	# (an IndexError in find_alignment); decoding again with a little
+	# randomness usually gets past it.
+	for temperature in ( 0.0, 0.2, 0.4 ):
+		try:
+			segments, info = model.transcribe(
+				path, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False,
+				temperature=temperature,
+			)
+			words = []
+			for segment in segments:
+				for word in segment.words or []:
+					for token in normalise( word.word ):
+						words.append( ( token, word.start, word.end ) )
+			break
+		except IndexError as error:
+			print( f'Transcription failed ({ error }), retrying', flush=True )
+	else:
+		raise RuntimeError( f'Could not transcribe { path }' )
 	if cache:
 		json.dump( { 'words': words, 'duration': info.duration }, open( cache, 'w' ) )
 	return words, info.duration
@@ -117,11 +128,14 @@ def clip_words( model, audio, start, length, temperature=0.0 ):
 			[ 'ffmpeg', '-v', 'error', '-ss', str( start ), '-t', str( length ), '-i', audio, '-ac', '1', '-ar', '16000', clip ],
 			check=True,
 		)
-		segments, _ = model.transcribe(
-			clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True,
-			temperature=temperature,
-		)
-		return [ ( token, w.start + start, w.end + start ) for s in segments for w in s.words for token in normalise( w.word ) ]
+		try:
+			segments, _ = model.transcribe(
+				clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True,
+				temperature=temperature,
+			)
+			return [ ( token, w.start + start, w.end + start ) for s in segments for w in s.words for token in normalise( w.word ) ]
+		except IndexError:
+			return []
 
 
 def silences( audio ):
@@ -370,7 +384,14 @@ def main():
 			if args.cache_dir:
 				os.makedirs( args.cache_dir, exist_ok=True )
 				cache = os.path.join( args.cache_dir, os.path.basename( audio ) + '.json' )
-			words, duration = transcribe( model, audio, cache )
+			try:
+				words, duration = transcribe( model, audio, cache )
+			except RuntimeError as error:
+				# Leave the chapter untimed (a later run tries it again) rather than stop the job.
+				print( error, flush=True )
+				if downloaded:
+					os.remove( audio )
+				continue
 			verses = chapters[ chapter - 1 ]
 			starts, coverage, estimated, speeds, overall = align_chapter( verses, words, duration )
 			if any( estimated ):
