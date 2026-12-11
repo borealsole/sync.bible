@@ -20,7 +20,7 @@ for recording in run[ 'recordings' ]:
 	for name, code in BOOKS:
 		path = f"public/audio-timings/openbible/{ recording[ 'folder' ] }/{ code }.json"
 		done = json.load( open( path ) ) if os.path.exists( path ) else []
-		if len( done ) < len( bible[ name ] ) or not all( done ):
+		if len( done ) < len( bible[ name ] ) or any( chapter is None for chapter in done ):
 			todo.append( ( code, sum( len( c ) for c in bible[ name ] ) ) )
 	total = sum( size for _, size in todo )
 	target = total / run.get( 'jobs_per_recording', 16 )

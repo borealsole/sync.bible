@@ -4512,11 +4512,11 @@
 "book": "Jhn",
 "chapter": 11,
 "duration": 503.0,
-"seconds": 49.1,
+"seconds": 11.4,
 "verses": 57,
 "timed": 57,
-"word_match": 0.984,
-"at_pause": 1.0,
+"word_match": 0.983,
+"at_pause": 0.982,
 "flagged": [
 {
 "verse": 23,
@@ -4527,11 +4527,18 @@
 ],
 "checks": [
 {
-"verse": 25,
-"start": 196.86,
-"expected": "jesus said unto",
-"heard": "last day jesus said unto her i am the resurrection and the life he that believeth in me",
-"offset": 0.0
+"verse": 49,
+"start": 415.69,
+"expected": "and one of",
+"heard": "nation and one of them named caiaphas being the high priest that same year said unto them",
+"offset": -1.3
+},
+{
+"verse": 29,
+"start": 231.16,
+"expected": "as soon as",
+"heard": "and calleth for thee as soon as she heard that she arose quickly and came unto him now jesus",
+"offset": 0.1
 },
 {
 "verse": 23,
@@ -10195,11 +10202,11 @@
 "book": "Psa",
 "chapter": 119,
 "duration": 1055.7,
-"seconds": 142.2,
+"seconds": 17.7,
 "verses": 176,
 "timed": 176,
-"word_match": 0.985,
-"at_pause": 0.977,
+"word_match": 0.983,
+"at_pause": 0.96,
 "flagged": [
 {
 "verse": 56,
@@ -10208,33 +10215,40 @@
 ]
 },
 {
-"verse": 127,
+"verse": 112,
 "reasons": [
-"coverage 27%"
+"coverage 21%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 132,
-"start": 789.4,
-"expected": "look thou upon",
-"heard": "for thy commandments look thou upon me and be merciful unto me as thou usest to do unto those that",
-"offset": 0.16
+"verse": 31,
+"start": 175.65,
+"expected": "i have stuck",
+"heard": "have i laid before me i have stuck unto thy testimonies o lord put me not to shame i will r",
+"offset": 0.06
+},
+{
+"verse": 127,
+"start": 756.49,
+"expected": "therefore i love",
+"heard": "for they have made void thy law therefore i love thy commandments above gold yea above",
+"offset": 0.74
 },
 {
 "verse": 56,
 "start": 323.08,
 "expected": "this i had",
 "heard": "have kept thy law this i had because i kept thy precepts cha",
-"offset": 0.14
+"offset": 0.18
 },
 {
-"verse": 127,
-"start": 757.1,
-"expected": "therefore i love",
-"heard": "made void thy law therefore i love thy commandments above gold yea above fine gold",
-"offset": 0.2
+"verse": 112,
+"start": 666.13,
+"expected": "i have inclined",
+"heard": "of my heart i have inclined mine heart to perform thy statutes always even unto the",
+"offset": -0.04
 }
 ]
 },
@@ -18119,38 +18133,34 @@
 "book": "Exo",
 "chapter": 20,
 "duration": 247.2,
-"seconds": 35.7,
+"seconds": 24.8,
 "verses": 26,
-"timed": 22,
+"timed": 26,
 "word_match": 0.868,
 "at_pause": 1.0,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 2,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 3,
 "reasons": [
-"coverage 0%",
-"estimated"
+"coverage 0%"
 ]
 },
 {
 "verse": 4,
 "reasons": [
-"coverage 25%",
-"estimated"
+"coverage 25%"
 ]
 }
 ],
@@ -18161,6 +18171,41 @@
 "expected": "thou shalt not",
 "heard": "water under the earth thou shalt not bow down thyself to them nor serve them for i the lord",
 "offset": -0.76
+},
+{
+"verse": 19,
+"start": 161.49,
+"expected": "and they said",
+"heard": "stood afar off and they said unto moses speak thou with us and we will hear but let",
+"offset": -0.02
+},
+{
+"verse": 1,
+"start": 6.19,
+"expected": "and god spake",
+"heard": "and god spake all these words saying i am the lord thy god",
+"offset": -0.46
+},
+{
+"verse": 2,
+"start": 9.74,
+"expected": "i am the",
+"heard": "his words saying i am the lord thy god which have brought thee out of the land of egypt",
+"offset": -0.04
+},
+{
+"verse": 3,
+"start": 18.18,
+"expected": "thou shalt have",
+"heard": "thou shalt have no other gods before me thou shalt not make unto thee any graven image",
+"offset": -0.54
+},
+{
+"verse": 4,
+"start": 21.67,
+"expected": "thou shalt not",
+"heard": "gods before me thou shalt not make unto thee any graven image or any likeness of anything that is in heaven above",
+"offset": -0.66
 }
 ]
 },
@@ -24421,26 +24466,39 @@
 "book": "2Ti",
 "chapter": 4,
 "duration": 194.2,
-"seconds": 28.7,
+"seconds": 7.1,
 "verses": 22,
-"timed": 21,
+"timed": 22,
 "word_match": 0.921,
-"at_pause": 0.952,
+"at_pause": 0.955,
 "flagged": [
 {
 "verse": 22,
 "reasons": [
-"coverage 32%",
-"estimated"
+"coverage 32%"
 ]
 }
 ],
 "checks": [
 {
-"verse": 12,
-"start": 99.28,
-"expected": "and tychicus have",
-"heard": "to me for the ministry and tychicus have i sent to ephesus the cloak that i left at troas with carpus",
+"verse": 3,
+"start": 23.86,
+"expected": "for the time",
+"heard": "suffering and doctrine for the time will come when they will not endure sound doctrine but after their own lusts shall they heal",
+"offset": -0.72
+},
+{
+"verse": 9,
+"start": 77.71,
+"expected": "do thy diligence",
+"heard": "his appearing do thy diligence to come shortly unto me for demas hath forsaken me having loved the lord",
+"offset": -0.04
+},
+{
+"verse": 22,
+"start": 186.2,
+"expected": "the lord jesus",
+"heard": "and all the brethren the lord jesus christ be with thy spirit grace be with you",
 "offset": 0.18
 }
 ]

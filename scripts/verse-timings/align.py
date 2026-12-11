@@ -109,7 +109,7 @@ def transcribe( model, path, cache=None ):
 	return words, info.duration
 
 
-def clip_words( model, audio, start, length ):
+def clip_words( model, audio, start, length, temperature=0.0 ):
 	"""Transcribe part of a recording on its own, with times relative to the whole recording."""
 	with tempfile.TemporaryDirectory() as tmp:
 		clip = os.path.join( tmp, 'clip.wav' )
@@ -118,7 +118,8 @@ def clip_words( model, audio, start, length ):
 			check=True,
 		)
 		segments, _ = model.transcribe(
-			clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True
+			clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True,
+			temperature=temperature,
 		)
 		return [ ( token, w.start + start, w.end + start ) for s in segments for w in s.words for token in normalise( w.word ) ]
 
@@ -168,12 +169,17 @@ def repair_estimates( model, audio, verses, words, duration, starts, estimated )
 		begin = starts[ j0 ] if j0 >= 0 else 0.0
 		end = starts[ j1 ] if j1 < len( verses ) else duration
 		first = max( j0, 0 )
-		local = clip_words( model, audio, begin, end - begin + 0.5 )
-		sub, _, sub_estimated, _, _ = align_chapter( verses[ first:j1 ], local, end )
-		for k in range( i, j1 ):
-			if estimated[ k ] and not sub_estimated[ k - first ] and sub[ k - first ] is not None:
-				starts[ k ] = sub[ k - first ]
-				estimated[ k ] = False
+		# Whisper can skip the same stretch again; a little randomness in the
+		# decoding (temperature) usually gets it to transcribe it.
+		for temperature in ( 0.0, 0.2, 0.4 ):
+			local = clip_words( model, audio, begin, end - begin + 0.5, temperature )
+			sub, _, sub_estimated, _, _ = align_chapter( verses[ first:j1 ], local, end )
+			for k in range( i, j1 ):
+				if estimated[ k ] and verses[ k ] and not sub_estimated[ k - first ] and sub[ k - first ] is not None:
+					starts[ k ] = sub[ k - first ]
+					estimated[ k ] = False
+			if not any( estimated[ k ] and verses[ k ] for k in range( i, j1 ) ):
+				break
 		i = j1
 	return starts, estimated
 
@@ -216,7 +222,11 @@ def align_chapter( verses, words, duration ):
 	anchors = []
 	for index, span in enumerate( spans ):
 		anchor = None
-		if coverage[ index ] is not None and coverage[ index ] >= 0.34:
+		# Some verses carry text that isn't read (the KJV's subscriptions to
+		# the epistles), so enough matched words among the first 12 will do.
+		lead = span[ :12 ]
+		lead_coverage = sum( 1 for i in lead if i in ref_to_hyp ) / len( lead ) if lead else 0
+		if coverage[ index ] is not None and max( coverage[ index ], lead_coverage ) >= 0.34:
 			for offset, i in enumerate( span[ :6 ] ):
 				if anchored( i, span ):
 					anchor = ( ref_to_hyp[ i ], offset )
@@ -242,17 +252,15 @@ def align_chapter( verses, words, duration ):
 	lengths = [ n or typical for n in lengths ]
 	for i, s in enumerate( starts ):
 		if s is None:
-			before = [ ( j, t ) for j, t in known if j < i ]
-			after = [ ( j, t ) for j, t in known if j > i ]
-			if not before and not verses[ i ] and after:
-				before = [ ( -1, 0.0 ) ]
-			if before and after:
-				( j0, t0 ), ( j1, t1 ) = before[ -1 ], after[ 0 ]
-				if j0 < 0:
-					starts[ i ] = 0.0
-					continue
-				done, total = sum( lengths[ j0:i ] ), sum( lengths[ j0:j1 ] )
-				starts[ i ] = t0 + ( t1 - t0 ) * done / max( total, 1 )
+			# The start and end of the recording stand in for missing neighbours.
+			before = [ ( -1, 0.0 ) ] + [ ( j, t ) for j, t in known if j < i ]
+			after = [ ( j, t ) for j, t in known if j > i ] + [ ( len( verses ), duration ) ]
+			( j0, t0 ), ( j1, t1 ) = before[ -1 ], after[ 0 ]
+			if j0 < 0 and not verses[ i ]:
+				starts[ i ] = 0.0
+				continue
+			done, total = sum( lengths[ max( j0, 0 ):i ] ), sum( lengths[ max( j0, 0 ):j1 ] )
+			starts[ i ] = t0 + ( t1 - t0 ) * done / max( total, 1 )
 	result, previous = [], -1.0
 	for s in starts:
 		if s is None:

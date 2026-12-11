@@ -18990,16 +18990,22 @@
 "book": "Psa",
 "chapter": 119,
 "duration": 870.8,
-"seconds": 93.8,
+"seconds": 15.9,
 "verses": 174,
 "timed": 175,
-"word_match": 0.988,
-"at_pause": 0.891,
+"word_match": 0.981,
+"at_pause": 0.902,
 "flagged": [
 {
 "verse": 1,
 "reasons": [
 "not in text, estimated"
+]
+},
+{
+"verse": 78,
+"reasons": [
+"coverage 11%"
 ]
 },
 {
@@ -19011,18 +19017,32 @@
 ],
 "checks": [
 {
-"verse": 133,
-"start": 649.0,
-"expected": "order my steps",
-"heard": "those who love your name order my steps in your word let no sin rule over me redeem me from the oppression of the lord",
-"offset": 0.06
+"verse": 36,
+"start": 165.65,
+"expected": "turn my heart",
+"heard": "find delight turn my heart to your testimonies and not to covetous gain turn my eyes away from wor",
+"offset": -0.02
+},
+{
+"verse": 147,
+"start": 715.88,
+"expected": "i rise before",
+"heard": "keep your testimonies i rise before dawn and cry for help in your word i have put my hope",
+"offset": -0.02
+},
+{
+"verse": 78,
+"start": 366.89,
+"expected": "may the arrogant",
+"heard": "is my delight may the arrogant be put to shame for subverting me with a lie i will meditate on your precepts",
+"offset": 0.1
 },
 {
 "verse": 175,
 "start": 858.43,
 "expected": "let me live",
 "heard": "awe is my delight let me live to praise you may your judgments sustain me i have strayed like a",
-"offset": 0.1
+"offset": 0.08
 }
 ]
 },
