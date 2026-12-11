@@ -19,7 +19,7 @@ Sources are tried in this order for the version being read. The first one availa
 
 | Source | Versions | Verse level | Needs | Licence |
 | --- | --- | --- | --- | --- |
-| [openbible.com](https://openbible.com/audio/) | BSB (7 narrators), KJV (2 narrators) | Bob Souer's BSB and the main KJV reading: yes, with generated timings (see [Generating verse timings](#generating-verse-timings)). Others: no | Nothing | Public domain |
+| [openbible.com](https://openbible.com/audio/) | BSB (7 narrators), KJV (2 narrators) | Yes, with generated timings (see [Generating verse timings](#generating-verse-timings)) | Nothing | Public domain |
 | [Global Bible Tools](https://github.com/globalbibletools/study-app), hosted on our CloudFront | Hebrew OT and Greek NT versions (e.g. Original, WLC, TR, SBLGNT) | Yes | Nothing | Hosted with Global Bible Tools' permission, see below |
 | Browser text to speech | Every version, where the device has a voice for its language | Yes | A voice for the language on the device | n/a |
 
@@ -88,7 +88,7 @@ Offline listening assumes every file served from our CloudFront distribution may
 
 ## Generating verse timings
 
-openbible.com's BSB and KJV recordings come without verse timings, so without help the player can't start them from a verse or highlight verses. `scripts/verse-timings/align.py` generates timings for chapter recordings like these:
+openbible.com's BSB and KJV recordings come without verse timings, so without help the player can't start them from a verse or highlight verses. All nine of them now have generated timings. `scripts/verse-timings/align.py` generates timings for chapter recordings like these:
 
 1. Whisper (via [faster-whisper](https://github.com/SYSTRAN/faster-whisper), MIT licence, `small.en` model on the CPU) transcribes the chapter with a timestamp for every word.
 2. The words are matched against the verse text from `public/bibles` (numbers spelled out, punctuation removed), so small differences between the text and the reading, chapter announcements and mis-heard names don't matter.
@@ -123,7 +123,21 @@ The **Generate verse timings** GitHub Actions workflow (`.github/workflows/verse
 
 It runs about 4 times faster than real time on 4 CPU cores (`small.en`; `base.en` is about twice as fast but put 3% of verse starts more than a second out in a test). A whole recording (75–90 hours) takes about a day on such a machine, or much less with a GPU or by running books in parallel.
 
-Status: Bob Souer's BSB and the main KJV reading (`kjv`) are fully timed (phase 2): 30,767 BSB verses in 1,180 chapters (about 69 hours of audio; BSB Psalm 117 has no verses in `public/bibles` and there is nothing to time) and all 31,102 KJV verses (about 93 hours). Every verse in the text has a start time. 98.5% (BSB) and 97.6% (KJV) of words matched the text, 87% and 92% of starts sit in the pause just before the verse, and in about 1,300 independent checks per recording 90% and 86% of starts were within half a second before to a second after the verse's first words. Most of the rest were the check itself being off (its word times can be out by a second); starts placed early are usually about a second early. About 0.4% of verses, mostly in lists of names (genealogies, 1 Chronicles, Joshua's town lists, Nehemiah), had to be estimated from their neighbours and can be a second or two out. The per-chapter figures are in `scripts/verse-timings/reports`. The other seven narrators (Barry Hays, Jordan Gilbert, David, Arabella, Sophia and Frederick Surrey for the BSB, Sophia for the KJV) are being timed in phase 3; the books done so far are in `index.json`.
+Status: all nine openbible.com recordings are timed (phases 2 and 3). Every verse in `public/bibles` has a start time (BSB Psalm 117 has no verses there, so it has none). Quality, from `scripts/verse-timings/reports`:
+
+| Recording | Audio | Words matched | Starts at a pause | Checked starts within −0.5 to +1 s | Estimated verses |
+| --- | --- | --- | --- | --- | --- |
+| BSB, Bob Souer (`souer`) | 69 h | 98.5% | 87% | 90% | 0.4% |
+| BSB, Barry Hays (`hays`) | 86 h | 98.3% | 87% | 86% | 0.3% |
+| BSB, Jordan Gilbert (`gilbert`) | 72 h | 97.7% | 92% | 89% | 0.6% |
+| BSB, David (`david`) | 79 h | 98.3% | 71% | 87% | 0.3% |
+| BSB, Arabella (`arabella`) | 77 h | 98.0% | 90% | 89% | 0.3% |
+| BSB, Sophia (`sophia`) | 80 h | 96.8% | 88% | 90% | 0.4% |
+| BSB, Frederick Surrey (`bsb_frederick_surrey`) | 73 h | 97.2% | 92% | 92% | 0.4% |
+| KJV (`kjv`) | 93 h | 97.6% | 92% | 86% | 0.2% |
+| KJV, Sophia (`kjv_sophia`) | 87 h | 94.8% | 90% | 93% | 0.2% |
+
+"Words matched" is from the first transcription of each chapter; chapters re-transcribed in the repair steps match better than it shows. The checks are about 1,300 per recording; most starts outside the window were the check itself being off (its word times can be out by a second), and starts placed early are usually about a second early. Estimated verses, mostly in lists of names (genealogies, 1 Chronicles, Joshua's town lists, Nehemiah), are placed between their neighbours and can be a second or two out. David leaves short pauses between verses, so fewer of his starts are detected at a pause.
 
 ## Other options considered
 
