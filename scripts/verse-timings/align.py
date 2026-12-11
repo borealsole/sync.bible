@@ -342,7 +342,12 @@ def main():
 				os.makedirs( args.audio_dir, exist_ok=True )
 				for attempt in range( 4 ):
 					try:
-						urllib.request.urlretrieve( args.audio_url + filename, audio + '.part' )
+						request = urllib.request.Request(
+							args.audio_url + filename, headers={ 'User-Agent': 'sync.bible verse timings (https://sync.bible)' }
+						)
+						with urllib.request.urlopen( request, timeout=120 ) as response, open( audio + '.part', 'wb' ) as f:
+							while chunk := response.read( 1 << 20 ):
+								f.write( chunk )
 						os.replace( audio + '.part', audio )
 						downloaded = True
 						break

@@ -1,7 +1,18 @@
 {
 	"recordings": [
-		{ "version": "BSB", "folder": "souer", "prefix": "BSB", "suffix": "" },
-		{ "version": "KJV", "folder": "kjv", "prefix": "KJV", "suffix": "" }
+		{
+			"version": "BSB",
+			"folder": "souer",
+			"prefix": "BSB",
+			"suffix": ""
+		},
+		{
+			"version": "KJV",
+			"folder": "kjv",
+			"prefix": "KJV",
+			"suffix": ""
+		}
 	],
-	"jobs_per_recording": 16
+	"jobs_per_recording": 16,
+	"run": 2
 }

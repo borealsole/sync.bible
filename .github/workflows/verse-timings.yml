@@ -79,12 +79,20 @@ jobs:
         env:
           HF_HUB_OFFLINE: '1'
         run: |
+          mkdir -p out/logs
+          set -o pipefail
           python3 -I scripts/verse-timings/align.py --version '${{ matrix.version }}' \
             --file-prefix '${{ matrix.prefix }}' --file-suffix '${{ matrix.suffix }}' \
             --books '${{ matrix.books }}' --verify 1 \
             --audio-dir "$RUNNER_TEMP/audio" --audio-url 'https://openbible.com/audio/${{ matrix.folder }}/' \
             --out 'public/audio-timings/openbible/${{ matrix.folder }}' \
-            --report "out/reports/${{ matrix.folder }}/${{ strategy.job-index }}.json"
+            --report "out/reports/${{ matrix.folder }}/${{ strategy.job-index }}.json" \
+            2>&1 | tee "out/logs/${{ strategy.job-index }}.txt"
+      # Show the end of the log as an annotation, which can be read through the API.
+      - if: failure()
+        run: |
+          shopt -s nullglob
+          tail -q -n 12 out/logs/*.txt | grep -v -i warning | python3 -c "import sys; print('::error title=align::' + sys.stdin.read().strip().replace('%', '%25').replace('\n', '%0A'))"
       # Keep whatever was timed, even if the step above failed or ran out of time.
       - if: always()
         run: |
@@ -110,6 +118,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: timings-*
           path: artifacts
