@@ -83,7 +83,7 @@ jobs:
           set -o pipefail
           python3 -I scripts/verse-timings/align.py --version '${{ matrix.version }}' \
             --file-prefix '${{ matrix.prefix }}' --file-suffix '${{ matrix.suffix }}' \
-            --books '${{ matrix.books }}' --verify 1 \
+            --books '${{ matrix.books }}' --verify 1 ${{ matrix.redo && '--redo' || '' }} \
             --audio-dir "$RUNNER_TEMP/audio" --audio-url 'https://openbible.com/audio/${{ matrix.folder }}/' \
             --out 'public/audio-timings/openbible/${{ matrix.folder }}' \
             --report "out/reports/${{ matrix.folder }}/${{ strategy.job-index }}.json" \
@@ -97,8 +97,8 @@ jobs:
       - if: always()
         run: |
           mkdir -p 'out/timings/${{ matrix.folder }}'
-          for code in $(echo '${{ matrix.books }}' | tr ',' ' '); do
-            f='public/audio-timings/openbible/${{ matrix.folder }}/'$code.json
+          for spec in $(echo '${{ matrix.books }}' | tr ',' ' '); do
+            f='public/audio-timings/openbible/${{ matrix.folder }}/'${spec%%:*}.json
             if [ -f "$f" ]; then cp "$f" 'out/timings/${{ matrix.folder }}/'; fi
           done
       - if: always()
