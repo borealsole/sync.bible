@@ -92,35 +92,67 @@ def verse_text( verse ):
 	return text
 
 
-def transcribe( model, path, cache=None ):
-	if cache and os.path.exists( cache ):
-		saved = json.load( open( cache ) )
-		return [ tuple( w ) for w in saved[ 'words' ] ], saved[ 'duration' ]
+def load_audio( path ):
+	"""16 kHz mono samples, decoded by the ffmpeg command. (The PyAV decoder
+	faster-whisper uses by default stops after a few seconds of some files,
+	e.g. openbible.com's recordings by David.)"""
+	import numpy
+
+	result = subprocess.run(
+		[ 'ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 's16le', '-' ],
+		capture_output=True, check=True,
+	)
+	return numpy.frombuffer( result.stdout, numpy.int16 ).astype( numpy.float32 ) / 32768.0
+
+
+def longest_gap( words, duration ):
+	"""The longest stretch of the recording with no transcribed words starting
+	in it. (Word ends aren't used: a word can be stretched over a skipped
+	stretch.)"""
+	times = [ 0.0 ] + [ start for _, start, _ in words ] + [ duration ]
+	return max( b - a for a, b in zip( times, times[ 1: ] ) )
+
+
+def whisper_words( model, audio, **options ):
 	# faster-whisper occasionally fails while working out word times
 	# (an IndexError in find_alignment); decoding again with a little
 	# randomness usually gets past it.
 	for temperature in ( 0.0, 0.2, 0.4 ):
 		try:
-			segments, info = model.transcribe(
-				path, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False,
-				temperature=temperature,
+			segments, _ = model.transcribe(
+				audio, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False,
+				temperature=temperature, **options,
 			)
-			words = []
-			for segment in segments:
-				for word in segment.words or []:
-					for token in normalise( word.word ):
-						words.append( ( token, word.start, word.end ) )
-			break
+			return [
+				( token, word.start, word.end )
+				for segment in segments for word in segment.words or [] for token in normalise( word.word )
+			]
 		except IndexError as error:
 			print( f'Transcription failed ({ error }), retrying', flush=True )
-	else:
-		raise RuntimeError( f'Could not transcribe { path }' )
+	raise RuntimeError( 'Could not transcribe' )
+
+
+def transcribe( model, path, cache=None ):
+	if cache and os.path.exists( cache ):
+		saved = json.load( open( cache ) )
+		return [ tuple( w ) for w in saved[ 'words' ] ], saved[ 'duration' ]
+	audio = load_audio( path )
+	duration = len( audio ) / 16000
+	words = whisper_words( model, audio )
+	# Whisper sometimes skips long stretches of speech, especially in short
+	# recordings with synthetic voices. Its voice activity filter usually
+	# avoids that, so try it when there's a long gap and keep whichever
+	# transcript has more words.
+	if longest_gap( words, duration ) > 6:
+		filtered = whisper_words( model, audio, vad_filter=True )
+		if len( filtered ) > len( words ):
+			words = filtered
 	if cache:
-		json.dump( { 'words': words, 'duration': info.duration }, open( cache, 'w' ) )
-	return words, info.duration
+		json.dump( { 'words': words, 'duration': duration }, open( cache, 'w' ) )
+	return words, duration
 
 
-def clip_words( model, audio, start, length, temperature=0.0 ):
+def clip_words( model, audio, start, length, temperature=0.0, vad_filter=False ):
 	"""Transcribe part of a recording on its own, with times relative to the whole recording."""
 	with tempfile.TemporaryDirectory() as tmp:
 		clip = os.path.join( tmp, 'clip.wav' )
@@ -131,7 +163,7 @@ def clip_words( model, audio, start, length, temperature=0.0 ):
 		try:
 			segments, _ = model.transcribe(
 				clip, language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True,
-				temperature=temperature,
+				temperature=temperature, vad_filter=vad_filter,
 			)
 			return [ ( token, w.start + start, w.end + start ) for s in segments for w in s.words for token in normalise( w.word ) ]
 		except IndexError:
@@ -164,7 +196,24 @@ def snap_to_pauses( starts, pauses ):
 	return result
 
 
-def repair_estimates( model, audio, verses, words, duration, starts, estimated ):
+def pieces_words( model, audio, begin, end, pauses ):
+	"""Transcribe a stretch in pieces of up to about 10 seconds, cut at pauses.
+	Whisper keeps skipping some stretches (synthetic voices especially)
+	however they're decoded, but usually not when given them a bit at a time."""
+	cuts = [ begin ]
+	for pause_start, pause_end in pauses:
+		middle = ( pause_start + pause_end ) / 2
+		if cuts[ -1 ] + 4 <= middle < end - 2:
+			if middle - cuts[ -1 ] >= 10 or not any( cuts[ -1 ] + 4 <= ( a + b ) / 2 <= cuts[ -1 ] + 10 for a, b in pauses if ( a + b ) / 2 > middle ):
+				cuts.append( middle )
+	cuts.append( end )
+	words = []
+	for a, b in zip( cuts, cuts[ 1: ] ):
+		words += clip_words( model, audio, a, b - a )
+	return words
+
+
+def repair_estimates( model, audio, verses, words, duration, starts, estimated, pauses=() ):
 	"""Whisper sometimes skips a stretch of a long recording. For verses that
 	had to be estimated, transcribe just the stretch between their timed
 	neighbours again and match those verses against it."""
@@ -184,9 +233,13 @@ def repair_estimates( model, audio, verses, words, duration, starts, estimated )
 		end = starts[ j1 ] if j1 < len( verses ) else duration
 		first = max( j0, 0 )
 		# Whisper can skip the same stretch again; a little randomness in the
-		# decoding (temperature) usually gets it to transcribe it.
-		for temperature in ( 0.0, 0.2, 0.4 ):
-			local = clip_words( model, audio, begin, end - begin + 0.5, temperature )
+		# decoding (temperature) or its voice activity filter usually gets it
+		# to transcribe it.
+		for temperature, vad_filter in ( ( 0.0, False ), ( 0.2, False ), ( 0.0, True ), ( 0.4, False ), ( None, None ) ):
+			if temperature is None:
+				local = pieces_words( model, audio, begin, end + 0.5, pauses )
+			else:
+				local = clip_words( model, audio, begin, end - begin + 0.5, temperature, vad_filter )
 			sub, _, sub_estimated, _, _ = align_chapter( verses[ first:j1 ], local, end )
 			for k in range( i, j1 ):
 				if estimated[ k ] and verses[ k ] and not sub_estimated[ k - first ] and sub[ k - first ] is not None:
@@ -394,9 +447,9 @@ def main():
 				continue
 			verses = chapters[ chapter - 1 ]
 			starts, coverage, estimated, speeds, overall = align_chapter( verses, words, duration )
-			if any( estimated ):
-				starts, estimated = repair_estimates( model, audio, verses, words, duration, starts, estimated )
 			pauses = silences( audio )
+			if any( estimated ):
+				starts, estimated = repair_estimates( model, audio, verses, words, duration, starts, estimated, pauses )
 			starts = snap_to_pauses( starts, pauses )
 			# Starts just before speech that follows a pause: a good sign the
 			# start is at a verse boundary rather than mid-sentence.
