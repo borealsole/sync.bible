@@ -70,9 +70,19 @@ export const USFM_CODES = [
 	'REV',
 ];
 
+/**
+ * A USFM code with its first letter in capitals and the rest in lower case,
+ * e.g. "GEN" -> "Gen", "1SA" -> "1Sa" (the number is left as it is).
+ */
+export function titleCaseCode( code ) {
+	return code
+		.toLowerCase()
+		.replace( /[a-z]/, ( letter ) => letter.toUpperCase() );
+}
+
 // openbible.com file names use title-cased USFM codes, except for Titus.
 export const OPENBIBLE_CODES = USFM_CODES.map( ( code ) =>
-	code === 'TIT' ? 'Tts' : code[ 0 ] + code.slice( 1 ).toLowerCase()
+	code === 'TIT' ? 'Tts' : titleCaseCode( code )
 );
 
 /** Zero based index of a book name as used in references, e.g. "I Samuel" */

@@ -3,6 +3,7 @@ import bible from '../../data/bible.js';
 import {
 	getBookIndex,
 	OPENBIBLE_CODES,
+	titleCaseCode,
 	USFM_CODES,
 	isOldTestament,
 } from './books';
@@ -232,7 +233,7 @@ function getGbtChapterUrl( recording, bookCode, chapter ) {
 // Global Bible Tools use title-cased USFM codes, e.g. "Gen", "1Sa".
 function getGbtBookCode( book ) {
 	const code = USFM_CODES[ getBookIndex( book ) ];
-	return code && code[ 0 ] + code.slice( 1 ).toLowerCase();
+	return code && titleCaseCode( code );
 }
 
 async function getGbtSources( version, book ) {
@@ -347,7 +348,7 @@ export async function getOfflineBook( sourceId, book ) {
 export function getOfflineBookByKey( key ) {
 	const [ recordingId, bookCode ] = key.split( '/' );
 	const bookIndex = USFM_CODES.findIndex(
-		( code ) => code[ 0 ] + code.slice( 1 ).toLowerCase() === bookCode
+		( code ) => titleCaseCode( code ) === bookCode
 	);
 	if ( bookIndex === -1 ) {
 		return Promise.resolve( null );
